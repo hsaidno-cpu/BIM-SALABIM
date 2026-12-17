@@ -6,9 +6,9 @@ This registry records the principal Notion source pages discovered for the initi
 
 **Inventory snapshot:** 2026-12-17 (Asia/Makassar)  
 **Parent:** [BIM-SALABIM Program Roadmap & Engineering Control Hub](https://app.notion.com/p/42c99868397f81a69f83f5762d80f37e)  
-**Inventory boundary:** core numbered documents 01–26, associated program databases, and selected supporting records.
+**Inventory boundary:** numbered documents #01–#27, the Control Hub, all active rows in three operational databases, and linked architecture/research sources within the reachable BIM-SALABIM graph.
 
-The numbered sequence is not assumed complete: **document 06 was not identified in the current search scope**. This register also does not claim that every child page, file attachment, historical revision, comment, database row, external source, or linked asset has been inventoried. Full recursive source census and pagination/read-back receipts remain open work.
+Documents #01–#27 are now identified and fetched. The recursive crawl records 98 distinct Notion page IDs across the Control Hub, numbered documents, 32 delivery records, 11 prompt records, and 27 execution-input definition pages; three active database views returned has_more=false. The current inventory is bounded to the linked BIM-SALABIM graph, not the entire Notion workspace. The broad search cap is 50 results; version history is unavailable under plan retention; suggested-edit enumeration is restricted on several pages. No attachment block surfaced in the fetched record pages. See the recursive snapshot for exact IDs, locators, and gaps.
 
 ## 2. Core numbered source pages
 
@@ -106,3 +106,10 @@ The broad search returned 50 results at its requested maximum. This is not an ex
 - P-01 through P-10 remain Draf in Notion. The GitHub copies are snapshots, not approvals or activations.
 - The input contract flags HOST_PROFILE and PERMISSIONS as sensitive-capable. Only schema/metadata are exported; actual credentials or private values are not.
 - Delivery Register status remains 32/32 Backlog. Snapshot creation does not change Notion work-item state.
+
+## Recursive inventory snapshot
+
+- [Recursive source inventory and P0 gate disposition](recursive-inventory-snapshot.md)
+- [Machine-readable inventory manifest](recursive-inventory-snapshot.json)
+
+Inventory ID: `BIM-SALABIM-NOTION-RECURSIVE-INVENTORY-2026-12-17`. The source graph inventory is documentary; it does not mean P0 is accepted or that Notion-to-GitHub synchronization is globally verified.

@@ -397,7 +397,7 @@ Approval of this document must bind the exact document revision, repository base
 
 ## 14. References
 
-- [Notion canonical draft]( https://app.notion.com/p/43999868397f813eb776c84efc309819?pvs=204 )
+- [Notion canonical draft](https://app.notion.com/p/43999868397f813eb776c84efc309819?pvs=204)
 - [Program Control Hub](https://app.notion.com/p/42c99868397f81a69f83f5762d80f37e)
 - [Master Roadmap](https://app.notion.com/p/42c99868397f81d8bbe0d822aa749d8a)
 - [Engineering Workflows & SOP Handbook](https://app.notion.com/p/42c99868397f81c89792eb51185b6584)

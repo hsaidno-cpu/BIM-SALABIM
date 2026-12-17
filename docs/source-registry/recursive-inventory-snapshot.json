@@ -1,0 +1,2330 @@
+{
+  "schema_version": "1.0.0",
+  "snapshot_id": "BIM-SALABIM-NOTION-RECURSIVE-INVENTORY-2026-12-17",
+  "snapshot_as_of": "2026-12-17T08:00:00+08:00",
+  "timezone": "Asia/Makassar",
+  "disposition": "REACHABLE_GRAPH_CRAWLED_WITH_PLATFORM_LIMITS; WORKSPACE_WIDE_COMPLETENESS_NOT_PROVEN",
+  "scope": {
+    "root": {
+      "title": "BIM-SALABIM — Program Roadmap & Engineering Control Hub v0.1",
+      "id": "42c99868397f81a69f83f5762d80f37e",
+      "url": "https://app.notion.com/p/42c99868397f81a69f83f5762d80f37e"
+    },
+    "method": "Recursive traversal of Control Hub and numbered source-document references; query all three active database views; individually fetch all 32 delivery record pages, 11 prompt record pages, and 27 execution input definition pages; extract external source locators from P0.3 and architecture/research documents #05 and #09-25.",
+    "search_boundary": "Workspace-wide search capped at 50 results. This snapshot is completeness-scoped to the reachable BIM-SALABIM source graph and the three complete active database views, not the whole workspace.",
+    "cross_project_boundary": "Cross-project HSMART/HSO items linked from HSAR audit #06 remain cross-references and are not counted as BIM-SALABIM-owned sources.",
+    "external_source_boundary": "External source URLs are locators copied from Notion source documents; they have not all been opened or independently verified."
+  },
+  "coverage": {
+    "numbered_source_documents": 27,
+    "control_hub_pages": 1,
+    "delivery_register_records": 32,
+    "prompt_library_records": 11,
+    "execution_input_contract_records": 27,
+    "distinct_notion_page_ids_in_core_graph": 98,
+    "notion_databases": 3,
+    "saved_views": 3,
+    "record_pages_individually_fetched": 70,
+    "external_source_documents": 14,
+    "external_source_locator_occurrences": 148,
+    "external_source_locators_deduplicated": 137
+  },
+  "completeness": {
+    "prompts": {
+      "record_count": 11,
+      "has_more": false
+    },
+    "inputs": {
+      "record_count": 27,
+      "has_more": false
+    },
+    "delivery": {
+      "record_count": 32,
+      "has_more": false
+    }
+  },
+  "statistics": {
+    "prompts": {
+      "total": 11,
+      "named": 10,
+      "incomplete": 1,
+      "status_counts": {
+        "Draf": 11
+      }
+    },
+    "input_contract": {
+      "total": 27,
+      "required": 26,
+      "optional": 1,
+      "sensitive_capable_fields": [
+        "HOST_PROFILE",
+        "PERMISSIONS"
+      ]
+    },
+    "delivery": {
+      "total": 32,
+      "work_items": 30,
+      "milestones": 2,
+      "status_counts": {
+        "Backlog": 32
+      },
+      "evidence_locators_populated": 3,
+      "blocker_fields_populated": 3
+    }
+  },
+  "source_documents": [
+    {
+      "number": "01",
+      "title": "BIM-SALABIM Master Roadmap, Work Packages & Milestone Gates v0.1",
+      "id": "42c99868397f81d8bbe0d822aa749d8a",
+      "url": "https://app.notion.com/p/42c99868397f81d8bbe0d822aa749d8a",
+      "observed_disposition": "DRAFT / NOT APPROVED"
+    },
+    {
+      "number": "02",
+      "title": "BIM-SALABIM Engineering Workflows & SOP Handbook v0.1",
+      "id": "42c99868397f81c89792eb51185b6584",
+      "url": "https://app.notion.com/p/42c99868397f81c89792eb51185b6584",
+      "observed_disposition": "Process reference"
+    },
+    {
+      "number": "03",
+      "title": "Pustaka Prompt dan Kontrak Input Eksekusi BIM-SALABIM v0.2",
+      "id": "42c99868397f81a3a9d9f94014265dc0",
+      "url": "https://app.notion.com/p/42c99868397f81a3a9d9f94014265dc0",
+      "observed_disposition": "Catalog / parent"
+    },
+    {
+      "number": "04",
+      "title": "BIM-SALABIM Progress Checklists, Metrics & Acceptance Evidence v0.1",
+      "id": "42c99868397f815db7abc01083dd7399",
+      "url": "https://app.notion.com/p/42c99868397f815db7abc01083dd7399",
+      "observed_disposition": "Assurance reference"
+    },
+    {
+      "number": "05",
+      "title": "BIM-SALABIM Universal Standards Intelligence Engine & Standards Pack Lifecycle v0.1",
+      "id": "42c99868397f81fb8082f124b4ac2a17",
+      "url": "https://app.notion.com/p/42c99868397f81fb8082f124b4ac2a17",
+      "observed_disposition": "Standards architecture reference; editions/rights unresolved"
+    },
+    {
+      "number": "06",
+      "title": "HSAR Hyperdeep Comparative Forensic Audit: BIM-SALABIM vs HSO vs HSMART — HMCQMA v1.0.0",
+      "id": "42c99868397f818ba7b3fc560354fb45",
+      "url": "https://app.notion.com/p/42c99868397f818ba7b3fc560354fb45",
+      "observed_disposition": "Cross-system forensic reference; L0-L1 only"
+    },
+    {
+      "number": "07",
+      "title": "BIM-SALABIM Autopilot Runtime Architecture & Controlled Pilot v0.1-alpha",
+      "id": "42c99868397f818fbb0bc97d0935bab1",
+      "url": "https://app.notion.com/p/42c99868397f818fbb0bc97d0935bab1",
+      "observed_disposition": "Synthetic local pilot; production/runtime unverified"
+    },
+    {
+      "number": "08",
+      "title": "BIM-SALABIM Official Identity & Migration Decision Record v1.0.0",
+      "id": "42c99868397f81d38420e53a476230e4",
+      "url": "https://app.notion.com/p/42c99868397f81d38420e53a476230e4",
+      "observed_disposition": "Identity rename accepted only"
+    },
+    {
+      "number": "09",
+      "title": "P0.3 Technical Candidate & License Reconnaissance v0.1-draft",
+      "id": "42c99868397f81309abbf69d61cb8c45",
+      "url": "https://app.notion.com/p/42c99868397f81309abbf69d61cb8c45",
+      "observed_disposition": "Preparatory research / P0.3 not done"
+    },
+    {
+      "number": "10",
+      "title": "P0.2 Reference Hardware Inventory & Benchmark Protocol v0.1-draft",
+      "id": "42c99868397f8111a97fdeec02325653",
+      "url": "https://app.notion.com/p/42c99868397f8111a97fdeec02325653",
+      "observed_disposition": "Capture template ready / device evidence pending"
+    },
+    {
+      "number": "11",
+      "title": "P0.1 User, Workflow & Constraint Discovery Workbook v0.1-draft",
+      "id": "42c99868397f81f6bce6d24b1df4b513",
+      "url": "https://app.notion.com/p/42c99868397f81f6bce6d24b1df4b513",
+      "observed_disposition": "Discovery framework ready / user evidence pending"
+    },
+    {
+      "number": "12",
+      "title": "WT-01 Project Reconstruction Evidence File: WT01-CASE-001 v0.1-draft",
+      "id": "43699868397f814aa269c10213fed34d",
+      "url": "https://app.notion.com/p/43699868397f814aa269c10213fed34d",
+      "observed_disposition": "Source not received / reconstruction not started"
+    },
+    {
+      "number": "13",
+      "title": "BIM-SALABIM Program Progress & 9E Assurance Review — 2026-12-14",
+      "id": "43699868397f816db5b0fc15dfbde01f",
+      "url": "https://app.notion.com/p/43699868397f816db5b0fc15dfbde01f",
+      "observed_disposition": "Read-only assurance review"
+    },
+    {
+      "number": "14",
+      "title": "BIM-SALABIM Adaptive Computational Architecture (ACA) Baseline v0.1.0-draft",
+      "id": "43799868397f813499edc6c0b6eb51cc",
+      "url": "https://app.notion.com/p/43799868397f813499edc6c0b6eb51cc",
+      "observed_disposition": "Draft / not approved for implementation"
+    },
+    {
+      "number": "15",
+      "title": "ACA Independent Red-Team Architecture Review v0.1.0",
+      "id": "43799868397f8104ae8fcb304d35936e",
+      "url": "https://app.notion.com/p/43799868397f8104ae8fcb304d35936e",
+      "observed_disposition": "Internal desk review; external review not performed"
+    },
+    {
+      "number": "16",
+      "title": "EAC-ACA-001 Engineering Architecture Contract v0.2.0-draft",
+      "id": "43799868397f81629adff1d474a619f9",
+      "url": "https://app.notion.com/p/43799868397f81629adff1d474a619f9",
+      "observed_disposition": "Draft / external review and GOV-01 pending"
+    },
+    {
+      "number": "17",
+      "title": "CCP-P0.1-ACA-001 Controlled Change Packet",
+      "id": "43799868397f8198a268c899d1607eb1",
+      "url": "https://app.notion.com/p/43799868397f8198a268c899d1607eb1",
+      "observed_disposition": "Proposed / not applied / not approved"
+    },
+    {
+      "number": "18",
+      "title": "CCP-P0.2-ACA-001 Controlled Change Packet",
+      "id": "43799868397f8119a8c9d48c54aac3a9",
+      "url": "https://app.notion.com/p/43799868397f8119a8c9d48c54aac3a9",
+      "observed_disposition": "Proposed / not applied / not approved"
+    },
+    {
+      "number": "19",
+      "title": "CCP-P0.3-ACA-001 Controlled Change Packet",
+      "id": "43799868397f812f8c87e33a3681adec",
+      "url": "https://app.notion.com/p/43799868397f812f8c87e33a3681adec",
+      "observed_disposition": "Proposed / not applied / not approved"
+    },
+    {
+      "number": "20",
+      "title": "ACA Independent Reviewer Dossier & GOV-01 Decision Register",
+      "id": "43799868397f81ceae15d646ac5e32cd",
+      "url": "https://app.notion.com/p/43799868397f81ceae15d646ac5e32cd",
+      "observed_disposition": "Review package ready / external reviewer not engaged / GOV-01 pending"
+    },
+    {
+      "number": "21",
+      "title": "BIM-SALABIM DCE Research & Architecture Work Package v0.1.0-draft",
+      "id": "43899868397f81518497f939cd56ea8d",
+      "url": "https://app.notion.com/p/43899868397f81518497f939cd56ea8d",
+      "observed_disposition": "Draft / proposed / no implementation authorized"
+    },
+    {
+      "number": "22",
+      "title": "BIM-SALABIM Shared Design Asset Ecosystem (SDAE) Architecture & Capability Specification v0.1.0-draft",
+      "id": "43899868397f81f7afded72e3af5b0d7",
+      "url": "https://app.notion.com/p/43899868397f81f7afded72e3af5b0d7",
+      "observed_disposition": "Proposed / draft / not approved for implementation"
+    },
+    {
+      "number": "23",
+      "title": "BIM-SALABIM Adaptive Conversion & Interoperability Engine (ACIE) Architecture Specification v0.1.0-draft",
+      "id": "43899868397f812d9f9ccc0c23712600",
+      "url": "https://app.notion.com/p/43899868397f812d9f9ccc0c23712600",
+      "observed_disposition": "Proposed / draft / adapters not implemented"
+    },
+    {
+      "number": "24",
+      "title": "BIM-SALABIM FLOSS Repository Reuse & Integration Program v0.4.0-draft",
+      "id": "43899868397f81d7aa3ee925cdf41a7b",
+      "url": "https://app.notion.com/p/43899868397f81d7aa3ee925cdf41a7b",
+      "observed_disposition": "Research baseline / draft / no implementation authorized"
+    },
+    {
+      "number": "25",
+      "title": "BIM-SALABIM Intelligent Interaction & AI Orchestration Layer (AIIL) Architecture v0.3.0-draft",
+      "id": "43899868397f81ddabcfecf44dc0c3d2",
+      "url": "https://app.notion.com/p/43899868397f81ddabcfecf44dc0c3d2",
+      "observed_disposition": "Architecture proposal / draft / not approved for implementation"
+    },
+    {
+      "number": "26",
+      "title": "BIM-SALABIM Program Progress & PRE Formative Review — 2026-12-16",
+      "id": "43899868397f810aa90bf108976989b9",
+      "url": "https://app.notion.com/p/43899868397f810aa90bf108976989b9",
+      "observed_disposition": "Read-only formative review"
+    },
+    {
+      "number": "27",
+      "title": "BIM-SALABIM GitHub Engineering Baseline Bootstrap — 2026-12-17",
+      "id": "43999868397f817c868dff21973ec7b7",
+      "url": "https://app.notion.com/p/43999868397f817c868dff21973ec7b7",
+      "observed_disposition": "GitHub documentation sync record"
+    }
+  ],
+  "database_sources": [
+    {
+      "name": "Pustaka Prompt BIM-SALABIM",
+      "id": "42c99868397f81d28ceef116be6863d8",
+      "url": "https://app.notion.com/p/42c99868397f81d28ceef116be6863d8",
+      "collection": "collection://42c99868-397f-8169-9280-000be936e953",
+      "view": "view://42c99868-397f-817a-9150-000c92691d3c"
+    },
+    {
+      "name": "Kontrak Input Eksekusi BIM-SALABIM",
+      "id": "42c99868397f8159a859e3809a076a77",
+      "url": "https://app.notion.com/p/42c99868397f8159a859e3809a076a77",
+      "collection": "collection://42c99868-397f-8112-be0b-000b0c48f3f7",
+      "view": "view://42c99868-397f-81c7-8e71-000c5a50d61a"
+    },
+    {
+      "name": "BIM-SALABIM Delivery & Milestone Register",
+      "id": "42c99868397f81dbb4e1d76f999ef10a",
+      "url": "https://app.notion.com/p/42c99868397f81dbb4e1d76f999ef10a",
+      "collection": "collection://42c99868-397f-813f-a9c0-000b4f136803",
+      "view": "view://42c99868-397f-81d7-832d-000c2d34ee04"
+    }
+  ],
+  "prompt_records": [
+    {
+      "name": "Intake PRE dan Perancangan Roadmap",
+      "code": "P-01",
+      "status": "Draf",
+      "version": "0.1.0",
+      "url": "https://app.notion.com/p/42c99868397f81108762c315c3cb3408",
+      "integrity": "COMPLETE"
+    },
+    {
+      "name": "Riset Teknologi dan Benchmark Hardware",
+      "code": "P-02",
+      "status": "Draf",
+      "version": "0.1.0",
+      "url": "https://app.notion.com/p/42c99868397f819a84a0e84961f51da4",
+      "integrity": "COMPLETE"
+    },
+    {
+      "name": "Perancangan Arsitektur dan ADR",
+      "code": "P-03",
+      "status": "Draf",
+      "version": "0.1.0",
+      "url": "https://app.notion.com/p/42c99868397f813f9aded50271fcac88",
+      "integrity": "COMPLETE"
+    },
+    {
+      "name": "Implementasi Engineering Terbatas",
+      "code": "P-04",
+      "status": "Draf",
+      "version": "0.1.0",
+      "url": "https://app.notion.com/p/42c99868397f81e89c71fa7f9879f5a6",
+      "integrity": "COMPLETE"
+    },
+    {
+      "name": "Audit Forensik Sumber dan Arsitektur HSAR",
+      "code": "P-05",
+      "status": "Draf",
+      "version": "0.1.0",
+      "url": "https://app.notion.com/p/42c99868397f811e8cf2e2cba50883a1",
+      "integrity": "COMPLETE"
+    },
+    {
+      "name": "Pengujian Performa Hardware dan Ketahanan",
+      "code": "P-06",
+      "status": "Draf",
+      "version": "0.1.0",
+      "url": "https://app.notion.com/p/42c99868397f81e8888ff1fe9bf7e5c3",
+      "integrity": "COMPLETE"
+    },
+    {
+      "name": "Verifikasi Standards Pack",
+      "code": "P-07",
+      "status": "Draf",
+      "version": "0.1.0",
+      "url": "https://app.notion.com/p/42c99868397f81c5a5def313c4dbff54",
+      "integrity": "COMPLETE"
+    },
+    {
+      "name": "Uji Adversarial Offline dan Sinkronisasi",
+      "code": "P-08",
+      "status": "Draf",
+      "version": "0.1.0",
+      "url": "https://app.notion.com/p/42c99868397f819d8f22c3f07f00dde0",
+      "integrity": "COMPLETE"
+    },
+    {
+      "name": "Evaluasi Formatif dan Penerimaan Milestone PRE",
+      "code": "P-09",
+      "status": "Draf",
+      "version": "0.1.0",
+      "url": "https://app.notion.com/p/42c99868397f81cc830ec9758f02c69a",
+      "integrity": "COMPLETE"
+    },
+    {
+      "name": "Adaptasi Roadmap PRE dan Penentuan Langkah Berikutnya",
+      "code": "P-10",
+      "status": "Draf",
+      "version": "0.1.0",
+      "url": "https://app.notion.com/p/42c99868397f810ab7b6deb60f525da9",
+      "integrity": "COMPLETE"
+    },
+    {
+      "name": null,
+      "code": null,
+      "status": "Draf",
+      "version": null,
+      "url": "https://app.notion.com/p/42c99868397f8068b6a7fdc09624fd6b",
+      "integrity": "INCOMPLETE_SOURCE_RECORD"
+    }
+  ],
+  "input_contract_records": [
+    {
+      "name": "Identitas Program",
+      "code": "PROJECT_ID",
+      "required": true,
+      "sensitive_capable": false,
+      "type": "Teks",
+      "empty_rule": "Minta Bukti atau Input",
+      "url": "https://app.notion.com/p/42c99868397f81b48709fdd5ac129b4e"
+    },
+    {
+      "name": "Status Persetujuan",
+      "code": "APPROVAL",
+      "required": true,
+      "sensitive_capable": false,
+      "type": "Objek Terstruktur",
+      "empty_rule": "Tahan Pekerjaan",
+      "url": "https://app.notion.com/p/42c99868397f81428a09f6a793d8957a"
+    },
+    {
+      "name": "Revisi Roadmap",
+      "code": "ROADMAP_REVISION",
+      "required": true,
+      "sensitive_capable": false,
+      "type": "Teks",
+      "empty_rule": "Tahan Pekerjaan",
+      "url": "https://app.notion.com/p/42c99868397f8185877bebc43118e33b"
+    },
+    {
+      "name": "Identitas Roadmap",
+      "code": "ROADMAP_ID",
+      "required": true,
+      "sensitive_capable": false,
+      "type": "Teks",
+      "empty_rule": "Minta Bukti atau Input",
+      "url": "https://app.notion.com/p/42c99868397f819ea70ed84cd92632dc"
+    },
+    {
+      "name": "Profil Host",
+      "code": "HOST_PROFILE",
+      "required": true,
+      "sensitive_capable": true,
+      "type": "Objek Terstruktur",
+      "empty_rule": "Tandai UNKNOWN",
+      "url": "https://app.notion.com/p/42c99868397f81a6b8e1e9d40b0a32c2"
+    },
+    {
+      "name": "Mode Host",
+      "code": "HOST_MODE",
+      "required": true,
+      "sensitive_capable": false,
+      "type": "Pilihan Terkendali",
+      "empty_rule": "Minta Bukti atau Input",
+      "url": "https://app.notion.com/p/42c99868397f81ad8ceed1d0f5c0e1f9"
+    },
+    {
+      "name": "ID Work Item",
+      "code": "WORK_ITEM_ID",
+      "required": true,
+      "sensitive_capable": false,
+      "type": "Teks",
+      "empty_rule": "Tahan Pekerjaan",
+      "url": "https://app.notion.com/p/42c99868397f81148fe1f1ba5bdcfc08"
+    },
+    {
+      "name": "Mode Tugas",
+      "code": "TASK_MODE",
+      "required": true,
+      "sensitive_capable": false,
+      "type": "Pilihan Terkendali",
+      "empty_rule": "Minta Bukti atau Input",
+      "url": "https://app.notion.com/p/42c99868397f813c9368eb5e7e1d01a3"
+    },
+    {
+      "name": "Cakupan Dikecualikan",
+      "code": "SCOPE_OUT",
+      "required": true,
+      "sensitive_capable": false,
+      "type": "Daftar",
+      "empty_rule": "Minta Bukti atau Input",
+      "url": "https://app.notion.com/p/42c99868397f81ca964ac48576617345"
+    },
+    {
+      "name": "Tujuan Terukur",
+      "code": "OBJECTIVE",
+      "required": true,
+      "sensitive_capable": false,
+      "type": "Teks Panjang",
+      "empty_rule": "Minta Bukti atau Input",
+      "url": "https://app.notion.com/p/42c99868397f81d3a9dff996a1483050"
+    },
+    {
+      "name": "Cakupan Termasuk",
+      "code": "SCOPE_IN",
+      "required": true,
+      "sensitive_capable": false,
+      "type": "Daftar",
+      "empty_rule": "Tahan Pekerjaan",
+      "url": "https://app.notion.com/p/42c99868397f81dc8253d36ed511092d"
+    },
+    {
+      "name": "Bahan Masukan dan Evidence",
+      "code": "INPUTS",
+      "required": true,
+      "sensitive_capable": false,
+      "type": "Daftar",
+      "empty_rule": "Minta Bukti atau Input",
+      "url": "https://app.notion.com/p/42c99868397f8131bf80c43d8a514c0a"
+    },
+    {
+      "name": "Repositori Kanonik",
+      "code": "REPOSITORY",
+      "required": true,
+      "sensitive_capable": false,
+      "type": "URL",
+      "empty_rule": "Tahan Pekerjaan",
+      "url": "https://app.notion.com/p/42c99868397f81788723c58891b7e3fc"
+    },
+    {
+      "name": "Baseline Sumber",
+      "code": "BASELINE",
+      "required": true,
+      "sensitive_capable": false,
+      "type": "Objek Terstruktur",
+      "empty_rule": "Tahan Pekerjaan",
+      "url": "https://app.notion.com/p/42c99868397f8199815bebcac60aa14f"
+    },
+    {
+      "name": "Kelas Hardware",
+      "code": "HARDWARE_CLASS",
+      "required": true,
+      "sensitive_capable": false,
+      "type": "Pilihan Terkendali",
+      "empty_rule": "Minta Bukti atau Input",
+      "url": "https://app.notion.com/p/42c99868397f817b8be1f1eec82cfdea"
+    },
+    {
+      "name": "Lingkungan Eksekusi",
+      "code": "ENVIRONMENT",
+      "required": true,
+      "sensitive_capable": false,
+      "type": "Objek Terstruktur",
+      "empty_rule": "Minta Bukti atau Input",
+      "url": "https://app.notion.com/p/42c99868397f817f87c0e5e3cf3311b0"
+    },
+    {
+      "name": "Konteks Lisensi",
+      "code": "LICENSE_CONTEXT",
+      "required": true,
+      "sensitive_capable": false,
+      "type": "Objek Terstruktur",
+      "empty_rule": "Tahan Pekerjaan",
+      "url": "https://app.notion.com/p/42c99868397f8114acfaf5c4940a126e"
+    },
+    {
+      "name": "Konteks Standar",
+      "code": "STANDARDS_CONTEXT",
+      "required": false,
+      "sensitive_capable": false,
+      "type": "Objek Terstruktur",
+      "empty_rule": "Tandai UNKNOWN",
+      "url": "https://app.notion.com/p/42c99868397f81ce8738d6042964c6f8"
+    },
+    {
+      "name": "Dependensi",
+      "code": "DEPENDENCIES",
+      "required": true,
+      "sensitive_capable": false,
+      "type": "Daftar",
+      "empty_rule": "Tandai UNKNOWN",
+      "url": "https://app.notion.com/p/42c99868397f8113a25ef25c72cdfb10"
+    },
+    {
+      "name": "Hak Akses dan Izin",
+      "code": "PERMISSIONS",
+      "required": true,
+      "sensitive_capable": true,
+      "type": "Objek Terstruktur",
+      "empty_rule": "Tahan Pekerjaan",
+      "url": "https://app.notion.com/p/42c99868397f81a8b988e67385982516"
+    },
+    {
+      "name": "Rencana Rollback",
+      "code": "ROLLBACK",
+      "required": true,
+      "sensitive_capable": false,
+      "type": "Teks Panjang",
+      "empty_rule": "Tahan Pekerjaan",
+      "url": "https://app.notion.com/p/42c99868397f81c9996bd50844bee074"
+    },
+    {
+      "name": "Kondisi Berhenti",
+      "code": "STOP_CONDITIONS",
+      "required": true,
+      "sensitive_capable": false,
+      "type": "Daftar",
+      "empty_rule": "Minta Bukti atau Input",
+      "url": "https://app.notion.com/p/42c99868397f81f49e50f97a1562b076"
+    },
+    {
+      "name": "Kriteria Penerimaan",
+      "code": "ACCEPTANCE",
+      "required": true,
+      "sensitive_capable": false,
+      "type": "Daftar",
+      "empty_rule": "Tahan Pekerjaan",
+      "url": "https://app.notion.com/p/42c99868397f8105bb2fe925b8dd46d3"
+    },
+    {
+      "name": "Hasil yang Diharapkan",
+      "code": "OUTPUTS",
+      "required": true,
+      "sensitive_capable": false,
+      "type": "Daftar",
+      "empty_rule": "Minta Bukti atau Input",
+      "url": "https://app.notion.com/p/42c99868397f811d9997cb5b38e60684"
+    },
+    {
+      "name": "Rencana Verifikasi",
+      "code": "VERIFICATION",
+      "required": true,
+      "sensitive_capable": false,
+      "type": "Objek Terstruktur",
+      "empty_rule": "Minta Bukti atau Input",
+      "url": "https://app.notion.com/p/42c99868397f8168950adad55fe19a7a"
+    },
+    {
+      "name": "Dokumentasi dan Audit",
+      "code": "DOCUMENTATION",
+      "required": true,
+      "sensitive_capable": false,
+      "type": "Daftar",
+      "empty_rule": "Minta Bukti atau Input",
+      "url": "https://app.notion.com/p/42c99868397f8161ab5dd4d02e7d54e1"
+    },
+    {
+      "name": "Waktu Acuan",
+      "code": "AS_OF",
+      "required": true,
+      "sensitive_capable": false,
+      "type": "Tanggal dan Waktu",
+      "empty_rule": "Minta Bukti atau Input",
+      "url": "https://app.notion.com/p/42c99868397f8162bfe7d8c49031257c"
+    }
+  ],
+  "delivery_records": [
+    {
+      "id": "1",
+      "name": "P0.1 — Discover target users, constraints and priority workflows",
+      "record_type": "Work Item",
+      "phase": "P0",
+      "priority": "P0",
+      "status": "Backlog",
+      "depends_on": "None",
+      "engineering_gate": "G0",
+      "evidence_locator": "<mention url=\"https://app.notion.com/p/42c99868397f81f6bce6d24b1df4b513\">11 — P0.1 User, Workflow & Constraint Discovery Workbook v0.1-draft</mention>",
+      "last_evidence_date": "2026-12-14",
+      "blocker_decision": "DISCOVERY\\_FRAMEWORK\\_READY. Seven candidate segments and eight initial workflow hypotheses are documented. Product owner has now provided WT-01 as the primary end-to-end workflow direction (S00–S13): brainstorming/concept, simple-to-complex modeling, architecture, structural/civil, MEP, interior/exterior, federated coordination, construction drawings, model-linked BOQ/AHSP and dated regional unit prices, standards/QA, delivery, revision and handover. This is USER\\_PROVIDED scope mapping, not customer validation. Actual project walkthrough, primary user segment, jurisdiction/authority, standards editions/rights, AHSP/price basis and hardware evidence remain pending. Preserve Status=Backlog.",
+      "url": "https://app.notion.com/p/42c99868397f813889afe72021758edd"
+    },
+    {
+      "id": "3",
+      "name": "P0.3 — Audit candidate technologies, source provenance and licenses",
+      "record_type": "Work Item",
+      "phase": "P0",
+      "priority": "P0",
+      "status": "Backlog",
+      "depends_on": "P0.2",
+      "engineering_gate": "G1",
+      "evidence_locator": "<mention url=\"https://app.notion.com/p/42c99868397f81309abbf69d61cb8c45\">09 — P0.3 Technical Candidate & License Reconnaissance v0.1-draft</mention>",
+      "last_evidence_date": "2026-12-05",
+      "blocker_decision": "PREPARATORY\\_DESK\\_RESEARCH\\_CAPTURED. P0.3 completion remains gated by P0.2 hardware baseline and equal-condition benchmark. No stack selected; no source/dependency installed. Preserve Status=Backlog pending roadmap approval and dependency completion.",
+      "url": "https://app.notion.com/p/42c99868397f814bae7ceb34f5c3a0d7"
+    },
+    {
+      "id": "2",
+      "name": "P0.2 — Define legacy and low-spec reference hardware matrix",
+      "record_type": "Work Item",
+      "phase": "P0",
+      "priority": "P0",
+      "status": "Backlog",
+      "depends_on": "P0.1",
+      "engineering_gate": "G3",
+      "evidence_locator": "<mention url=\"https://app.notion.com/p/42c99868397f8111a97fdeec02325653\">10 — P0.2 Reference Hardware Inventory & Benchmark Protocol v0.1-draft</mention>",
+      "last_evidence_date": "2026-12-05",
+      "blocker_decision": "CAPTURE\\_TEMPLATE\\_READY. Awaiting P0.1 target-user/workflow baseline and nominated physical/virtual test devices with exact CPU, cores/threads, RAM, storage, GPU/iGPU, OS build and driver evidence. No device has been verified; no benchmark or compatibility claim. Preserve Status=Backlog.",
+      "url": "https://app.notion.com/p/42c99868397f815b968eeb5f0bd1deb6"
+    },
+    {
+      "id": "7",
+      "name": "P0.M0 — Milestone: Product and architecture baseline approved",
+      "record_type": "Milestone",
+      "phase": "P0",
+      "priority": "P0",
+      "status": "Backlog",
+      "depends_on": "P0.1 through P0.6",
+      "engineering_gate": "G0",
+      "evidence_locator": null,
+      "last_evidence_date": null,
+      "blocker_decision": null,
+      "url": "https://app.notion.com/p/42c99868397f817abe3ed7f7d7c04d09"
+    },
+    {
+      "id": "4",
+      "name": "P0.4 — Define BIM domain model, object identity and unit contracts",
+      "record_type": "Work Item",
+      "phase": "P0",
+      "priority": "P0",
+      "status": "Backlog",
+      "depends_on": "P0.1, P0.3",
+      "engineering_gate": "G1",
+      "evidence_locator": null,
+      "last_evidence_date": null,
+      "blocker_decision": null,
+      "url": "https://app.notion.com/p/42c99868397f817e92a0f7747c02d9b2"
+    },
+    {
+      "id": "6",
+      "name": "P0.6 — Produce PRD, system architecture and approval package",
+      "record_type": "Work Item",
+      "phase": "P0",
+      "priority": "P0",
+      "status": "Backlog",
+      "depends_on": "P0.1, P0.2, P0.3, P0.4, P0.5",
+      "engineering_gate": "G0",
+      "evidence_locator": null,
+      "last_evidence_date": null,
+      "blocker_decision": null,
+      "url": "https://app.notion.com/p/42c99868397f8188adf9d97b78eb0e6e"
+    },
+    {
+      "id": "5",
+      "name": "P0.5 — Build standards authority, edition and rights register",
+      "record_type": "Work Item",
+      "phase": "P0",
+      "priority": "P0",
+      "status": "Backlog",
+      "depends_on": "P0.1",
+      "engineering_gate": "G7",
+      "evidence_locator": null,
+      "last_evidence_date": null,
+      "blocker_decision": null,
+      "url": "https://app.notion.com/p/42c99868397f81f7ab93eb11b81aa897"
+    },
+    {
+      "id": "8",
+      "name": "P1.1 — Build lightweight desktop shell and environment diagnostics",
+      "record_type": "Work Item",
+      "phase": "P1",
+      "priority": "P1",
+      "status": "Backlog",
+      "depends_on": "P0.M0",
+      "engineering_gate": "G2",
+      "evidence_locator": null,
+      "last_evidence_date": null,
+      "blocker_decision": null,
+      "url": "https://app.notion.com/p/42c99868397f81188a50cf54d39057d5"
+    },
+    {
+      "id": "10",
+      "name": "P1.3 — Implement backup, restore and crash recovery",
+      "record_type": "Work Item",
+      "phase": "P1",
+      "priority": "P1",
+      "status": "Backlog",
+      "depends_on": "P1.2",
+      "engineering_gate": "G2",
+      "evidence_locator": null,
+      "last_evidence_date": null,
+      "blocker_decision": null,
+      "url": "https://app.notion.com/p/42c99868397f815f82bdf36a3d68ec17"
+    },
+    {
+      "id": "9",
+      "name": "P1.2 — Implement local BIM project database, IDs and transactions",
+      "record_type": "Work Item",
+      "phase": "P1",
+      "priority": "P1",
+      "status": "Backlog",
+      "depends_on": "P0.4, P1.1",
+      "engineering_gate": "G2",
+      "evidence_locator": null,
+      "last_evidence_date": null,
+      "blocker_decision": null,
+      "url": "https://app.notion.com/p/42c99868397f816f9789f98f1aab89b9"
+    },
+    {
+      "id": "11",
+      "name": "P1.M1 — Milestone: Local BIM foundation passes offline acceptance",
+      "record_type": "Milestone",
+      "phase": "P1",
+      "priority": "P1",
+      "status": "Backlog",
+      "depends_on": "P1.1, P1.2, P1.3",
+      "engineering_gate": "G2",
+      "evidence_locator": null,
+      "last_evidence_date": null,
+      "blocker_decision": null,
+      "url": "https://app.notion.com/p/42c99868397f8170b698f06440ee7fe6"
+    },
+    {
+      "id": "14",
+      "name": "P2.3 — Implement on-demand geometry and adaptive 3D viewport",
+      "record_type": "Work Item",
+      "phase": "P2",
+      "priority": "P1",
+      "status": "Backlog",
+      "depends_on": "P2.2, P0.3",
+      "engineering_gate": "G3",
+      "evidence_locator": null,
+      "last_evidence_date": null,
+      "blocker_decision": null,
+      "url": "https://app.notion.com/p/42c99868397f8138b172dc30e4bd8968"
+    },
+    {
+      "id": "12",
+      "name": "P2.1 — Implement 2D drafting canvas and navigation",
+      "record_type": "Work Item",
+      "phase": "P2",
+      "priority": "P1",
+      "status": "Backlog",
+      "depends_on": "P1.M1",
+      "engineering_gate": "G4",
+      "evidence_locator": null,
+      "last_evidence_date": null,
+      "blocker_decision": null,
+      "url": "https://app.notion.com/p/42c99868397f81a7a426d17c0a3cbd6e"
+    },
+    {
+      "id": "13",
+      "name": "P2.2 — Implement basic parametric architectural elements",
+      "record_type": "Work Item",
+      "phase": "P2",
+      "priority": "P1",
+      "status": "Backlog",
+      "depends_on": "P1.2, P2.1",
+      "engineering_gate": "G4",
+      "evidence_locator": null,
+      "last_evidence_date": null,
+      "blocker_decision": null,
+      "url": "https://app.notion.com/p/42c99868397f81cdae8ad0f358080963"
+    },
+    {
+      "id": "15",
+      "name": "P2.4 — Generate plan, elevation and section drawing views",
+      "record_type": "Work Item",
+      "phase": "P2",
+      "priority": "P2",
+      "status": "Backlog",
+      "depends_on": "P2.1, P2.2, P2.3",
+      "engineering_gate": "G4",
+      "evidence_locator": null,
+      "last_evidence_date": null,
+      "blocker_decision": null,
+      "url": "https://app.notion.com/p/42c99868397f810f975fd7e93c72ee2f"
+    },
+    {
+      "id": "16",
+      "name": "P3.1 — Define IFC schema support and entity mapping",
+      "record_type": "Work Item",
+      "phase": "P3",
+      "priority": "P1",
+      "status": "Backlog",
+      "depends_on": "P0.4, P1.M1, P2.2",
+      "engineering_gate": "G5",
+      "evidence_locator": null,
+      "last_evidence_date": null,
+      "blocker_decision": null,
+      "url": "https://app.notion.com/p/42c99868397f810894cde832735e5636"
+    },
+    {
+      "id": "17",
+      "name": "P3.2 — Implement IFC import/export and round-trip verification",
+      "record_type": "Work Item",
+      "phase": "P3",
+      "priority": "P1",
+      "status": "Backlog",
+      "depends_on": "P3.1, P2.3",
+      "engineering_gate": "G5",
+      "evidence_locator": null,
+      "last_evidence_date": null,
+      "blocker_decision": null,
+      "url": "https://app.notion.com/p/42c99868397f81bf9871c88504f0dd2e"
+    },
+    {
+      "id": "18",
+      "name": "P3.3 — Add IDS requirements and BCF issue exchange (scope-gated)",
+      "record_type": "Work Item",
+      "phase": "P3",
+      "priority": "P2",
+      "status": "Backlog",
+      "depends_on": "P3.1, P3.2",
+      "engineering_gate": "G5",
+      "evidence_locator": null,
+      "last_evidence_date": null,
+      "blocker_decision": null,
+      "url": "https://app.notion.com/p/42c99868397f8166aa7cc658c778d9d6"
+    },
+    {
+      "id": "19",
+      "name": "P4.1 — Design local revision journal and sync event contract",
+      "record_type": "Work Item",
+      "phase": "P4",
+      "priority": "P1",
+      "status": "Backlog",
+      "depends_on": "P1.2, P1.3",
+      "engineering_gate": "G6",
+      "evidence_locator": null,
+      "last_evidence_date": null,
+      "blocker_decision": null,
+      "url": "https://app.notion.com/p/42c99868397f8100a194da8368c4a944"
+    },
+    {
+      "id": "21",
+      "name": "P4.3 — Run offline sync, interruption and recovery adversarial suite",
+      "record_type": "Work Item",
+      "phase": "P4",
+      "priority": "P1",
+      "status": "Backlog",
+      "depends_on": "P4.1, P4.2",
+      "engineering_gate": "G6",
+      "evidence_locator": null,
+      "last_evidence_date": null,
+      "blocker_decision": null,
+      "url": "https://app.notion.com/p/42c99868397f8147a241cbfe3b08efdf"
+    },
+    {
+      "id": "20",
+      "name": "P4.2 — Implement conflict detection and reconciliation",
+      "record_type": "Work Item",
+      "phase": "P4",
+      "priority": "P1",
+      "status": "Backlog",
+      "depends_on": "P4.1",
+      "engineering_gate": "G6",
+      "evidence_locator": null,
+      "last_evidence_date": null,
+      "blocker_decision": null,
+      "url": "https://app.notion.com/p/42c99868397f81eb80ece856b83361b8"
+    },
+    {
+      "id": "23",
+      "name": "P5.2 — Define constrained deterministic Standards Rule Engine",
+      "record_type": "Work Item",
+      "phase": "P5",
+      "priority": "P1",
+      "status": "Backlog",
+      "depends_on": "P5.1, P1.2",
+      "engineering_gate": "G7",
+      "evidence_locator": null,
+      "last_evidence_date": null,
+      "blocker_decision": null,
+      "url": "https://app.notion.com/p/42c99868397f8121ae0fc9c2f973e15b"
+    },
+    {
+      "id": "22",
+      "name": "P5.1 — Implement standards registry and rights-aware metadata model",
+      "record_type": "Work Item",
+      "phase": "P5",
+      "priority": "P1",
+      "status": "Backlog",
+      "depends_on": "P0.5, P1.2",
+      "engineering_gate": "G7",
+      "evidence_locator": null,
+      "last_evidence_date": null,
+      "blocker_decision": null,
+      "url": "https://app.notion.com/p/42c99868397f813d9802ddd39d5bb79d"
+    },
+    {
+      "id": "24",
+      "name": "P5.3 — Build Standards Pack verification, offline install and update workflow",
+      "record_type": "Work Item",
+      "phase": "P5",
+      "priority": "P1",
+      "status": "Backlog",
+      "depends_on": "P5.1, P5.2",
+      "engineering_gate": "G7",
+      "evidence_locator": null,
+      "last_evidence_date": null,
+      "blocker_decision": null,
+      "url": "https://app.notion.com/p/42c99868397f81cca69acc81b66aa6b4"
+    },
+    {
+      "id": "25",
+      "name": "P6.1 — Define quantity conventions and ground-truth fixtures",
+      "record_type": "Work Item",
+      "phase": "P6",
+      "priority": "P1",
+      "status": "Backlog",
+      "depends_on": "P2.2, P2.3, P5.1",
+      "engineering_gate": "G8",
+      "evidence_locator": null,
+      "last_evidence_date": null,
+      "blocker_decision": null,
+      "url": "https://app.notion.com/p/42c99868397f8164bda8d5bb91c78201"
+    },
+    {
+      "id": "26",
+      "name": "P6.2 — Implement model-derived quantity takeoff and BOQ export",
+      "record_type": "Work Item",
+      "phase": "P6",
+      "priority": "P2",
+      "status": "Backlog",
+      "depends_on": "P6.1, P2.2, P2.3",
+      "engineering_gate": "G8",
+      "evidence_locator": null,
+      "last_evidence_date": null,
+      "blocker_decision": null,
+      "url": "https://app.notion.com/p/42c99868397f81a68245cdefa55e2ba8"
+    },
+    {
+      "id": "27",
+      "name": "P6.3 — Define bounded engineering checks and professional review boundary",
+      "record_type": "Work Item",
+      "phase": "P6",
+      "priority": "P2",
+      "status": "Backlog",
+      "depends_on": "P5.2, P5.3, P6.1",
+      "engineering_gate": "G8",
+      "evidence_locator": null,
+      "last_evidence_date": null,
+      "blocker_decision": null,
+      "url": "https://app.notion.com/p/42c99868397f81f8a42ff18011cc57ed"
+    },
+    {
+      "id": "29",
+      "name": "P7.2 — Build reproducible packaging and hardware compatibility matrix",
+      "record_type": "Work Item",
+      "phase": "P7",
+      "priority": "P1",
+      "status": "Backlog",
+      "depends_on": "P1.1, P2.3, P7.1",
+      "engineering_gate": "G9",
+      "evidence_locator": null,
+      "last_evidence_date": null,
+      "blocker_decision": null,
+      "url": "https://app.notion.com/p/42c99868397f81988a7ee905169d38e6"
+    },
+    {
+      "id": "31",
+      "name": "P7.4 — Independent acceptance, release readiness and closure pack",
+      "record_type": "Work Item",
+      "phase": "P7",
+      "priority": "P1",
+      "status": "Backlog",
+      "depends_on": "P7.1, P7.2, P7.3 and all required phase milestones",
+      "engineering_gate": "G9",
+      "evidence_locator": null,
+      "last_evidence_date": null,
+      "blocker_decision": null,
+      "url": "https://app.notion.com/p/42c99868397f81da816dcad569bea6ba"
+    },
+    {
+      "id": "28",
+      "name": "P7.1 — Complete threat model, dependency audit and license compliance",
+      "record_type": "Work Item",
+      "phase": "P7",
+      "priority": "P1",
+      "status": "Backlog",
+      "depends_on": "P0.3, P1.1, P1.2",
+      "engineering_gate": "G9",
+      "evidence_locator": null,
+      "last_evidence_date": null,
+      "blocker_decision": null,
+      "url": "https://app.notion.com/p/42c99868397f81fda9ceda5a29a28777"
+    },
+    {
+      "id": "30",
+      "name": "P7.3 — Implement optional HSMART/HSO integration adapters",
+      "record_type": "Work Item",
+      "phase": "P7",
+      "priority": "P2",
+      "status": "Backlog",
+      "depends_on": "P4.1, P5.1, P7.1",
+      "engineering_gate": "G9",
+      "evidence_locator": null,
+      "last_evidence_date": null,
+      "blocker_decision": null,
+      "url": "https://app.notion.com/p/42c99868397f8109884cf63211cc3da3"
+    },
+    {
+      "id": "32",
+      "name": "X.1 — Verify PRE–RPEDS AFSA host adapter and roadmap persistence",
+      "record_type": "Work Item",
+      "phase": "Cross-cutting",
+      "priority": "P0",
+      "status": "Backlog",
+      "depends_on": "P0.M0",
+      "engineering_gate": "G0",
+      "evidence_locator": null,
+      "last_evidence_date": null,
+      "blocker_decision": null,
+      "url": "https://app.notion.com/p/42c99868397f81f9b6a4d08d35442a98"
+    }
+  ],
+  "p0_work_items": [
+    {
+      "id": "1",
+      "name": "P0.1 — Discover target users, constraints and priority workflows",
+      "record_type": "Work Item",
+      "phase": "P0",
+      "priority": "P0",
+      "status": "Backlog",
+      "depends_on": "None",
+      "engineering_gate": "G0",
+      "evidence_locator": "<mention url=\"https://app.notion.com/p/42c99868397f81f6bce6d24b1df4b513\">11 — P0.1 User, Workflow & Constraint Discovery Workbook v0.1-draft</mention>",
+      "last_evidence_date": "2026-12-14",
+      "blocker_decision": "DISCOVERY\\_FRAMEWORK\\_READY. Seven candidate segments and eight initial workflow hypotheses are documented. Product owner has now provided WT-01 as the primary end-to-end workflow direction (S00–S13): brainstorming/concept, simple-to-complex modeling, architecture, structural/civil, MEP, interior/exterior, federated coordination, construction drawings, model-linked BOQ/AHSP and dated regional unit prices, standards/QA, delivery, revision and handover. This is USER\\_PROVIDED scope mapping, not customer validation. Actual project walkthrough, primary user segment, jurisdiction/authority, standards editions/rights, AHSP/price basis and hardware evidence remain pending. Preserve Status=Backlog.",
+      "url": "https://app.notion.com/p/42c99868397f813889afe72021758edd"
+    },
+    {
+      "id": "2",
+      "name": "P0.2 — Define legacy and low-spec reference hardware matrix",
+      "record_type": "Work Item",
+      "phase": "P0",
+      "priority": "P0",
+      "status": "Backlog",
+      "depends_on": "P0.1",
+      "engineering_gate": "G3",
+      "evidence_locator": "<mention url=\"https://app.notion.com/p/42c99868397f8111a97fdeec02325653\">10 — P0.2 Reference Hardware Inventory & Benchmark Protocol v0.1-draft</mention>",
+      "last_evidence_date": "2026-12-05",
+      "blocker_decision": "CAPTURE\\_TEMPLATE\\_READY. Awaiting P0.1 target-user/workflow baseline and nominated physical/virtual test devices with exact CPU, cores/threads, RAM, storage, GPU/iGPU, OS build and driver evidence. No device has been verified; no benchmark or compatibility claim. Preserve Status=Backlog.",
+      "url": "https://app.notion.com/p/42c99868397f815b968eeb5f0bd1deb6"
+    },
+    {
+      "id": "3",
+      "name": "P0.3 — Audit candidate technologies, source provenance and licenses",
+      "record_type": "Work Item",
+      "phase": "P0",
+      "priority": "P0",
+      "status": "Backlog",
+      "depends_on": "P0.2",
+      "engineering_gate": "G1",
+      "evidence_locator": "<mention url=\"https://app.notion.com/p/42c99868397f81309abbf69d61cb8c45\">09 — P0.3 Technical Candidate & License Reconnaissance v0.1-draft</mention>",
+      "last_evidence_date": "2026-12-05",
+      "blocker_decision": "PREPARATORY\\_DESK\\_RESEARCH\\_CAPTURED. P0.3 completion remains gated by P0.2 hardware baseline and equal-condition benchmark. No stack selected; no source/dependency installed. Preserve Status=Backlog pending roadmap approval and dependency completion.",
+      "url": "https://app.notion.com/p/42c99868397f814bae7ceb34f5c3a0d7"
+    },
+    {
+      "id": "4",
+      "name": "P0.4 — Define BIM domain model, object identity and unit contracts",
+      "record_type": "Work Item",
+      "phase": "P0",
+      "priority": "P0",
+      "status": "Backlog",
+      "depends_on": "P0.1, P0.3",
+      "engineering_gate": "G1",
+      "evidence_locator": null,
+      "last_evidence_date": null,
+      "blocker_decision": null,
+      "url": "https://app.notion.com/p/42c99868397f817e92a0f7747c02d9b2"
+    },
+    {
+      "id": "5",
+      "name": "P0.5 — Build standards authority, edition and rights register",
+      "record_type": "Work Item",
+      "phase": "P0",
+      "priority": "P0",
+      "status": "Backlog",
+      "depends_on": "P0.1",
+      "engineering_gate": "G7",
+      "evidence_locator": null,
+      "last_evidence_date": null,
+      "blocker_decision": null,
+      "url": "https://app.notion.com/p/42c99868397f81f7ab93eb11b81aa897"
+    },
+    {
+      "id": "6",
+      "name": "P0.6 — Produce PRD, system architecture and approval package",
+      "record_type": "Work Item",
+      "phase": "P0",
+      "priority": "P0",
+      "status": "Backlog",
+      "depends_on": "P0.1, P0.2, P0.3, P0.4, P0.5",
+      "engineering_gate": "G0",
+      "evidence_locator": null,
+      "last_evidence_date": null,
+      "blocker_decision": null,
+      "url": "https://app.notion.com/p/42c99868397f8188adf9d97b78eb0e6e"
+    },
+    {
+      "id": "7",
+      "name": "P0.M0 — Milestone: Product and architecture baseline approved",
+      "record_type": "Milestone",
+      "phase": "P0",
+      "priority": "P0",
+      "status": "Backlog",
+      "depends_on": "P0.1 through P0.6",
+      "engineering_gate": "G0",
+      "evidence_locator": null,
+      "last_evidence_date": null,
+      "blocker_decision": null,
+      "url": "https://app.notion.com/p/42c99868397f817abe3ed7f7d7c04d09"
+    }
+  ],
+  "external_source_documents": [
+    {
+      "number": "05",
+      "title": "05 — BIM-SALABIM Universal Standards Intelligence Engine & Standards Pack Lifecycle v0.1",
+      "id": "42c99868397f81fb8082f124b4ac2a17",
+      "url": "https://app.notion.com/p/42c99868397f81fb8082f124b4ac2a17",
+      "disposition": "Standards architecture reference; editions/rights unresolved",
+      "modified": "2026-12-04T17:38:00.309Z",
+      "content_chars": 11870,
+      "external_urls": []
+    },
+    {
+      "number": "09",
+      "title": "09 — P0.3 Technical Candidate & License Reconnaissance v0.1-draft",
+      "id": "42c99868397f81309abbf69d61cb8c45",
+      "url": "https://app.notion.com/p/42c99868397f81309abbf69d61cb8c45",
+      "disposition": "Preparatory research / P0.3 not done",
+      "modified": "2026-12-04T18:09:16.043Z",
+      "content_chars": 19958,
+      "external_urls": [
+        "http://docs.rs",
+        "http://Docs.rs",
+        "https://github.com/tauri-apps/tauri/blob/dev/Cargo.toml",
+        "https://github.com/emilk/egui/blob/main/Cargo.toml",
+        "https://github.com/slint-ui/slint/blob/master/Cargo.toml",
+        "https://github.com/gfx-rs/wgpu/blob/trunk/Cargo.toml",
+        "https://github.com/Open-Cascade-SAS/OCCT/blob/master/README.md",
+        "https://github.com/Open-Cascade-SAS/OCCT/blob/master/LICENSE_LGPL_21.txt",
+        "https://github.com/IfcOpenShell/IfcOpenShell/blob/v0.9.0/README.md",
+        "https://github.com/ricosjp/truck/blob/master/LICENSE",
+        "https://github.com/elalish/manifold/blob/master/LICENSE",
+        "https://github.com/mmiscool/next.BREP.io_RUST_BREP_KERNEL/blob/master/Cargo.toml",
+        "https://tauri.app/release/tauri/v2.13.0/",
+        "https://v2.tauri.app/concept/architecture/",
+        "https://github.com/emilk/egui/releases/tag/0.38.0",
+        "https://github.com/slint-ui/slint/blob/master/LICENSE.md",
+        "https://slint.dev/faqs",
+        "https://github.com/gfx-rs/wgpu/releases/tag/v30.0.2",
+        "https://github.com/Open-Cascade-SAS/OCCT/releases/tag/V8_0_2",
+        "https://github.com/ricosjp/truck/blob/master/README.md",
+        "https://github.com/elalish/manifold/releases/tag/v3.5.5",
+        "https://packages.fedoraproject.org/pkgs/manifold/manifold/",
+        "https://ifcopenshell.org/",
+        "https://docs.rs/crate/BREP_kernel/latest",
+        "https://www.sqlite.org/copyright.html",
+        "https://www.sqlite.org/purchase/license"
+      ]
+    },
+    {
+      "number": "14",
+      "title": "14 — BIM-SALABIM Adaptive Computational Architecture (ACA) Baseline v0.1.0-draft",
+      "id": "43799868397f813499edc6c0b6eb51cc",
+      "url": "https://app.notion.com/p/43799868397f813499edc6c0b6eb51cc",
+      "disposition": "Draft / not approved for implementation",
+      "modified": "2026-12-16T06:38:55.047Z",
+      "content_chars": 82835,
+      "external_urls": [
+        "https://docs.slint.dev/latest/docs/slint/guide/backends-and-renderers/backends_and_renderers/",
+        "https://doc.rust-lang.org/stable/rustc/platform-support.html",
+        "https://sqlite.org/wal.html",
+        "https://developer.android.com/topic/performance/memory",
+        "https://docs.ifcopenshell.org/ifcopenshell-python/geometry_processing.html"
+      ]
+    },
+    {
+      "number": "15",
+      "title": "15 — ACA Independent Red-Team Architecture Review v0.1.0",
+      "id": "43799868397f8104ae8fcb304d35936e",
+      "url": "https://app.notion.com/p/43799868397f8104ae8fcb304d35936e",
+      "disposition": "Internal desk review; external review not performed",
+      "modified": "2026-12-15T09:27:02.491Z",
+      "content_chars": 28597,
+      "external_urls": [
+        "https://doc.rust-lang.org/stable/rustc/platform-support.html](https://doc.rust-lang.org/stable/rustc/platform-support.html",
+        "https://sqlite.org/wal.html](https://sqlite.org/wal.html",
+        "https://developer.android.com/topic/performance/memory-management](https://developer.android.com/topic/performance/memory-management"
+      ]
+    },
+    {
+      "number": "16",
+      "title": "16 — EAC-ACA-001 Engineering Architecture Contract v0.2.0-draft",
+      "id": "43799868397f81629adff1d474a619f9",
+      "url": "https://app.notion.com/p/43799868397f81629adff1d474a619f9",
+      "disposition": "Draft / external review and GOV-01 pending",
+      "modified": "2026-12-15T09:26:01.730Z",
+      "content_chars": 33638,
+      "external_urls": []
+    },
+    {
+      "number": "17",
+      "title": "17 — CCP-P0.1-ACA-001 Controlled Change Packet",
+      "id": "43799868397f8198a268c899d1607eb1",
+      "url": "https://app.notion.com/p/43799868397f8198a268c899d1607eb1",
+      "disposition": "Proposed / not applied / not approved",
+      "modified": "2026-12-15T09:15:58.042Z",
+      "content_chars": 7687,
+      "external_urls": []
+    },
+    {
+      "number": "18",
+      "title": "18 — CCP-P0.2-ACA-001 Controlled Change Packet",
+      "id": "43799868397f8119a8c9d48c54aac3a9",
+      "url": "https://app.notion.com/p/43799868397f8119a8c9d48c54aac3a9",
+      "disposition": "Proposed / not applied / not approved",
+      "modified": "2026-12-15T09:15:59.539Z",
+      "content_chars": 8565,
+      "external_urls": []
+    },
+    {
+      "number": "19",
+      "title": "19 — CCP-P0.3-ACA-001 Controlled Change Packet",
+      "id": "43799868397f812f8c87e33a3681adec",
+      "url": "https://app.notion.com/p/43799868397f812f8c87e33a3681adec",
+      "disposition": "Proposed / not applied / not approved",
+      "modified": "2026-12-15T09:27:00.888Z",
+      "content_chars": 13204,
+      "external_urls": []
+    },
+    {
+      "number": "20",
+      "title": "20 — ACA Independent Reviewer Dossier & GOV-01 Decision Register",
+      "id": "43799868397f81ceae15d646ac5e32cd",
+      "url": "https://app.notion.com/p/43799868397f81ceae15d646ac5e32cd",
+      "disposition": "Review package ready / external reviewer not engaged / GOV-01 pending",
+      "modified": "2026-12-15T09:24:14.381Z",
+      "content_chars": 11559,
+      "external_urls": []
+    },
+    {
+      "number": "21",
+      "title": "21 — BIM-SALABIM DCE Research & Architecture Work Package v0.1.0-draft",
+      "id": "43899868397f81518497f939cd56ea8d",
+      "url": "https://app.notion.com/p/43899868397f81518497f939cd56ea8d",
+      "disposition": "Draft / proposed / no implementation authorized",
+      "modified": "2026-12-16T06:38:57.269Z",
+      "content_chars": 44770,
+      "external_urls": [
+        "https://aps.autodesk.com/en/docs/design-automation/v3/overview",
+        "https://aps.autodesk.com/apis-and-services/revit-automation-api",
+        "https://aps.autodesk.com/en/docs/design-automation/v3/developers_guide/support-for-regionalization/",
+        "https://www.bentley.com/en/products/itwin-capture-cloud-services/",
+        "https://docs.hypar.io/",
+        "https://calq.live/workflows/browser-bim-modelling",
+        "https://calq.live/workflows/ifc-and-open-bim",
+        "https://help.snaptrude.com/en/articles/17761357-system-requirements-and-supported-browsers",
+        "https://www.graphisoft.com/en-us/plans-and-products/bimcloud/"
+      ]
+    },
+    {
+      "number": "22",
+      "title": "22 — BIM-SALABIM Shared Design Asset Ecosystem (SDAE) Architecture & Capability Specification v0.1.0-draft",
+      "id": "43899868397f81f7afded72e3af5b0d7",
+      "url": "https://app.notion.com/p/43899868397f81f7afded72e3af5b0d7",
+      "disposition": "Proposed / draft / not approved for implementation",
+      "modified": "2026-12-16T06:39:00.676Z",
+      "content_chars": 43678,
+      "external_urls": [
+        "https://www.bimobject.com/",
+        "https://source.thenbs.com/",
+        "https://market.bimsmith.com/",
+        "https://www.arcat.com/",
+        "https://3dwarehouse.sketchup.com/",
+        "https://grabcad.com/library",
+        "https://polyhaven.com/",
+        "https://www.blendkit.com/",
+        "https://sketchfab.com/",
+        "https://www.fab.com/",
+        "https://speckle.systems/exchange-design-data/",
+        "https://www.buildingsmart.org/users/services/buildingsmart-data-dictionary/",
+        "https://www.buildingsmart.org/standards/bsi-standards/industry-foundation-classes/",
+        "https://3dwarehouse.sketchup.com/tou",
+        "https://business.bimobject.com/terms-of-service-eula",
+        "https://developer.bimobject.com/",
+        "https://polyhaven.com/en/license",
+        "https://www.blendkit.com/docs/licenses/",
+        "https://help.grabcad.com/article/246-how-can-models-be-used-and-shared?locale=en",
+        "https://help.sketchup.com/en/3d-warehouse/3d-warehouse",
+        "https://www.thenbs.com/products/nbs-source/bim-library",
+        "https://bimsmith.com/help/getting-started-bimsmith-market/What-is-BIMsmith-Market",
+        "https://help.grabcad.com/article/122-what-is-the-grabcad-community"
+      ]
+    },
+    {
+      "number": "23",
+      "title": "23 — BIM-SALABIM Adaptive Conversion & Interoperability Engine (ACIE) Architecture Specification v0.1.0-draft",
+      "id": "43899868397f812d9f9ccc0c23712600",
+      "url": "https://app.notion.com/p/43899868397f812d9f9ccc0c23712600",
+      "disposition": "Proposed / draft / adapters not implemented",
+      "modified": "2026-12-16T06:38:58.906Z",
+      "content_chars": 47597,
+      "external_urls": [
+        "https://docs.ifcopenshell.org/ifcconvert.html",
+        "https://docs.ifcopenshell.org/ifcconvert/usage.html",
+        "https://docs.ifcopenshell.org/ifcopenshell/geometry_iterator.html",
+        "https://github.com/assimp/assimp/blob/master/doc/Fileformats.md",
+        "https://docs.blender.org/manual/en/latest/files/import_export/index.html",
+        "https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/Import_Export.md",
+        "https://www.opendesign.com/products/drawings",
+        "https://docs.opendesign.com/",
+        "https://aps.autodesk.com/en/docs/model-derivative/v2/overview",
+        "https://aps.autodesk.com/en/docs/model-derivative/v2/overview/supported-translations",
+        "https://registry.khronos.org/glTF/"
+      ]
+    },
+    {
+      "number": "24",
+      "title": "24 — BIM-SALABIM FLOSS Repository Reuse & Integration Program v0.4.0-draft",
+      "id": "43899868397f81d7aa3ee925cdf41a7b",
+      "url": "https://app.notion.com/p/43899868397f81d7aa3ee925cdf41a7b",
+      "disposition": "Research baseline / draft / no implementation authorized",
+      "modified": "2026-12-16T07:11:58.239Z",
+      "content_chars": 72740,
+      "external_urls": [
+        "https://awesome-aeco.org/categories/bim/",
+        "https://awesome-aeco.org/categories/cad/",
+        "https://awesome-aeco.org/tags/ifc/",
+        "https://github.com/IfcOpenShell/IfcOpenShell",
+        "https://bonsaibim.org/",
+        "https://github.com/FreeCAD/FreeCAD",
+        "https://github.com/xBimTeam/XbimEssentials",
+        "https://github.com/opensourceBIM/BIMserver",
+        "https://github.com/buildingSMART/IDS",
+        "https://ifcopenshell.org/downloads.html",
+        "https://github.com/ThatOpen/engine_web-ifc",
+        "https://github.com/ThatOpen/engine_components",
+        "https://github.com/xeokit/xeokit-sdk",
+        "https://github.com/xeokit/xeokit-bim-viewer",
+        "https://github.com/kovacsv/Online3DViewer",
+        "https://github.com/Open-Cascade-SAS/OCCT",
+        "https://github.com/CadQuery/cadquery",
+        "https://github.com/LibreCAD/LibreCAD",
+        "https://github.com/openscad/openscad",
+        "https://github.com/gmsh-project/gmsh",
+        "https://github.com/OpenSees/OpenSees",
+        "https://github.com/ElmerCSC/elmerfem",
+        "https://github.com/NatLabRockies/EnergyPlus",
+        "https://github.com/NatLabRockies/OpenStudio",
+        "https://github.com/ladybug-tools",
+        "https://openfoam.org/",
+        "https://github.com/qgis/QGIS",
+        "https://github.com/buildingSMART/bSDD",
+        "https://github.com/QwenLM/Qwen3-VL",
+        "https://github.com/QwenLM/Qwen3-Omni",
+        "https://github.com/ggml-org/llama.cpp",
+        "https://github.com/sgl-project/sglang",
+        "https://github.com/k2-fsa/sherpa-onnx",
+        "https://github.com/SYSTRAN/faster-whisper",
+        "https://github.com/langchain-ai/langgraph",
+        "https://github.com/BerriAI/litellm",
+        "https://huggingface.co/ridloabelian/nusaspeak-speecht5-id",
+        "https://github.com/Urdemonlord/laras-tts",
+        "https://github.com/OSGeo/gdal",
+        "https://github.com/OSGeo/PROJ",
+        "https://github.com/opensourceBIM/BIMserver/wiki/License",
+        "https://github.com/xeokit/xeokit-sdk/wiki/License",
+        "https://gmsh.info/",
+        "https://github.com/NatLabRockies/OpenStudio/blob/develop/LICENSE.md",
+        "https://github.com/ElmerCSC/elmerfem/blob/devel/LICENSE.md",
+        "https://www.ladybug.tools/about",
+        "https://github.com/buildingSMART/IDS/blob/development/LICENSE",
+        "https://api.bsdd.buildingsmart.org"
+      ]
+    },
+    {
+      "number": "25",
+      "title": "25 — BIM-SALABIM Intelligent Interaction & AI Orchestration Layer (AIIL) Architecture v0.3.0-draft",
+      "id": "43899868397f81ddabcfecf44dc0c3d2",
+      "url": "https://app.notion.com/p/43899868397f81ddabcfecf44dc0c3d2",
+      "disposition": "Architecture proposal / draft / not approved for implementation",
+      "modified": "2026-12-16T07:11:33.743Z",
+      "content_chars": 61050,
+      "external_urls": [
+        "https://github.com/QwenLM/Qwen3-VL",
+        "https://github.com/QwenLM/Qwen3-Omni",
+        "https://github.com/ggml-org/llama.cpp",
+        "https://github.com/sgl-project/sglang",
+        "https://github.com/k2-fsa/sherpa-onnx",
+        "https://github.com/SYSTRAN/faster-whisper",
+        "https://github.com/langchain-ai/langgraph",
+        "https://github.com/BerriAI/litellm",
+        "https://huggingface.co/ridloabelian/nusaspeak-speecht5-id",
+        "https://github.com/Urdemonlord/laras-tts",
+        "https://github.com/ggml-org/llama.cpp/blob/master/docs/multimodal.md",
+        "https://langchain-ai.github.io/langgraph/concepts/persistence/",
+        "https://langchain-ai.github.io/langgraph/concepts/human_in_the_loop/",
+        "https://docs.litellm.ai/",
+        "https://docs.litellm.ai/docs/supported_endpoints",
+        "https://docs.litellm.ai/docs/providers/",
+        "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/specification/2026-07-28/server/tools.mdx",
+        "https://a2a-protocol.org/v1.0.0/specification/",
+        "https://a2a-protocol.org/v1.0.1/topics/a2a-and-mcp/",
+        "https://www.sciencedirect.com/science/article/pii/S0169023X26000285",
+        "https://www.sciencedirect.com/science/article/abs/pii/S0926580526001202",
+        "https://arxiv.org/abs/2605.13236",
+        "https://www.sciencedirect.com/science/article/pii/S092658052600244X"
+      ]
+    }
+  ],
+  "external_sources": [
+    {
+      "url": "http://docs.rs",
+      "referenced_by": [
+        "09"
+      ]
+    },
+    {
+      "url": "https://3dwarehouse.sketchup.com/",
+      "referenced_by": [
+        "22"
+      ]
+    },
+    {
+      "url": "https://3dwarehouse.sketchup.com/tou",
+      "referenced_by": [
+        "22"
+      ]
+    },
+    {
+      "url": "https://a2a-protocol.org/v1.0.0/specification/",
+      "referenced_by": [
+        "25"
+      ]
+    },
+    {
+      "url": "https://a2a-protocol.org/v1.0.1/topics/a2a-and-mcp/",
+      "referenced_by": [
+        "25"
+      ]
+    },
+    {
+      "url": "https://api.bsdd.buildingsmart.org",
+      "referenced_by": [
+        "24"
+      ]
+    },
+    {
+      "url": "https://aps.autodesk.com/apis-and-services/revit-automation-api",
+      "referenced_by": [
+        "21"
+      ]
+    },
+    {
+      "url": "https://aps.autodesk.com/en/docs/design-automation/v3/developers_guide/support-for-regionalization/",
+      "referenced_by": [
+        "21"
+      ]
+    },
+    {
+      "url": "https://aps.autodesk.com/en/docs/design-automation/v3/overview",
+      "referenced_by": [
+        "21"
+      ]
+    },
+    {
+      "url": "https://aps.autodesk.com/en/docs/model-derivative/v2/overview",
+      "referenced_by": [
+        "23"
+      ]
+    },
+    {
+      "url": "https://aps.autodesk.com/en/docs/model-derivative/v2/overview/supported-translations",
+      "referenced_by": [
+        "23"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2605.13236",
+      "referenced_by": [
+        "25"
+      ]
+    },
+    {
+      "url": "https://awesome-aeco.org/categories/bim/",
+      "referenced_by": [
+        "24"
+      ]
+    },
+    {
+      "url": "https://awesome-aeco.org/categories/cad/",
+      "referenced_by": [
+        "24"
+      ]
+    },
+    {
+      "url": "https://awesome-aeco.org/tags/ifc/",
+      "referenced_by": [
+        "24"
+      ]
+    },
+    {
+      "url": "https://bimsmith.com/help/getting-started-bimsmith-market/What-is-BIMsmith-Market",
+      "referenced_by": [
+        "22"
+      ]
+    },
+    {
+      "url": "https://bonsaibim.org/",
+      "referenced_by": [
+        "24"
+      ]
+    },
+    {
+      "url": "https://business.bimobject.com/terms-of-service-eula",
+      "referenced_by": [
+        "22"
+      ]
+    },
+    {
+      "url": "https://calq.live/workflows/browser-bim-modelling",
+      "referenced_by": [
+        "21"
+      ]
+    },
+    {
+      "url": "https://calq.live/workflows/ifc-and-open-bim",
+      "referenced_by": [
+        "21"
+      ]
+    },
+    {
+      "url": "https://developer.android.com/topic/performance/memory",
+      "referenced_by": [
+        "14"
+      ]
+    },
+    {
+      "url": "https://developer.android.com/topic/performance/memory-management](https://developer.android.com/topic/performance/memory-management",
+      "referenced_by": [
+        "15"
+      ]
+    },
+    {
+      "url": "https://developer.bimobject.com/",
+      "referenced_by": [
+        "22"
+      ]
+    },
+    {
+      "url": "https://doc.rust-lang.org/stable/rustc/platform-support.html",
+      "referenced_by": [
+        "14"
+      ]
+    },
+    {
+      "url": "https://doc.rust-lang.org/stable/rustc/platform-support.html](https://doc.rust-lang.org/stable/rustc/platform-support.html",
+      "referenced_by": [
+        "15"
+      ]
+    },
+    {
+      "url": "https://docs.blender.org/manual/en/latest/files/import_export/index.html",
+      "referenced_by": [
+        "23"
+      ]
+    },
+    {
+      "url": "https://docs.hypar.io/",
+      "referenced_by": [
+        "21"
+      ]
+    },
+    {
+      "url": "https://docs.ifcopenshell.org/ifcconvert.html",
+      "referenced_by": [
+        "23"
+      ]
+    },
+    {
+      "url": "https://docs.ifcopenshell.org/ifcconvert/usage.html",
+      "referenced_by": [
+        "23"
+      ]
+    },
+    {
+      "url": "https://docs.ifcopenshell.org/ifcopenshell-python/geometry_processing.html",
+      "referenced_by": [
+        "14"
+      ]
+    },
+    {
+      "url": "https://docs.ifcopenshell.org/ifcopenshell/geometry_iterator.html",
+      "referenced_by": [
+        "23"
+      ]
+    },
+    {
+      "url": "https://docs.litellm.ai/",
+      "referenced_by": [
+        "25"
+      ]
+    },
+    {
+      "url": "https://docs.litellm.ai/docs/providers/",
+      "referenced_by": [
+        "25"
+      ]
+    },
+    {
+      "url": "https://docs.litellm.ai/docs/supported_endpoints",
+      "referenced_by": [
+        "25"
+      ]
+    },
+    {
+      "url": "https://docs.opendesign.com/",
+      "referenced_by": [
+        "23"
+      ]
+    },
+    {
+      "url": "https://docs.rs/crate/BREP_kernel/latest",
+      "referenced_by": [
+        "09"
+      ]
+    },
+    {
+      "url": "https://docs.slint.dev/latest/docs/slint/guide/backends-and-renderers/backends_and_renderers/",
+      "referenced_by": [
+        "14"
+      ]
+    },
+    {
+      "url": "https://github.com/assimp/assimp/blob/master/doc/Fileformats.md",
+      "referenced_by": [
+        "23"
+      ]
+    },
+    {
+      "url": "https://github.com/BerriAI/litellm",
+      "referenced_by": [
+        "24",
+        "25"
+      ]
+    },
+    {
+      "url": "https://github.com/buildingSMART/bSDD",
+      "referenced_by": [
+        "24"
+      ]
+    },
+    {
+      "url": "https://github.com/buildingSMART/IDS",
+      "referenced_by": [
+        "24"
+      ]
+    },
+    {
+      "url": "https://github.com/buildingSMART/IDS/blob/development/LICENSE",
+      "referenced_by": [
+        "24"
+      ]
+    },
+    {
+      "url": "https://github.com/CadQuery/cadquery",
+      "referenced_by": [
+        "24"
+      ]
+    },
+    {
+      "url": "https://github.com/elalish/manifold/blob/master/LICENSE",
+      "referenced_by": [
+        "09"
+      ]
+    },
+    {
+      "url": "https://github.com/elalish/manifold/releases/tag/v3.5.5",
+      "referenced_by": [
+        "09"
+      ]
+    },
+    {
+      "url": "https://github.com/ElmerCSC/elmerfem",
+      "referenced_by": [
+        "24"
+      ]
+    },
+    {
+      "url": "https://github.com/ElmerCSC/elmerfem/blob/devel/LICENSE.md",
+      "referenced_by": [
+        "24"
+      ]
+    },
+    {
+      "url": "https://github.com/emilk/egui/blob/main/Cargo.toml",
+      "referenced_by": [
+        "09"
+      ]
+    },
+    {
+      "url": "https://github.com/emilk/egui/releases/tag/0.38.0",
+      "referenced_by": [
+        "09"
+      ]
+    },
+    {
+      "url": "https://github.com/FreeCAD/FreeCAD",
+      "referenced_by": [
+        "24"
+      ]
+    },
+    {
+      "url": "https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/Import_Export.md",
+      "referenced_by": [
+        "23"
+      ]
+    },
+    {
+      "url": "https://github.com/gfx-rs/wgpu/blob/trunk/Cargo.toml",
+      "referenced_by": [
+        "09"
+      ]
+    },
+    {
+      "url": "https://github.com/gfx-rs/wgpu/releases/tag/v30.0.2",
+      "referenced_by": [
+        "09"
+      ]
+    },
+    {
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "referenced_by": [
+        "24",
+        "25"
+      ]
+    },
+    {
+      "url": "https://github.com/ggml-org/llama.cpp/blob/master/docs/multimodal.md",
+      "referenced_by": [
+        "25"
+      ]
+    },
+    {
+      "url": "https://github.com/gmsh-project/gmsh",
+      "referenced_by": [
+        "24"
+      ]
+    },
+    {
+      "url": "https://github.com/IfcOpenShell/IfcOpenShell",
+      "referenced_by": [
+        "24"
+      ]
+    },
+    {
+      "url": "https://github.com/IfcOpenShell/IfcOpenShell/blob/v0.9.0/README.md",
+      "referenced_by": [
+        "09"
+      ]
+    },
+    {
+      "url": "https://github.com/k2-fsa/sherpa-onnx",
+      "referenced_by": [
+        "24",
+        "25"
+      ]
+    },
+    {
+      "url": "https://github.com/kovacsv/Online3DViewer",
+      "referenced_by": [
+        "24"
+      ]
+    },
+    {
+      "url": "https://github.com/ladybug-tools",
+      "referenced_by": [
+        "24"
+      ]
+    },
+    {
+      "url": "https://github.com/langchain-ai/langgraph",
+      "referenced_by": [
+        "24",
+        "25"
+      ]
+    },
+    {
+      "url": "https://github.com/LibreCAD/LibreCAD",
+      "referenced_by": [
+        "24"
+      ]
+    },
+    {
+      "url": "https://github.com/mmiscool/next.BREP.io_RUST_BREP_KERNEL/blob/master/Cargo.toml",
+      "referenced_by": [
+        "09"
+      ]
+    },
+    {
+      "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/specification/2026-07-28/server/tools.mdx",
+      "referenced_by": [
+        "25"
+      ]
+    },
+    {
+      "url": "https://github.com/NatLabRockies/EnergyPlus",
+      "referenced_by": [
+        "24"
+      ]
+    },
+    {
+      "url": "https://github.com/NatLabRockies/OpenStudio",
+      "referenced_by": [
+        "24"
+      ]
+    },
+    {
+      "url": "https://github.com/NatLabRockies/OpenStudio/blob/develop/LICENSE.md",
+      "referenced_by": [
+        "24"
+      ]
+    },
+    {
+      "url": "https://github.com/Open-Cascade-SAS/OCCT",
+      "referenced_by": [
+        "24"
+      ]
+    },
+    {
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/master/LICENSE_LGPL_21.txt",
+      "referenced_by": [
+        "09"
+      ]
+    },
+    {
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/blob/master/README.md",
+      "referenced_by": [
+        "09"
+      ]
+    },
+    {
+      "url": "https://github.com/Open-Cascade-SAS/OCCT/releases/tag/V8_0_2",
+      "referenced_by": [
+        "09"
+      ]
+    },
+    {
+      "url": "https://github.com/openscad/openscad",
+      "referenced_by": [
+        "24"
+      ]
+    },
+    {
+      "url": "https://github.com/OpenSees/OpenSees",
+      "referenced_by": [
+        "24"
+      ]
+    },
+    {
+      "url": "https://github.com/opensourceBIM/BIMserver",
+      "referenced_by": [
+        "24"
+      ]
+    },
+    {
+      "url": "https://github.com/opensourceBIM/BIMserver/wiki/License",
+      "referenced_by": [
+        "24"
+      ]
+    },
+    {
+      "url": "https://github.com/OSGeo/gdal",
+      "referenced_by": [
+        "24"
+      ]
+    },
+    {
+      "url": "https://github.com/OSGeo/PROJ",
+      "referenced_by": [
+        "24"
+      ]
+    },
+    {
+      "url": "https://github.com/qgis/QGIS",
+      "referenced_by": [
+        "24"
+      ]
+    },
+    {
+      "url": "https://github.com/QwenLM/Qwen3-Omni",
+      "referenced_by": [
+        "24",
+        "25"
+      ]
+    },
+    {
+      "url": "https://github.com/QwenLM/Qwen3-VL",
+      "referenced_by": [
+        "24",
+        "25"
+      ]
+    },
+    {
+      "url": "https://github.com/ricosjp/truck/blob/master/LICENSE",
+      "referenced_by": [
+        "09"
+      ]
+    },
+    {
+      "url": "https://github.com/ricosjp/truck/blob/master/README.md",
+      "referenced_by": [
+        "09"
+      ]
+    },
+    {
+      "url": "https://github.com/sgl-project/sglang",
+      "referenced_by": [
+        "24",
+        "25"
+      ]
+    },
+    {
+      "url": "https://github.com/slint-ui/slint/blob/master/Cargo.toml",
+      "referenced_by": [
+        "09"
+      ]
+    },
+    {
+      "url": "https://github.com/slint-ui/slint/blob/master/LICENSE.md",
+      "referenced_by": [
+        "09"
+      ]
+    },
+    {
+      "url": "https://github.com/SYSTRAN/faster-whisper",
+      "referenced_by": [
+        "24",
+        "25"
+      ]
+    },
+    {
+      "url": "https://github.com/tauri-apps/tauri/blob/dev/Cargo.toml",
+      "referenced_by": [
+        "09"
+      ]
+    },
+    {
+      "url": "https://github.com/ThatOpen/engine_components",
+      "referenced_by": [
+        "24"
+      ]
+    },
+    {
+      "url": "https://github.com/ThatOpen/engine_web-ifc",
+      "referenced_by": [
+        "24"
+      ]
+    },
+    {
+      "url": "https://github.com/Urdemonlord/laras-tts",
+      "referenced_by": [
+        "24",
+        "25"
+      ]
+    },
+    {
+      "url": "https://github.com/xBimTeam/XbimEssentials",
+      "referenced_by": [
+        "24"
+      ]
+    },
+    {
+      "url": "https://github.com/xeokit/xeokit-bim-viewer",
+      "referenced_by": [
+        "24"
+      ]
+    },
+    {
+      "url": "https://github.com/xeokit/xeokit-sdk",
+      "referenced_by": [
+        "24"
+      ]
+    },
+    {
+      "url": "https://github.com/xeokit/xeokit-sdk/wiki/License",
+      "referenced_by": [
+        "24"
+      ]
+    },
+    {
+      "url": "https://gmsh.info/",
+      "referenced_by": [
+        "24"
+      ]
+    },
+    {
+      "url": "https://grabcad.com/library",
+      "referenced_by": [
+        "22"
+      ]
+    },
+    {
+      "url": "https://help.grabcad.com/article/122-what-is-the-grabcad-community",
+      "referenced_by": [
+        "22"
+      ]
+    },
+    {
+      "url": "https://help.grabcad.com/article/246-how-can-models-be-used-and-shared?locale=en",
+      "referenced_by": [
+        "22"
+      ]
+    },
+    {
+      "url": "https://help.sketchup.com/en/3d-warehouse/3d-warehouse",
+      "referenced_by": [
+        "22"
+      ]
+    },
+    {
+      "url": "https://help.snaptrude.com/en/articles/17761357-system-requirements-and-supported-browsers",
+      "referenced_by": [
+        "21"
+      ]
+    },
+    {
+      "url": "https://huggingface.co/ridloabelian/nusaspeak-speecht5-id",
+      "referenced_by": [
+        "24",
+        "25"
+      ]
+    },
+    {
+      "url": "https://ifcopenshell.org/",
+      "referenced_by": [
+        "09"
+      ]
+    },
+    {
+      "url": "https://ifcopenshell.org/downloads.html",
+      "referenced_by": [
+        "24"
+      ]
+    },
+    {
+      "url": "https://langchain-ai.github.io/langgraph/concepts/human_in_the_loop/",
+      "referenced_by": [
+        "25"
+      ]
+    },
+    {
+      "url": "https://langchain-ai.github.io/langgraph/concepts/persistence/",
+      "referenced_by": [
+        "25"
+      ]
+    },
+    {
+      "url": "https://market.bimsmith.com/",
+      "referenced_by": [
+        "22"
+      ]
+    },
+    {
+      "url": "https://openfoam.org/",
+      "referenced_by": [
+        "24"
+      ]
+    },
+    {
+      "url": "https://packages.fedoraproject.org/pkgs/manifold/manifold/",
+      "referenced_by": [
+        "09"
+      ]
+    },
+    {
+      "url": "https://polyhaven.com/",
+      "referenced_by": [
+        "22"
+      ]
+    },
+    {
+      "url": "https://polyhaven.com/en/license",
+      "referenced_by": [
+        "22"
+      ]
+    },
+    {
+      "url": "https://registry.khronos.org/glTF/",
+      "referenced_by": [
+        "23"
+      ]
+    },
+    {
+      "url": "https://sketchfab.com/",
+      "referenced_by": [
+        "22"
+      ]
+    },
+    {
+      "url": "https://slint.dev/faqs",
+      "referenced_by": [
+        "09"
+      ]
+    },
+    {
+      "url": "https://source.thenbs.com/",
+      "referenced_by": [
+        "22"
+      ]
+    },
+    {
+      "url": "https://speckle.systems/exchange-design-data/",
+      "referenced_by": [
+        "22"
+      ]
+    },
+    {
+      "url": "https://sqlite.org/wal.html",
+      "referenced_by": [
+        "14"
+      ]
+    },
+    {
+      "url": "https://sqlite.org/wal.html](https://sqlite.org/wal.html",
+      "referenced_by": [
+        "15"
+      ]
+    },
+    {
+      "url": "https://tauri.app/release/tauri/v2.13.0/",
+      "referenced_by": [
+        "09"
+      ]
+    },
+    {
+      "url": "https://v2.tauri.app/concept/architecture/",
+      "referenced_by": [
+        "09"
+      ]
+    },
+    {
+      "url": "https://www.arcat.com/",
+      "referenced_by": [
+        "22"
+      ]
+    },
+    {
+      "url": "https://www.bentley.com/en/products/itwin-capture-cloud-services/",
+      "referenced_by": [
+        "21"
+      ]
+    },
+    {
+      "url": "https://www.bimobject.com/",
+      "referenced_by": [
+        "22"
+      ]
+    },
+    {
+      "url": "https://www.blendkit.com/",
+      "referenced_by": [
+        "22"
+      ]
+    },
+    {
+      "url": "https://www.blendkit.com/docs/licenses/",
+      "referenced_by": [
+        "22"
+      ]
+    },
+    {
+      "url": "https://www.buildingsmart.org/standards/bsi-standards/industry-foundation-classes/",
+      "referenced_by": [
+        "22"
+      ]
+    },
+    {
+      "url": "https://www.buildingsmart.org/users/services/buildingsmart-data-dictionary/",
+      "referenced_by": [
+        "22"
+      ]
+    },
+    {
+      "url": "https://www.fab.com/",
+      "referenced_by": [
+        "22"
+      ]
+    },
+    {
+      "url": "https://www.graphisoft.com/en-us/plans-and-products/bimcloud/",
+      "referenced_by": [
+        "21"
+      ]
+    },
+    {
+      "url": "https://www.ladybug.tools/about",
+      "referenced_by": [
+        "24"
+      ]
+    },
+    {
+      "url": "https://www.opendesign.com/products/drawings",
+      "referenced_by": [
+        "23"
+      ]
+    },
+    {
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S0926580526001202",
+      "referenced_by": [
+        "25"
+      ]
+    },
+    {
+      "url": "https://www.sciencedirect.com/science/article/pii/S0169023X26000285",
+      "referenced_by": [
+        "25"
+      ]
+    },
+    {
+      "url": "https://www.sciencedirect.com/science/article/pii/S092658052600244X",
+      "referenced_by": [
+        "25"
+      ]
+    },
+    {
+      "url": "https://www.sqlite.org/copyright.html",
+      "referenced_by": [
+        "09"
+      ]
+    },
+    {
+      "url": "https://www.sqlite.org/purchase/license",
+      "referenced_by": [
+        "09"
+      ]
+    },
+    {
+      "url": "https://www.thenbs.com/products/nbs-source/bim-library",
+      "referenced_by": [
+        "22"
+      ]
+    }
+  ],
+  "p0_disposition": {
+    "state": "NOT_CLOSED",
+    "roadmap_revision": "FBIM-RM-0.1.0-DRAFT",
+    "roadmap_approval": "PENDING_GOV-01",
+    "work_item_status_mutations": "NONE",
+    "required_inputs": [
+      "P0.1 / WT01-CASE-001: real or safely anonymized project brief/scope, dimensioned architectural baseline, BOQ/RAB or quantity takeoff.",
+      "P0.2: actual nominated device(s), CPU/ISA, cores/threads, RAM, storage, GPU/iGPU, OS build, driver, frozen fixtures and measured benchmark receipts.",
+      "P0.3: source/version/provenance/license/dependency audit and equal-condition benchmarking after P0.2; no technology selected or installed.",
+      "P0.4: accepted versioned BIM schema, stable object identity, relationships, units, coordinate/precision rules, serialization and migration invariants.",
+      "P0.5: confirmed jurisdiction and project applicability, official issuer/edition/status locators, rights classification and review.",
+      "P0.6: reconciled PRD, architecture contracts, ADRs, risk/gate plan, exact GOV-01 approval request.",
+      "P0.M0: explicit GOV-01 decision bound to the exact roadmap and architecture revision."
+    ]
+  },
+  "inspection": {
+    "work_item_page_crawl": "All 32 delivery record pages fetched individually. No file/folder block references or discussion anchors surfaced; pages refer back to the Hub and Delivery Register, with record-specific evidence locators.",
+    "prompt_page_crawl": "All 11 prompt record pages fetched individually. One resolved inline discussion surfaced on P-10. One blank/incomplete prompt row was preserved.",
+    "input_page_crawl": "All 27 input field pages fetched individually. No file/folder block references or discussion anchors surfaced.",
+    "attachments": "No notion-file-block:// references or explicit <file>/<pdf>/<image> blocks surfaced in fetched record and architecture pages examined. Hidden/inaccessible workspace attachments remain unknown.",
+    "comments": "One resolved inline P-10 comment was found, asking for a plain-language explanation of why current evidence is frozen. Suggested-edit enumeration returned upgrade_required on several pages and is not exhaustive.",
+    "version_history": "The version-history query for 2026-12-01 through 2026-12-17 returned unavailable / plan_retention; historic revisions cannot be fully inventoried through this connection.",
+    "search": "Broad workspace search reached its 50-result cap; recursive graph and complete data views were used instead."
+  }
+}

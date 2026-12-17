@@ -8,6 +8,11 @@ BIM-SALABIM adalah proyek pengembangan perangkat lunak OpenBIM yang dirancang un
 
 Bahasa sederhananya: BIM-SALABIM ingin menjadi **ruang kerja digital yang menghubungkan gambar bangunan dengan informasi di balik gambar tersebut**. Tujuannya bukan sekadar membuat bangunan terlihat bagus di layar, tetapi menjaga agar bentuk, ukuran, bahan, komponen, perhitungan, dan dokumen proyek tetap saling berkaitan.
 
+**Current stage: engineering documentation baseline established; operational asset snapshots under review.**
+
+The repository contains a merged documentation/governance baseline plus a separate source-asset synchronization proposal. It is not yet an implemented BIM application.
+
+The initial and current synchronization increments remain documentation/contract snapshots only. They establish traceability from Notion product, governance, prompt, input-contract and delivery records to versioned Git artifacts without prematurely selecting a technology stack or claiming product capabilities.
 ---
 
 ## ⚠️ Baca ini sebelum mencoba memasang
@@ -55,6 +60,16 @@ Dengan begitu, gambar, model, daftar komponen, jadwal, dan perhitungan nantinya 
 
 | Istilah | Penjelasan mudah |
 | --- | --- |
+| Product definition | Documented in Notion; roadmap remains draft |
+| Canonical GitHub repository | Established: this repository |
+| Engineering source baseline | Initial commit exists; application source baseline not yet established |
+| Technology stack | Not selected |
+| BIM domain model | Not accepted |
+| Reference hardware and benchmark | Not accepted / not run |
+| Application build and runtime | Not implemented / not verified |
+| GitHub Actions files | Four workflow files observed; three push-triggered examples failed at checkout, one manual-only; no valid product CI established |
+| Product acceptance | Not reached |
+| Production deployment | Not evidenced; Azure template job skipped |
 | Gambar 2D | Seperti gambar denah di atas kertas: menunjukkan bentuk dan ukuran dari sudut pandang tertentu. |
 | Model 3D | Seperti maket digital: bangunan dapat dilihat dari berbagai arah. |
 | CAD | Perangkat bantu untuk menggambar atau merancang secara digital. |

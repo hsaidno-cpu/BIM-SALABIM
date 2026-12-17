@@ -115,11 +115,21 @@
           "format": "date-time"
         },
         "content_digest": {
-          "$ref": "#/$defs/digest"
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^sha256:[a-f0-9]{64}$"
         },
         "digest_algorithm": {
-          "type": "string",
-          "const": "SHA-256"
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "SHA-256",
+            null
+          ]
         },
         "retrieval_state": {
           "type": "string",
@@ -170,7 +180,32 @@
             "type": "string"
           }
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "retrieval_state": {
+                "const": "FETCHED"
+              }
+            },
+            "required": [
+              "retrieval_state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "content_digest": {
+                "type": "string",
+                "pattern": "^sha256:[a-f0-9]{64}$"
+              },
+              "digest_algorithm": {
+                "const": "SHA-256"
+              }
+            }
+          }
+        }
+      ]
     },
     "source_manifest_entry": {
       "type": "object",
@@ -395,7 +430,9 @@
         "dependencies",
         "acceptance",
         "authorization_required",
-        "execution_policy"
+        "execution_policy",
+        "source_set",
+        "objective"
       ],
       "properties": {
         "record_type": {
@@ -575,7 +612,9 @@
             "max_attempts",
             "isolated_workspace",
             "allow_merge",
-            "allow_deploy"
+            "allow_deploy",
+            "allow_permission_changes",
+            "allow_ruleset_changes"
           ],
           "properties": {
             "idempotency_key": {
@@ -614,7 +653,44 @@
             }
           }
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "target": {
+                "properties": {
+                  "operation": {
+                    "enum": [
+                      "CREATE_BRANCH",
+                      "WRITE_FILES",
+                      "OPEN_PULL_REQUEST"
+                    ]
+                  }
+                },
+                "required": [
+                  "operation"
+                ]
+              }
+            },
+            "required": [
+              "target"
+            ]
+          },
+          "then": {
+            "properties": {
+              "target": {
+                "properties": {
+                  "expected_head_sha": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{40}$"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "authorization_envelope": {
       "type": "object",

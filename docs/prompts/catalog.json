@@ -1,0 +1,173 @@
+{
+  "schema_version": "1.0.0",
+  "snapshot_as_of": "2026-12-17",
+  "source_database": "https://app.notion.com/p/42c99868397f81d28ceef116be6863d8",
+  "source_view": "view://42c99868-397f-817a-9150-000c92691d3c",
+  "completeness": {
+    "records": 11,
+    "named_prompts": 10,
+    "incomplete_records": 1,
+    "has_more": false
+  },
+  "records": [
+    {
+      "prompt_code": "P-01",
+      "name": "Intake PRE dan Perancangan Roadmap",
+      "category": "Roadmap",
+      "status": "Draf",
+      "version": "0.1.0",
+      "pre_stage": "R0 Intake",
+      "primary_role": "PRE",
+      "task_modes": [
+        "RISET",
+        "DESAIN"
+      ],
+      "notion_source_url": "https://app.notion.com/p/42c99868397f81108762c315c3cb3408",
+      "disposition": "DOCUMENTED"
+    },
+    {
+      "prompt_code": "P-02",
+      "name": "Riset Teknologi dan Benchmark Hardware",
+      "category": "Riset dan Benchmark",
+      "status": "Draf",
+      "version": "0.1.0",
+      "pre_stage": "R1 Baseline",
+      "primary_role": "HSAR",
+      "task_modes": [
+        "RISET",
+        "VERIFIKASI"
+      ],
+      "notion_source_url": "https://app.notion.com/p/42c99868397f819a84a0e84961f51da4",
+      "disposition": "DOCUMENTED"
+    },
+    {
+      "prompt_code": "P-03",
+      "name": "Perancangan Arsitektur dan ADR",
+      "category": "Arsitektur",
+      "status": "Draf",
+      "version": "0.1.0",
+      "pre_stage": "R2 Desain Roadmap",
+      "primary_role": "WSO",
+      "task_modes": [
+        "DESAIN"
+      ],
+      "notion_source_url": "https://app.notion.com/p/42c99868397f813f9aded50271fcac88",
+      "disposition": "DOCUMENTED"
+    },
+    {
+      "prompt_code": "P-04",
+      "name": "Implementasi Engineering Terbatas",
+      "category": "Implementasi",
+      "status": "Draf",
+      "version": "0.1.0",
+      "pre_stage": "R4 Eksekusi",
+      "primary_role": "Pelaksana Engineering",
+      "task_modes": [
+        "IMPLEMENTASI",
+        "PERBAIKAN"
+      ],
+      "notion_source_url": "https://app.notion.com/p/42c99868397f81e89c71fa7f9879f5a6",
+      "disposition": "DOCUMENTED"
+    },
+    {
+      "prompt_code": "P-05",
+      "name": "Audit Forensik Sumber dan Arsitektur HSAR",
+      "category": "Forensik dan Audit",
+      "status": "Draf",
+      "version": "0.1.0",
+      "pre_stage": "R5 Evaluasi Formatif",
+      "primary_role": "HSAR",
+      "task_modes": [
+        "RISET",
+        "VERIFIKASI"
+      ],
+      "notion_source_url": "https://app.notion.com/p/42c99868397f811e8cf2e2cba50883a1",
+      "disposition": "DOCUMENTED"
+    },
+    {
+      "prompt_code": "P-06",
+      "name": "Pengujian Performa Hardware dan Ketahanan",
+      "category": "Pengujian",
+      "status": "Draf",
+      "version": "0.1.0",
+      "pre_stage": "R5 Evaluasi Formatif",
+      "primary_role": "Pelaksana Engineering",
+      "task_modes": [
+        "VERIFIKASI"
+      ],
+      "notion_source_url": "https://app.notion.com/p/42c99868397f81e8888ff1fe9bf7e5c3",
+      "disposition": "DOCUMENTED"
+    },
+    {
+      "prompt_code": "P-07",
+      "name": "Verifikasi Standards Pack",
+      "category": "Standar",
+      "status": "Draf",
+      "version": "0.1.0",
+      "pre_stage": "R6 Penerimaan Milestone",
+      "primary_role": "Penelaah Standar",
+      "task_modes": [
+        "RISET",
+        "VERIFIKASI"
+      ],
+      "notion_source_url": "https://app.notion.com/p/42c99868397f81c5a5def313c4dbff54",
+      "disposition": "DOCUMENTED"
+    },
+    {
+      "prompt_code": "P-08",
+      "name": "Uji Adversarial Offline dan Sinkronisasi",
+      "category": "Pengujian",
+      "status": "Draf",
+      "version": "0.1.0",
+      "pre_stage": "R6 Penerimaan Milestone",
+      "primary_role": "HSAR",
+      "task_modes": [
+        "VERIFIKASI"
+      ],
+      "notion_source_url": "https://app.notion.com/p/42c99868397f819d8f22c3f07f00dde0",
+      "disposition": "DOCUMENTED"
+    },
+    {
+      "prompt_code": "P-09",
+      "name": "Evaluasi Formatif dan Penerimaan Milestone PRE",
+      "category": "Evaluasi dan Adaptasi",
+      "status": "Draf",
+      "version": "0.1.0",
+      "pre_stage": "R5 Evaluasi Formatif",
+      "primary_role": "PRE",
+      "task_modes": [
+        "VERIFIKASI",
+        "PENERIMAAN"
+      ],
+      "notion_source_url": "https://app.notion.com/p/42c99868397f81cc830ec9758f02c69a",
+      "disposition": "DOCUMENTED"
+    },
+    {
+      "prompt_code": "P-10",
+      "name": "Adaptasi Roadmap PRE dan Penentuan Langkah Berikutnya",
+      "category": "Evaluasi dan Adaptasi",
+      "status": "Draf",
+      "version": "0.1.0",
+      "pre_stage": "R8 Adaptasi",
+      "primary_role": "PRE",
+      "task_modes": [
+        "ADAPTASI",
+        "DESAIN"
+      ],
+      "notion_source_url": "https://app.notion.com/p/42c99868397f810ab7b6deb60f525da9",
+      "disposition": "DOCUMENTED"
+    },
+    {
+      "prompt_code": null,
+      "name": null,
+      "category": "Arsitektur",
+      "status": "Draf",
+      "version": null,
+      "pre_stage": "R0 Intake",
+      "primary_role": null,
+      "task_modes": [],
+      "notion_source_url": "https://app.notion.com/p/42c99868397f8068b6a7fdc09624fd6b",
+      "disposition": "INCOMPLETE_SOURCE_RECORD"
+    }
+  ]
+}

@@ -78,3 +78,31 @@ The following remain open before claiming complete Notion-to-GitHub synchronizat
 Do not silently discard rejected, superseded, deferred, or unimplemented knowledge. Record its disposition and lineage.
 
 **Current classification: CORE_SOURCE_REGISTRY_CAPTURED / FULL_RECURSIVE_INVENTORY_NOT_ACCEPTED / SYNCHRONIZATION_NOT_VERIFIED.**
+
+## 6. Operational database and supporting-page inventory — 2026-12-17
+
+Saved Notion views were read with no additional page after the returned rows:
+
+| Operational source | Records read | Status/interpretation |
+| --- | ---: | --- |
+| Prompt Library | 11 | 10 named prompt records P-01–P-10; all Draf; 1 blank/incomplete record retained without inventing an ID or content |
+| Execution Input Contract | 27 | 26 required variables and 1 optional variable; 2 marked sensitive-capable (HOST_PROFILE and PERMISSIONS) |
+| Delivery & Milestone Register | 32 | 30 work items and 2 milestones; 32/32 Backlog |
+
+Git-backed snapshots:
+- [Prompt catalog](../prompts/catalog.json)
+- [P-01 through P-10 prompt files](../prompts/)
+- [Execution Input Contract](../contracts/execution-input-contract.md)
+- [Delivery Register snapshot](delivery-register-snapshot.md)
+- [Supplemental source and asset index](operational-asset-inventory.md)
+
+Supporting pages discovered in the bounded BIM-SALABIM search include individual P0/P1/P2/P5/P6/P7 work-item pages, host profile, verification plan, time reference, execution environment, standards context, stop-condition record, X.1 host compatibility task, and the separate Prompt Library and Execution Input Contract databases. Their links and dispositions are listed in the operational asset index.
+
+The broad search returned 50 results at its requested maximum. This is not an exhaustive workspace crawl. The saved Prompt Library, Execution Input Contract, and Delivery Register views reported has_more=false; that completes those three view snapshots only, not recursive page, attachment, comment, historical-version, or external-source inventory.
+
+### Data-quality findings
+
+- One Prompt Library row has a blank name, code, version, and prompt body. It is preserved as INCOMPLETE_SOURCE_RECORD in the catalog. Do not delete it or invent missing content.
+- P-01 through P-10 remain Draf in Notion. The GitHub copies are snapshots, not approvals or activations.
+- The input contract flags HOST_PROFILE and PERMISSIONS as sensitive-capable. Only schema/metadata are exported; actual credentials or private values are not.
+- Delivery Register status remains 32/32 Backlog. Snapshot creation does not change Notion work-item state.

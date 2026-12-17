@@ -8,11 +8,11 @@ BIM-SALABIM is a proposed low-resource-first, offline-capable OpenBIM platform f
 
 ## Repository status
 
-**Current stage: engineering repository bootstrap.**
+**Current stage: engineering documentation baseline established; operational asset snapshots under review.**
 
-The repository currently contains its initial project identity and a documentation baseline under review. It is not yet an implemented BIM application.
+The repository contains a merged documentation/governance baseline plus a separate source-asset synchronization proposal. It is not yet an implemented BIM application.
 
-The first engineering change is intentionally documentation-only. It establishes traceability from the Notion product and governance sources to a Git-backed engineering baseline without prematurely selecting a technology stack or claiming product capabilities.
+The initial and current synchronization increments remain documentation/contract snapshots only. They establish traceability from Notion product, governance, prompt, input-contract and delivery records to versioned Git artifacts without prematurely selecting a technology stack or claiming product capabilities.
 
 | Area | Current disposition |
 | --- | --- |
@@ -23,9 +23,9 @@ The first engineering change is intentionally documentation-only. It establishes
 | BIM domain model | Not accepted |
 | Reference hardware and benchmark | Not accepted / not run |
 | Application build and runtime | Not implemented / not verified |
-| CI and automated tests | Not configured |
+| GitHub Actions files | Four workflow files observed; three push-triggered examples failed at checkout, one manual-only; no valid product CI established |
 | Product acceptance | Not reached |
-| Production deployment | Not run |
+| Production deployment | Not evidenced; Azure template job skipped |
 
 ## Product principles
 

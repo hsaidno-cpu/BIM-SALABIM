@@ -1,4 +1,4 @@
-# ADR-NNN: <Decision title>
+# ADR-NNN: Decision title
 
 - **Status:** PROPOSED | UNDER_REVIEW | ACCEPTED | REJECTED | SUPERSEDED
 - **Date:** YYYY-MM-DD

@@ -1,0 +1,317 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/main/docs/contracts/project-planning/planning-baseline.schema.json",
+  "title": "PBPD Planning Baseline",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "baseline_id",
+    "project_id",
+    "project_revision",
+    "status",
+    "tasks",
+    "milestones",
+    "resources",
+    "assignments",
+    "cost_lines"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "baseline_id": {
+      "type": "string"
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "project_revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "status": {
+      "enum": [
+        "DRAFT",
+        "REVIEW_REQUIRED",
+        "APPROVED_FOR_EXECUTION",
+        "SUPERSEDED",
+        "REJECTED"
+      ]
+    },
+    "digest": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^(sha256:)?[a-fA-F0-9]{64}$"
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/task"
+      }
+    },
+    "milestones": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/milestone"
+      }
+    },
+    "resources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/resource"
+      }
+    },
+    "assignments": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/assignment"
+      }
+    },
+    "cost_lines": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/costLine"
+      }
+    }
+  },
+  "$defs": {
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "task_id",
+        "name",
+        "duration_days",
+        "dependencies",
+        "status"
+      ],
+      "properties": {
+        "task_id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "wt01_stage": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^S(0[0-9]|1[0-3])$"
+        },
+        "duration_days": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "duration_source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "PLANNED",
+            "READY",
+            "IN_PROGRESS",
+            "IMPLEMENTED",
+            "TESTED",
+            "VERIFIED",
+            "ACCEPTED",
+            "BLOCKED",
+            "DEFERRED"
+          ]
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/dependency"
+          }
+        },
+        "required_inputs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "expected_outputs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "acceptance_criteria": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "dependency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "predecessor_id",
+        "type",
+        "lag_days"
+      ],
+      "properties": {
+        "predecessor_id": {
+          "type": "string"
+        },
+        "type": {
+          "const": "FS"
+        },
+        "lag_days": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "milestone": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "milestone_id",
+        "name",
+        "exit_criteria"
+      ],
+      "properties": {
+        "milestone_id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "target_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "exit_criteria": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resource_id",
+        "name",
+        "capacity_units"
+      ],
+      "properties": {
+        "resource_id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "capacity_units": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "unit": {
+          "type": "string"
+        }
+      }
+    },
+    "assignment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assignment_id",
+        "resource_id",
+        "task_id",
+        "start_day",
+        "finish_day",
+        "units"
+      ],
+      "properties": {
+        "assignment_id": {
+          "type": "string"
+        },
+        "resource_id": {
+          "type": "string"
+        },
+        "task_id": {
+          "type": "string"
+        },
+        "start_day": {
+          "type": "number",
+          "minimum": 0
+        },
+        "finish_day": {
+          "type": "number",
+          "minimum": 0
+        },
+        "units": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "costLine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cost_line_id",
+        "quantity",
+        "unit",
+        "unit_rate",
+        "currency",
+        "region",
+        "rate_date",
+        "rate_source"
+      ],
+      "properties": {
+        "cost_line_id": {
+          "type": "string"
+        },
+        "quantity": {
+          "type": "string",
+          "pattern": "^[0-9]+(\\.[0-9]+)?$"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unit_rate": {
+          "type": "string",
+          "pattern": "^[0-9]+(\\.[0-9]+)?$"
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "region": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rate_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "rate_source": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

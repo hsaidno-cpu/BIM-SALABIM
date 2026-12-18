@@ -19,6 +19,7 @@ The Notion architecture collection contains several substantial proposals. They 
 | ACIE — Adaptive Conversion & Interoperability Engine | Architecture draft | No accepted converter, SDK, or tested format matrix |
 | FLOSS Repository Reuse & Integration Program | Draft research and integration-control baseline | Candidate repositories are not adopted dependencies |
 | AIIL — Intelligent Interaction & AI Orchestration Layer | Architecture draft | No selected model/provider/runtime or live AI authoring integration |
+| Project Brief & Planning Intelligence (PBPD/BPPE/SRCI/P2B-E) | GOV-01-directed architecture and contract increment; reference-kernel implementation in progress | Logical schemas, deterministic schedule/resource/cost kernels, a WT-01 candidate WBS compiler, SQLite reference persistence and downstream change-impact tracing are present in the draft branch; no production DB, AI brief parser/runtime, schedule optimizer, market-price adapter or BIM engine is selected or verified |
 | USIE — Universal Standards Intelligence Engine | Lifecycle and architecture proposal | No released Standards Pack or verified standards rule execution |
 | Autopilot Runtime Pilot | Reported controlled local-only synthetic pilot | Not a BIM authoring app, production deployment, or connected Notion/GitHub adapter |
 
@@ -35,6 +36,7 @@ The following are intentionally **NOT SELECTED** in this repository baseline:
 - distributed-compute engine and worker topology;
 - standards rule format and execution runtime;
 - AI model/provider, orchestration runtime, and connector implementations;
+- production PBPD storage/database, natural-language planning runtime, schedule/resource optimization engine and BIM authoring adapter;
 - packaging, signing, and deployment infrastructure.
 
 Technology selection requires the P0.2 hardware/fixture baseline, P0.3 equal-condition source/license evaluation, ADR review, and the applicable GOV-01 decision.
@@ -49,6 +51,12 @@ Technology selection requires the P0.2 hardware/fixture baseline, P0.3 equal-con
 - Optional HSMART/HSO integration must remain an adapter boundary, not a core application prerequisite.
 - No proposed layer may create a second master governance or orchestration authority.
 
-## 5. Architecture decision rule
+## 5. PBPD/BPPE implementation boundary
+
+GOV-01 explicitly authorized the PBPD/BPPE work-package scope on 2026-12-18. The GitHub draft increment provides provider-neutral JSON contracts and bounded Python reference components for dependency/CPM calculations, resource-capacity checks, sourced cost arithmetic, typed BIM handoff/receipt binding, a 14-stage WT-01 plan proposal skeleton, and SQLite local reference persistence with revision/idempotency guards. These artifacts are contract/reference evidence only. They do not establish a production database, application runtime, live AI brief compiler, selected BIM engine, IFC authoring capability or real model read-back.
+
+Canonical architecture and delivery contract: [Notion PBPD/BPPE specification](https://app.notion.com/p/43a99868397f812096c3eeec1943cc47).
+
+## 6. Architecture decision rule
 
 No proposal in this table becomes an implementation decision by being copied into GitHub. An accepted decision requires a reviewed ADR, linked source evidence, impact analysis, and the required GOV-01 disposition.

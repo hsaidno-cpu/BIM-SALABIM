@@ -52,16 +52,22 @@ class PackageIntegrityTests(unittest.TestCase):
         plugin_bytes = plugin_license.read_bytes()
         self.assertEqual(root_bytes, plugin_bytes)
 
+        # Git may materialize LF text files as CRLF on some workstations.
+        # Preserve byte equality above, but hash the canonical LF representation.
+        normalized_root_bytes = root_bytes.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+        normalized_plugin_bytes = plugin_bytes.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+        self.assertEqual(normalized_root_bytes, normalized_plugin_bytes)
+
         # GitHub repository uses Git's SHA-256 object format. Pin the exact
         # canonical Apache-2.0 license bytes verified against apache.org.
-        git_blob_header = f"blob {len(root_bytes)}\0".encode("ascii")
-        canonical_blob_sha256 = hashlib.sha256(git_blob_header + root_bytes).hexdigest()
+        git_blob_header = f"blob {len(normalized_root_bytes)}\0".encode("ascii")
+        canonical_blob_sha256 = hashlib.sha256(git_blob_header + normalized_root_bytes).hexdigest()
         self.assertEqual(
             canonical_blob_sha256,
             "141421144213bc72e48f9201132c6087ac63a37534886f5479830ff8fbe9f770",
         )
 
-        text = root_bytes.decode("utf-8")
+        text = normalized_root_bytes.decode("utf-8")
         self.assertIn(
             "documentation, if provided along with the Derivative Works; or,",
             text,

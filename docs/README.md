@@ -9,15 +9,14 @@ This directory contains the Git-backed engineering reference derived from the cu
 | [WT-01 workflow](workflows/WT-01.md) | User-provided end-to-end project lifecycle and stage controls |
 | [Architecture](architecture/status-baseline.md) | Status and lineage of proposed architecture workstreams |
 | [Assurance](assurance/9E.md) | 9E evidence baseline and evidence-depth limitations |
-| [Source registry](source-registry/notion-source-registry.md) | Notion source pages, databases, IDs, and inventory gaps |
-| [Recursive inventory snapshot](source-registry/recursive-inventory-snapshot.md) | Reachable Notion graph, complete active database views, external source locators, and explicit P0 evidence disposition |
-| [ADR template](adr/ADR-TEMPLATE.md) | Reviewable architecture decision record format |
-| [Repository snapshot](repository/baseline-snapshot.md) | Observed GitHub repository baseline at bootstrap |
-| [Prompt snapshots](prompts/catalog.json) | P-01–P-10 prompt catalog and versioned Markdown snapshots |
-| [Execution input contract](contracts/execution-input-contract.md) | 27 typed input-variable definitions, validation and sensitivity declarations |
+| [Source registry](source-registry/notion-source-registry.md) | Notion source pages, IDs, and inventory gaps |
+| [Recursive inventory snapshot](source-registry/recursive-inventory-snapshot.md) | Reachable Notion graph, complete active database views, external locators, and P0 evidence disposition |
 | [Delivery Register snapshot](source-registry/delivery-register-snapshot.md) | Read-only snapshot of 32 Notion work items and milestones |
-| [Operational asset inventory](source-registry/operational-asset-inventory.md) | Additional Notion source pages, databases and synchronization gaps |
+| [Operational asset inventory](source-registry/operational-asset-inventory.md) | Additional Notion source pages, databases, and synchronization gaps |
+| [Execution Input Contract](contracts/execution-input-contract.md) | 27 typed input-variable definitions, validation and sensitivity declarations |
+| [Smart Automation Architecture & Execution Contract](automation/smart-automation-architecture-and-execution-contract-v0.1.md) | AUT-01 source inventory, AUT-02 GitHub foundation, AUT-03 integration and execution contracts |
+| [Automation JSON Schema](contracts/automation/automation-contract.schema.json) | Machine-readable draft schemas for source manifest, event, task, authorization, receipt, and inventory run |
 
 ## Document authority
 
-These files are traceable engineering snapshots. They do not silently supersede Notion source documents. A source revision or decision change must be reconciled explicitly and recorded in Git history.
+These files are traceable engineering snapshots. They do not silently supersede Notion source documents. A source revision or decision change must be reconciled explicitly and recorded in Git history. The Notion Smart Automation Architecture & Engineering Execution Contract page remains the canonical draft until an authorized revision decision establishes otherwise.

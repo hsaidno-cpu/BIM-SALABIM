@@ -1,0 +1,1120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/main/docs/contracts/automation/automation-contract.schema.json",
+  "title": "BIM-SALABIM Automation Contract v0.1",
+  "description": "Machine-readable draft schemas for AUT-01 through AUT-03. Schema publication does not authorize runtime execution.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/source_manifest_entry"
+    },
+    {
+      "$ref": "#/$defs/event_envelope"
+    },
+    {
+      "$ref": "#/$defs/task_contract"
+    },
+    {
+      "$ref": "#/$defs/authorization_envelope"
+    },
+    {
+      "$ref": "#/$defs/execution_receipt"
+    },
+    {
+      "$ref": "#/$defs/inventory_run_receipt"
+    }
+  ],
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "source_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_system",
+        "source_id",
+        "canonical_url",
+        "authority_class",
+        "retrieved_at",
+        "content_digest",
+        "retrieval_state"
+      ],
+      "properties": {
+        "source_system": {
+          "type": "string",
+          "enum": [
+            "NOTION",
+            "GITHUB",
+            "EXTERNAL_AUTHORITY",
+            "OTHER"
+          ]
+        },
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "canonical_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "object_type": {
+          "type": "string",
+          "enum": [
+            "PAGE",
+            "DATABASE",
+            "DATA_SOURCE",
+            "VIEW",
+            "RECORD",
+            "FILE_REFERENCE",
+            "REPOSITORY",
+            "FILE",
+            "COMMIT",
+            "PULL_REQUEST",
+            "ISSUE",
+            "EXTERNAL_LOCATOR",
+            "OTHER"
+          ]
+        },
+        "parent_source_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "relation_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "authority_class": {
+          "type": "string",
+          "enum": [
+            "CANONICAL",
+            "SNAPSHOT",
+            "REFERENCE",
+            "UNKNOWN"
+          ]
+        },
+        "source_revision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "last_edited_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "retrieved_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "content_digest": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "digest_algorithm": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "SHA-256",
+            null
+          ]
+        },
+        "retrieval_state": {
+          "type": "string",
+          "enum": [
+            "FETCHED",
+            "ACCESS_DENIED",
+            "MISSING",
+            "INCOMPLETE",
+            "STALE",
+            "CONFLICTED",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "permission_state": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "DENIED",
+            "UNKNOWN",
+            "NOT_REQUIRED"
+          ]
+        },
+        "data_classification": {
+          "type": "string",
+          "enum": [
+            "PUBLIC",
+            "INTERNAL",
+            "SENSITIVE",
+            "RESTRICTED",
+            "UNKNOWN"
+          ]
+        },
+        "pagination_complete": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "attachment_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "retrieval_state": {
+                "const": "FETCHED"
+              }
+            },
+            "required": [
+              "retrieval_state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "content_digest": {
+                "type": "string",
+                "pattern": "^sha256:[a-f0-9]{64}$"
+              },
+              "digest_algorithm": {
+                "const": "SHA-256"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "source_manifest_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_type",
+        "contract_version",
+        "inventory_id",
+        "source"
+      ],
+      "properties": {
+        "record_type": {
+          "const": "SOURCE_MANIFEST_ENTRY"
+        },
+        "contract_version": {
+          "const": "0.1.0-draft"
+        },
+        "inventory_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "$ref": "#/$defs/source_reference"
+        }
+      }
+    },
+    "event_envelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_type",
+        "contract_version",
+        "event_id",
+        "provider",
+        "event_type",
+        "source_object_id",
+        "received_at",
+        "correlation_id",
+        "signature_state",
+        "payload_digest",
+        "deduplication_state"
+      ],
+      "properties": {
+        "record_type": {
+          "const": "EVENT_ENVELOPE"
+        },
+        "contract_version": {
+          "const": "0.1.0-draft"
+        },
+        "event_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provider": {
+          "type": "string",
+          "enum": [
+            "NOTION",
+            "GITHUB",
+            "INTERNAL"
+          ]
+        },
+        "event_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_object_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provider_revision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "provider_timestamp": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "received_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlation_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "signature_state": {
+          "type": "string",
+          "enum": [
+            "VALID",
+            "INVALID",
+            "UNVERIFIED",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "payload_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "deduplication_state": {
+          "type": "string",
+          "enum": [
+            "NEW",
+            "DUPLICATE",
+            "QUARANTINED"
+          ]
+        },
+        "retrieval_state": {
+          "type": "string",
+          "enum": [
+            "PENDING",
+            "FETCHED",
+            "FAILED",
+            "NOT_REQUIRED"
+          ]
+        },
+        "processing_attempt": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "inventory_run_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "dependency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dependency_id",
+        "observed_state"
+      ],
+      "properties": {
+        "dependency_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "observed_state": {
+          "type": "string",
+          "enum": [
+            "SATISFIED",
+            "ACCEPTED",
+            "IN_PROGRESS",
+            "BLOCKED",
+            "UNKNOWN",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "acceptance_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "check_id",
+        "description",
+        "test_oracle",
+        "required"
+      ],
+      "properties": {
+        "check_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "test_oracle": {
+          "type": "string",
+          "minLength": 1
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "evidence_type": {
+          "type": "string",
+          "enum": [
+            "CI_CHECK",
+            "TEST_REPORT",
+            "REVIEW",
+            "READ_BACK",
+            "ARTIFACT_DIGEST",
+            "MANUAL_EVIDENCE",
+            "OTHER"
+          ]
+        }
+      }
+    },
+    "task_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_type",
+        "contract_version",
+        "contract_id",
+        "action_id",
+        "correlation_id",
+        "project_id",
+        "roadmap_revision",
+        "created_at",
+        "expires_at",
+        "task_mode",
+        "target",
+        "scope",
+        "dependencies",
+        "acceptance",
+        "authorization_required",
+        "execution_policy",
+        "source_set",
+        "objective"
+      ],
+      "properties": {
+        "record_type": {
+          "const": "TASK_CONTRACT"
+        },
+        "contract_version": {
+          "const": "0.1.0-draft"
+        },
+        "contract_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "action_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "correlation_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "work_item_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Use the existing Notion ID or source page ID; never invent a legacy FBIM-WI identifier."
+        },
+        "source_set": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/source_reference"
+          }
+        },
+        "project_id": {
+          "type": "string",
+          "const": "FBIM-PROGRAM-001"
+        },
+        "roadmap_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "task_mode": {
+          "type": "string",
+          "enum": [
+            "READ_ONLY",
+            "INVENTORY",
+            "ANALYSIS",
+            "DOCUMENTATION",
+            "SCHEMA_CONTRACT",
+            "IMPLEMENTATION_CANDIDATE"
+          ]
+        },
+        "objective": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "repository",
+            "operation",
+            "base_ref",
+            "base_sha"
+          ],
+          "properties": {
+            "repository": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+            },
+            "operation": {
+              "type": "string",
+              "enum": [
+                "READ_SOURCE",
+                "GENERATE_PLAN",
+                "CREATE_BRANCH",
+                "WRITE_FILES",
+                "OPEN_PULL_REQUEST",
+                "UPDATE_NOTION_EVIDENCE"
+              ]
+            },
+            "base_ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "base_sha": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{40}$"
+            },
+            "expected_head_sha": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^[a-f0-9]{40}$"
+            }
+          }
+        },
+        "scope": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "allowed_paths",
+            "excluded_paths",
+            "scope_digest"
+          ],
+          "properties": {
+            "allowed_paths": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            },
+            "excluded_paths": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            },
+            "scope_digest": {
+              "$ref": "#/$defs/digest"
+            },
+            "max_changed_files": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "max_additions": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "max_deletions": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/dependency"
+          }
+        },
+        "acceptance": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/acceptance_check"
+          }
+        },
+        "authorization_required": {
+          "type": "boolean"
+        },
+        "authorization_ref": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "execution_policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "idempotency_key",
+            "concurrency_key",
+            "max_attempts",
+            "isolated_workspace",
+            "allow_merge",
+            "allow_deploy",
+            "allow_permission_changes",
+            "allow_ruleset_changes"
+          ],
+          "properties": {
+            "idempotency_key": {
+              "type": "string",
+              "minLength": 1
+            },
+            "concurrency_key": {
+              "type": "string",
+              "minLength": 1
+            },
+            "max_attempts": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "isolated_workspace": {
+              "type": "boolean"
+            },
+            "retryable_failure_classes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "allow_merge": {
+              "const": false
+            },
+            "allow_deploy": {
+              "const": false
+            },
+            "allow_permission_changes": {
+              "const": false
+            },
+            "allow_ruleset_changes": {
+              "const": false
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "target": {
+                "properties": {
+                  "operation": {
+                    "enum": [
+                      "CREATE_BRANCH",
+                      "WRITE_FILES",
+                      "OPEN_PULL_REQUEST"
+                    ]
+                  }
+                },
+                "required": [
+                  "operation"
+                ]
+              }
+            },
+            "required": [
+              "target"
+            ]
+          },
+          "then": {
+            "properties": {
+              "target": {
+                "properties": {
+                  "expected_head_sha": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{40}$"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "authorization_envelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_type",
+        "contract_version",
+        "action_id",
+        "target_repository",
+        "operation",
+        "base_sha",
+        "expected_head_sha",
+        "scope_digest",
+        "ci_evidence_disposition",
+        "approval_authority",
+        "approval_status",
+        "issued_at",
+        "expires_at",
+        "nonce"
+      ],
+      "properties": {
+        "record_type": {
+          "const": "AUTHORIZATION_ENVELOPE"
+        },
+        "contract_version": {
+          "const": "0.1.0-draft"
+        },
+        "action_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target_repository": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+        },
+        "operation": {
+          "type": "string",
+          "enum": [
+            "CREATE_BRANCH",
+            "WRITE_FILES",
+            "OPEN_PULL_REQUEST",
+            "MERGE",
+            "RELEASE",
+            "DEPLOY",
+            "CHANGE_CREDENTIALS",
+            "CHANGE_PERMISSIONS",
+            "CHANGE_RULESET",
+            "INCREASE_AUTONOMY"
+          ]
+        },
+        "base_sha": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "expected_head_sha": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "scope_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "ci_evidence_disposition": {
+          "type": "string",
+          "enum": [
+            "NOT_RUN",
+            "PENDING",
+            "PASS",
+            "FAIL",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "ci_evidence_digest": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "approval_authority": {
+          "type": "string",
+          "const": "GOV-01"
+        },
+        "approval_status": {
+          "type": "string",
+          "enum": [
+            "PENDING",
+            "APPROVED",
+            "REJECTED",
+            "EXPIRED",
+            "STALE"
+          ]
+        },
+        "approved_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "issued_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "nonce": {
+          "type": "string",
+          "minLength": 16
+        },
+        "decision_receipt_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "approval_status": {
+                "const": "APPROVED"
+              }
+            },
+            "required": [
+              "approval_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "approved_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "decision_receipt_url": {
+                "type": "string",
+                "format": "uri"
+              }
+            },
+            "required": [
+              "approved_at",
+              "decision_receipt_url"
+            ]
+          }
+        }
+      ]
+    },
+    "execution_receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_type",
+        "contract_version",
+        "receipt_id",
+        "action_id",
+        "contract_id",
+        "attempt",
+        "operation",
+        "execution_state",
+        "target_repository",
+        "source_digest",
+        "scope_digest",
+        "started_at",
+        "finished_at"
+      ],
+      "properties": {
+        "record_type": {
+          "const": "EXECUTION_RECEIPT"
+        },
+        "contract_version": {
+          "const": "0.1.0-draft"
+        },
+        "receipt_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "action_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contract_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "event_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "correlation_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "attempt": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "operation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "execution_state": {
+          "type": "string",
+          "enum": [
+            "PREPARED",
+            "STARTED",
+            "SUCCEEDED",
+            "FAILED",
+            "BLOCKED",
+            "ROLLED_BACK",
+            "QUARANTINED"
+          ]
+        },
+        "executor_identity": {
+          "type": "string",
+          "minLength": 1
+        },
+        "adapter_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "runtime_identity": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "target_repository": {
+          "type": "string"
+        },
+        "source_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "input_digest": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "scope_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "base_sha": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "head_sha": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "commit_sha": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "pull_request_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "ci_run_urls": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "tested_sha": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "artifact_digests": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/digest"
+          }
+        },
+        "review_disposition": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "PASS",
+            "FAIL",
+            "HOLD",
+            "NOT_RUN",
+            null
+          ]
+        },
+        "error_class": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "recovery_action": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rollback_locator": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "finished_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "evidence_locator": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        }
+      }
+    },
+    "inventory_run_receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_type",
+        "contract_version",
+        "inventory_run_id",
+        "scope_id",
+        "started_at",
+        "finished_at",
+        "sources_discovered",
+        "sources_fetched",
+        "unresolved_gaps",
+        "pagination_complete",
+        "manifest_digest",
+        "disposition"
+      ],
+      "properties": {
+        "record_type": {
+          "const": "INVENTORY_RUN_RECEIPT"
+        },
+        "contract_version": {
+          "const": "0.1.0-draft"
+        },
+        "inventory_run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "finished_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "sources_discovered": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sources_fetched": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unresolved_gaps": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pagination_complete": {
+          "type": "boolean"
+        },
+        "manifest_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "disposition": {
+          "type": "string",
+          "enum": [
+            "COMPLETE_WITHIN_SCOPE",
+            "COMPLETE_WITH_DECLARED_LIMITS",
+            "INCOMPLETE",
+            "FAILED"
+          ]
+        },
+        "coverage_statement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "gap_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

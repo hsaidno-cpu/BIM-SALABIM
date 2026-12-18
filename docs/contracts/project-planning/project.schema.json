@@ -1,0 +1,417 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/main/docs/contracts/project-planning/project.schema.json",
+  "title": "PBPD Project Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "project_revision",
+    "status",
+    "brief_revision",
+    "requirements",
+    "constraints",
+    "assumptions"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "project_revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "status": {
+      "enum": [
+        "DRAFT",
+        "DISCOVERY",
+        "PLANNING",
+        "BASELINED",
+        "IN_PROGRESS",
+        "ON_HOLD",
+        "COMPLETED",
+        "CLOSED"
+      ]
+    },
+    "jurisdiction": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "location": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "brief_revision": {
+      "$ref": "#/$defs/briefRevision"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/sourceReference"
+      }
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/requirement"
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/constraint"
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/assumption"
+      }
+    },
+    "decision_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "$defs": {
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "class",
+        "source_id",
+        "source_revision",
+        "confirmation"
+      ],
+      "properties": {
+        "class": {
+          "enum": [
+            "USER_PROVIDED",
+            "SOURCE_VERIFIED",
+            "INFERRED",
+            "PROPOSED",
+            "ASSUMED",
+            "CONFLICTING",
+            "UNKNOWN"
+          ]
+        },
+        "source_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_revision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "locator": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "confidence": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "confirmation": {
+          "enum": [
+            "CONFIRMED",
+            "UNCONFIRMED",
+            "DISPUTED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      }
+    },
+    "briefRevision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "brief_id",
+        "revision",
+        "raw_text",
+        "created_at",
+        "provenance"
+      ],
+      "properties": {
+        "brief_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "raw_text": {
+          "type": "string"
+        },
+        "source_asset_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      }
+    },
+    "sourceReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "kind",
+        "locator",
+        "digest",
+        "revision",
+        "rights_status"
+      ],
+      "properties": {
+        "source_id": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "TEXT",
+            "IMAGE",
+            "DRAWING",
+            "PDF",
+            "MODEL",
+            "SPREADSHEET",
+            "AUDIO",
+            "VIDEO",
+            "URL",
+            "OTHER"
+          ]
+        },
+        "locator": {
+          "type": "string"
+        },
+        "digest": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(sha256:)?[a-fA-F0-9]{64}$"
+        },
+        "revision": {
+          "type": "string"
+        },
+        "source_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "rights_status": {
+          "enum": [
+            "CLEARED",
+            "USER_OWNED",
+            "LICENSE_REVIEW",
+            "RESTRICTED",
+            "UNKNOWN"
+          ]
+        }
+      }
+    },
+    "requirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requirement_id",
+        "kind",
+        "statement",
+        "priority",
+        "status",
+        "provenance"
+      ],
+      "properties": {
+        "requirement_id": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "FUNCTIONAL",
+            "SPATIAL",
+            "TECHNICAL",
+            "OPERATIONAL",
+            "DELIVERABLE",
+            "QUALITY",
+            "OTHER"
+          ]
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "priority": {
+          "enum": [
+            "MUST",
+            "SHOULD",
+            "COULD",
+            "WONT"
+          ]
+        },
+        "status": {
+          "enum": [
+            "DRAFT",
+            "CONFIRMED",
+            "CONFLICTED",
+            "DEFERRED",
+            "SUPERSEDED"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "target_value": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "depends_on": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "constraint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "constraint_id",
+        "kind",
+        "hardness",
+        "statement",
+        "provenance"
+      ],
+      "properties": {
+        "constraint_id": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "SITE",
+            "REGULATORY",
+            "BUDGET",
+            "SCHEDULE",
+            "RESOURCE",
+            "TECHNOLOGY",
+            "SAFETY",
+            "OTHER"
+          ]
+        },
+        "hardness": {
+          "enum": [
+            "HARD",
+            "SOFT"
+          ]
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "minimum": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "maximum": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      }
+    },
+    "assumption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assumption_id",
+        "statement",
+        "status",
+        "provenance"
+      ],
+      "properties": {
+        "assumption_id": {
+          "type": "string"
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "OPEN",
+            "CONFIRMED",
+            "REJECTED",
+            "SUPERSEDED"
+          ]
+        },
+        "owner_role": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      }
+    }
+  }
+}

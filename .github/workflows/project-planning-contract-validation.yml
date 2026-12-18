@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Project Planning Contract Validation
+
+on:
+  pull_request:
+    paths:
+      - "docs/architecture/project-brief-planning-intelligence.md"
+      - "docs/contracts/project-planning/**"
+      - "tools/project_planning/**"
+      - "tests/project_planning/**"
+      - ".github/workflows/project-planning-contract-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: project-planning-contracts-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate PBPD/BPPE schemas and reference kernels
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install pinned schema validator
+        run: python3 -m pip install --disable-pip-version-check -r tools/project_planning/requirements-test.txt
+      - name: Run contract and reference-kernel tests
+        run: python3 -m unittest discover -s tests/project_planning -p "test_*.py" -v

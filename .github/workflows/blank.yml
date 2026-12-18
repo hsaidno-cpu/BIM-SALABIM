@@ -4,6 +4,7 @@ name: CI
 on:
   push:
     branches: ["main"]
+    branches: ["**"]
   pull_request:
     branches: ["main"]
   workflow_dispatch:
@@ -29,3 +30,19 @@ jobs:
         run: |
           echo Add other actions to build,
           echo test, and deploy your project.
+concurrency:
+  group: repository-smoke-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Repository smoke check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout exact triggering source revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Check repository entry point
+        run: test -s README.md

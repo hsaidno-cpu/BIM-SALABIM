@@ -10,7 +10,7 @@ This directory contains provider-neutral, versioned JSON Schema contracts for th
 
 All schemas use JSON Schema Draft 2020-12. They define logical contracts and do not select a production database, AI provider, BIM kernel or IFC engine.
 
-The portable reference engine is in `tools/project_planning/reference_engine.py`. Its supported dependency type is Finish-to-Start (FS) only, with non-negative lag. Resource analysis reports over-allocation; it does not level resources. Cost arithmetic requires a single currency per aggregation and source, region, rate date and unit for every line.
+The deterministic kernels are in `tools/project_planning/reference_engine.py`. The WT-01 candidate workflow compiler is in `workflow_compiler.py`; SQLite local reference persistence is in `reference_store.py` with migration `migrations/001_initial.sql`; `change_impact.py` traces downstream impact without mutating accepted plans. The compiler creates a reviewable S00–S13 skeleton and does not parse natural language. Supported dependencies are Finish-to-Start (FS) only with non-negative lag. Resource analysis reports over-allocation but does not level resources. Cost arithmetic requires unit, currency, region, rate date and source. SQLite is a reference adapter, not a production DB selection.
 
 Run locally:
 

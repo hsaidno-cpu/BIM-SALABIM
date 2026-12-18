@@ -75,6 +75,18 @@
       "items": {
         "$ref": "#/$defs/costLine"
       }
+    },
+    "unresolved_items": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "template_id": {
+      "type": "string"
+    },
+    "template_version": {
+      "type": "string"
     }
   },
   "$defs": {
@@ -152,6 +164,26 @@
           "items": {
             "type": "string"
           }
+        },
+        "scope_state": {
+          "enum": [
+            "IN_SCOPE",
+            "OUT_OF_SCOPE",
+            "UNCONFIRMED"
+          ]
+        },
+        "wbs_code": {
+          "type": "string"
+        },
+        "discipline": {
+          "type": "string"
+        },
+        "requirement_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
         }
       }
     },
@@ -204,6 +236,13 @@
             "type": "string",
             "minLength": 1
           }
+        },
+        "wt01_stage": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^S(0[0-9]|1[0-3])$"
         }
       }
     },

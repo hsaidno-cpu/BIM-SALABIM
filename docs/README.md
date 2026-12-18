@@ -9,7 +9,7 @@ This directory contains the Git-backed engineering reference derived from the cu
 | [WT-01 workflow](workflows/WT-01.md) | User-provided end-to-end project lifecycle and stage controls |
 | [Architecture](architecture/status-baseline.md) | Status and lineage of proposed architecture workstreams |
 | [Project Brief & Planning Intelligence](architecture/project-brief-planning-intelligence.md) | PBPD, BPPE, schedule/resource/cost intelligence and Planning-to-BIM contracts |
-| [Project Planning contracts](contracts/project-planning/README.md) | Project, planning-baseline and BIM handoff/receipt schemas plus portable reference kernels |
+| [Project Planning contracts](contracts/project-planning/README.md) | Project/planning/BIM schemas, deterministic kernels, WT-01 plan compiler, SQLite reference store and change-impact tracing |
 | [Assurance](assurance/9E.md) | 9E evidence baseline and evidence-depth limitations |
 | [Source registry](source-registry/notion-source-registry.md) | Notion source pages, IDs, and inventory gaps |
 | [Recursive inventory snapshot](source-registry/recursive-inventory-snapshot.md) | Reachable Notion graph, complete active database views, external locators, and P0 evidence disposition |

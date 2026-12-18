@@ -43,7 +43,7 @@ Each record carries stable identity, project ID, schema/record revision, status,
 
 ## Reference-kernel boundaries
 
-The first code increment supports Finish-to-Start dependencies with non-negative lag, dependency-cycle detection, CPM/float calculation, resource over-allocation detection and sourced cost arithmetic using decimal values. It does not perform resource leveling, stochastic estimation, market-price retrieval, calendar/holiday modeling, AI brief parsing, database persistence or live BIM engine execution.
+The reference increment now includes provider-neutral Draft 2020-12 project/planning/BIM handoff schemas, deterministic Finish-to-Start DAG/CPM, resource over-allocation and sourced Decimal cost kernels, a WT-01 S00–S13 proposal compiler, a local SQLite reference persistence adapter with immutable revision/idempotency/read-back checks, and read-only requirement-change impact tracing. It still does not perform resource leveling, stochastic estimation, market-price retrieval, calendar/holiday modeling, live AI brief parsing, or live BIM engine execution.
 
 ## WT-01 integration
 
@@ -62,4 +62,4 @@ WT-01 remains a documented north-star workflow until a permission-cleared real/a
 
 ## Implementation limitations
 
-This branch contributes contracts and a portable reference kernel only. It does not claim a production PBPD store, a fully automatic natural-language planner, an accepted physical database, a selected BIM engine, live model authoring, IFC round-trip, schedule/resource optimization, market price adapter or real-project pilot. Production choices remain dependent on P0.2–P0.6 evidence and ADRs.
+This branch contributes contracts and bounded reference components only. The SQLite adapter is not a production PBPD database selection. The WT-01 compiler creates a candidate 14-stage plan skeleton from already-normalized inputs; it is not a fully automatic natural-language/multimodal planner. No AIIL runtime, selected BIM engine, live model authoring/read-back, IFC round-trip, resource leveling, market price adapter, calibrated estimate model or real-project pilot is included. Production choices remain dependent on P0.2–P0.6 evidence and ADRs.

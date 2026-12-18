@@ -1,0 +1,177 @@
+{
+  "manifest_version": "1.0.0",
+  "migration_id": "BSB-MIG-ORCH-20261218-001",
+  "status": "CANDIDATE_UNREFERENCED_COMMIT",
+  "source_plugin": {
+    "name": "bim-salabim-orchestrator",
+    "plugin_id": "plugins_6b23b393e0d88191882d3a297aac417b",
+    "version": "0.1.0",
+    "release_id": "splugrel_6b23b3969e808191bdf7f24225bcdc4f",
+    "scope": "USER",
+    "discoverability": "PRIVATE",
+    "original_file_count": 21,
+    "skill_file_count": 10,
+    "taxonomy_identifier_count": 60
+  },
+  "source_retrieval": {
+    "source_file_inventory": "Plugin Creator get_plugin_files",
+    "missing_paths": [],
+    "size_limited_paths": [],
+    "all_21_files_returned": true,
+    "all_10_skill_files_read_back": true
+  },
+  "destination_repository": "hsaidno-cpu/BIM-SALABIM",
+  "destination_directory": "plugins/bim-salabim-orchestrator/",
+  "parent_main_sha": "e82fee53e4299a8bbec4cf7aa1cd98e116139137ea9c5eb9fee8cb8d16ebe1d6",
+  "preservation_policy": "Original 21 plugin v0.1.0 source files are mirrored without semantic edits. Migration documentation, license, sync policy, tests and validation workflow are separate first-party additions.",
+  "source_license_declaration": "Apache-2.0 selected for first-party material; external rights remain separate.",
+  "files": [
+    {
+      "source_path": ".app.json",
+      "destination_path": "plugins/bim-salabim-orchestrator/.app.json",
+      "source_size_bytes": 178,
+      "destination_git_blob_sha256": "c064678a9b5444f70cdacf4bcf4f956803e8b14fa60196de048190e3a9b19864",
+      "source_release_id": "splugrel_6b23b3969e808191bdf7f24225bcdc4f"
+    },
+    {
+      "source_path": ".codex-plugin/plugin.json",
+      "destination_path": "plugins/bim-salabim-orchestrator/.codex-plugin/plugin.json",
+      "source_size_bytes": 1788,
+      "destination_git_blob_sha256": "c57c78d5eeb184a720f47a826b40e64e0ab9cd3c22d423bb331ad21466a4c2ae",
+      "source_release_id": "splugrel_6b23b3969e808191bdf7f24225bcdc4f"
+    },
+    {
+      "source_path": "README.md",
+      "destination_path": "plugins/bim-salabim-orchestrator/README.md",
+      "source_size_bytes": 2670,
+      "destination_git_blob_sha256": "b72ce00c22d46f64cd7c78c4e473100fe9b8d87f620cc1c8491d43a2bfc10521",
+      "source_release_id": "splugrel_6b23b3969e808191bdf7f24225bcdc4f"
+    },
+    {
+      "source_path": "agents/openai.yaml",
+      "destination_path": "plugins/bim-salabim-orchestrator/agents/openai.yaml",
+      "source_size_bytes": 448,
+      "destination_git_blob_sha256": "64f1a862937c2d7538ec905658f8851e2724e09ff27778c0ca055ab1ba8014f9",
+      "source_release_id": "splugrel_6b23b3969e808191bdf7f24225bcdc4f"
+    },
+    {
+      "source_path": "plugin.json",
+      "destination_path": "plugins/bim-salabim-orchestrator/plugin.json",
+      "source_size_bytes": 1943,
+      "destination_git_blob_sha256": "4e8d5b3f20589c46e5cfaf86f19981bc680fb22f2cf6e5d9f99cb9c50065d4ce",
+      "source_release_id": "splugrel_6b23b3969e808191bdf7f24225bcdc4f"
+    },
+    {
+      "source_path": "references/automation-contract-and-gates.md",
+      "destination_path": "plugins/bim-salabim-orchestrator/references/automation-contract-and-gates.md",
+      "source_size_bytes": 8516,
+      "destination_git_blob_sha256": "d4dd725b6d1faead1dc7d9b06f441451ebd19b8ef2fef0902ad08657ab817811",
+      "source_release_id": "splugrel_6b23b3969e808191bdf7f24225bcdc4f"
+    },
+    {
+      "source_path": "references/floss-reuse-policy.md",
+      "destination_path": "plugins/bim-salabim-orchestrator/references/floss-reuse-policy.md",
+      "source_size_bytes": 4395,
+      "destination_git_blob_sha256": "d98d8db00eb75b59919ab04c2507a6fa6873dbf53628c3547f9f51affee467ad",
+      "source_release_id": "splugrel_6b23b3969e808191bdf7f24225bcdc4f"
+    },
+    {
+      "source_path": "references/operating-principles.md",
+      "destination_path": "plugins/bim-salabim-orchestrator/references/operating-principles.md",
+      "source_size_bytes": 2279,
+      "destination_git_blob_sha256": "193c0a2cd205297d8e96c1fe2f244b9de86c9e8b0279bdd51d39dd8b3663f8de",
+      "source_release_id": "splugrel_6b23b3969e808191bdf7f24225bcdc4f"
+    },
+    {
+      "source_path": "references/project-baseline-and-authority.md",
+      "destination_path": "plugins/bim-salabim-orchestrator/references/project-baseline-and-authority.md",
+      "source_size_bytes": 8300,
+      "destination_git_blob_sha256": "b7ade89dee1fdbad33620b36233ccb299fe4a8c9217e4f59b213180852b74014",
+      "source_release_id": "splugrel_6b23b3969e808191bdf7f24225bcdc4f"
+    },
+    {
+      "source_path": "references/skill-taxonomy.md",
+      "destination_path": "plugins/bim-salabim-orchestrator/references/skill-taxonomy.md",
+      "source_size_bytes": 11475,
+      "destination_git_blob_sha256": "63a9626503fec3a0a567df0efc154115aed5beb39f0556b5b47b8ea6b28b803b",
+      "source_release_id": "splugrel_6b23b3969e808191bdf7f24225bcdc4f"
+    },
+    {
+      "source_path": "references/wt01-and-aiil-domain-map.md",
+      "destination_path": "plugins/bim-salabim-orchestrator/references/wt01-and-aiil-domain-map.md",
+      "source_size_bytes": 7607,
+      "destination_git_blob_sha256": "dd9e4b9e59c95d84e87134dbeae4696144e976da0cd9c9e313ea1f5366edd56a",
+      "source_release_id": "splugrel_6b23b3969e808191bdf7f24225bcdc4f"
+    },
+    {
+      "source_path": "skills/bim-lifecycle-aiil/SKILL.md",
+      "destination_path": "plugins/bim-salabim-orchestrator/skills/bim-lifecycle-aiil/SKILL.md",
+      "source_size_bytes": 4474,
+      "destination_git_blob_sha256": "2f15059607bc41236d3104bb6d51dd4d24667e4e32494bc90cc5cfd8c3165231",
+      "source_release_id": "splugrel_6b23b3969e808191bdf7f24225bcdc4f"
+    },
+    {
+      "source_path": "skills/bim-master-orchestrator/SKILL.md",
+      "destination_path": "plugins/bim-salabim-orchestrator/skills/bim-master-orchestrator/SKILL.md",
+      "source_size_bytes": 6863,
+      "destination_git_blob_sha256": "5f0e8619e7969e025347621b76bbbb855fb005676f043373cd47719e78856c51",
+      "source_release_id": "splugrel_6b23b3969e808191bdf7f24225bcdc4f"
+    },
+    {
+      "source_path": "skills/bounded-engineering-execution/SKILL.md",
+      "destination_path": "plugins/bim-salabim-orchestrator/skills/bounded-engineering-execution/SKILL.md",
+      "source_size_bytes": 4379,
+      "destination_git_blob_sha256": "855e7381bc07abd13a3741331eacd8ee25fe4c38785ec0b2c878b331b35883b5",
+      "source_release_id": "splugrel_6b23b3969e808191bdf7f24225bcdc4f"
+    },
+    {
+      "source_path": "skills/engineering-foundation-aut02/SKILL.md",
+      "destination_path": "plugins/bim-salabim-orchestrator/skills/engineering-foundation-aut02/SKILL.md",
+      "source_size_bytes": 4267,
+      "destination_git_blob_sha256": "fe3317d39197332fdd469cc57e2298ed7fdbb1fffaab8f328090e16186af9785",
+      "source_release_id": "splugrel_6b23b3969e808191bdf7f24225bcdc4f"
+    },
+    {
+      "source_path": "skills/floss-reuse-intelligence/SKILL.md",
+      "destination_path": "plugins/bim-salabim-orchestrator/skills/floss-reuse-intelligence/SKILL.md",
+      "source_size_bytes": 3993,
+      "destination_git_blob_sha256": "93b97662c76e4ef6c1dbd77fd03be9dcee64ec63eb955354bb61a9619b7ddbe5",
+      "source_release_id": "splugrel_6b23b3969e808191bdf7f24225bcdc4f"
+    },
+    {
+      "source_path": "skills/integration-contract-aut03/SKILL.md",
+      "destination_path": "plugins/bim-salabim-orchestrator/skills/integration-contract-aut03/SKILL.md",
+      "source_size_bytes": 5478,
+      "destination_git_blob_sha256": "2514011acc859b63b8e40aa9f3aa26b553032ea28b6d4bbf8b3fb475e097099d",
+      "source_release_id": "splugrel_6b23b3969e808191bdf7f24225bcdc4f"
+    },
+    {
+      "source_path": "skills/knowledge-reconciliation/SKILL.md",
+      "destination_path": "plugins/bim-salabim-orchestrator/skills/knowledge-reconciliation/SKILL.md",
+      "source_size_bytes": 3911,
+      "destination_git_blob_sha256": "a60e2c6c7763411ada2d49b81428971a72db80f3ce57647f48764dfdf00c6e93",
+      "source_release_id": "splugrel_6b23b3969e808191bdf7f24225bcdc4f"
+    },
+    {
+      "source_path": "skills/requirement-task-intelligence/SKILL.md",
+      "destination_path": "plugins/bim-salabim-orchestrator/skills/requirement-task-intelligence/SKILL.md",
+      "source_size_bytes": 4011,
+      "destination_git_blob_sha256": "8e6f78deb6c0db8e1a3926ac3d5aa693b2f67a6dad4162893fb602d3423e0411",
+      "source_release_id": "splugrel_6b23b3969e808191bdf7f24225bcdc4f"
+    },
+    {
+      "source_path": "skills/source-intelligence-aut01/SKILL.md",
+      "destination_path": "plugins/bim-salabim-orchestrator/skills/source-intelligence-aut01/SKILL.md",
+      "source_size_bytes": 5489,
+      "destination_git_blob_sha256": "d4e5eb2dcd66bc3a21982a711dc1f5934a703f5cde4f32f3baec9418ed487241",
+      "source_release_id": "splugrel_6b23b3969e808191bdf7f24225bcdc4f"
+    },
+    {
+      "source_path": "skills/verification-evidence-assurance/SKILL.md",
+      "destination_path": "plugins/bim-salabim-orchestrator/skills/verification-evidence-assurance/SKILL.md",
+      "source_size_bytes": 3591,
+      "destination_git_blob_sha256": "7bbf996218bdb1ef9409dddb469a2d00e390cdaceea407fe12e2bf0efb1727e9",
+      "source_release_id": "splugrel_6b23b3969e808191bdf7f24225bcdc4f"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "email": "harysaidno@gmail.com",
+    "name": "Hary Saidno"
+  },
+  "description": "Evidence-driven orchestration for BIM-SALABIM product knowledge, engineering planning, governed execution, BIM lifecycle workflows, FLOSS reuse, and verification.",
+  "extensions": {
+    "com.openai": {
+      "apps": "./.app.json",
+      "interface": {
+        "capabilities": [],
+        "category": "Productivity",
+        "defaultPrompt": [
+          "Orchestrate this BIM-SALABIM task using the master skill. Retrieve current Notion and GitHub evidence, classify the task, select only the required domain skills, and return a bounded plan with dependencies, gates, and acceptance evidence.",
+          "Audit a BIM-SALABIM source, architecture, repository, or workflow. Separate observed facts from proposals and unknowns, preserve provenance, and do not infer implementation readiness.",
+          "Prepare a governed engineering change package for BIM-SALABIM. Do not execute writes, change statuses, merge, release, deploy, or alter permissions without the exact required authorization."
+        ],
+        "developerName": "Hary Saidno",
+        "displayName": "BIM-SALABIM Orchestrator",
+        "longDescription": "A modular, evidence-first skill system for routing BIM-SALABIM work across source intelligence, engineering foundations, integration contracts, BIM lifecycle reasoning, FLOSS reuse, bounded execution, and independent verification. Notion and GitHub retain distinct source authority. Governed actions remain subject to explicit GOV-01 approval.",
+        "shortDescription": "BIM workflow orchestrator"
+      }
+    }
+  },
+  "keywords": [
+    "BIM",
+    "OpenBIM",
+    "AEC",
+    "engineering",
+    "orchestration",
+    "Notion",
+    "GitHub",
+    "governance",
+    "evidence"
+  ],
+  "name": "bim-salabim-orchestrator",
+  "version": "0.1.0"
+}

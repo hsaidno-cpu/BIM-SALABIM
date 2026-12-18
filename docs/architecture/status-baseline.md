@@ -21,6 +21,7 @@ The Notion architecture collection contains several substantial proposals. They 
 | AIIL — Intelligent Interaction & AI Orchestration Layer | Architecture draft | No selected model/provider/runtime or live AI authoring integration |
 | USIE — Universal Standards Intelligence Engine | Lifecycle and architecture proposal | No released Standards Pack or verified standards rule execution |
 | Autopilot Runtime Pilot | Reported controlled local-only synthetic pilot | Not a BIM authoring app, production deployment, or connected Notion/GitHub adapter |
+| PBPI — Project Brief & Planning Intelligence System v0.1 | GOV-01-directed executable reference prototype; product baseline not accepted | Deterministic planning, local SQLite reference persistence and BIM-IR gateway contract are tested; no production AIIL or BIM authoring runtime |
 
 ## 3. Current engineering selections
 
@@ -37,7 +38,7 @@ The following are intentionally **NOT SELECTED** in this repository baseline:
 - AI model/provider, orchestration runtime, and connector implementations;
 - packaging, signing, and deployment infrastructure.
 
-Technology selection requires the P0.2 hardware/fixture baseline, P0.3 equal-condition source/license evaluation, ADR review, and the applicable GOV-01 decision.
+The PBPI prototype uses Python standard library and SQLite only as an isolated, executable reference. This is not a production technology selection. Production adoption still depends on the P0.2 hardware/fixture baseline, P0.3 equal-condition source/license evaluation, P0.4 BIM/domain contract, P0.5 standards source/rights work and the relevant ADR/GOV-01 decision.
 
 ## 4. Non-negotiable architecture constraints from the source set
 
@@ -48,7 +49,10 @@ Technology selection requires the P0.2 hardware/fixture baseline, P0.3 equal-con
 - Standards content and third-party assets are subject to source provenance and rights review.
 - Optional HSMART/HSO integration must remain an adapter boundary, not a core application prerequisite.
 - No proposed layer may create a second master governance or orchestration authority.
+- AIIL interprets and proposes; deterministic BIM/engineering engines compute and validate; no AI direct write to authoritative model files.
+- Planning outputs bind to project/brief/plan/model revisions and remain provisional until project-level review and baseline acceptance.
+- Missing durations, resource capacities, rates, standards sources, project scope or model adapters remain unknown or blocked; they are not fabricated.
 
 ## 5. Architecture decision rule
 
-No proposal in this table becomes an implementation decision by being copied into GitHub. An accepted decision requires a reviewed ADR, linked source evidence, impact analysis, and the required GOV-01 disposition.
+No proposal in this table becomes an implementation decision by being copied into GitHub. An accepted decision requires a reviewed ADR, linked source evidence, impact analysis, and the required GOV-01 disposition. The GOV-01 instruction of 18 December 2026 authorizes the bounded PBPI reference-prototype work package only; it does not approve the complete product roadmap, freeze the production stack, or promote P0/P1 delivery records.

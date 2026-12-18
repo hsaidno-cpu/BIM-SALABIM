@@ -8,11 +8,19 @@ BIM-SALABIM adalah proyek pengembangan perangkat lunak OpenBIM yang dirancang un
 
 Bahasa sederhananya: BIM-SALABIM ingin menjadi **ruang kerja digital yang menghubungkan gambar bangunan dengan informasi di balik gambar tersebut**. Tujuannya bukan sekadar membuat bangunan terlihat bagus di layar, tetapi menjaga agar bentuk, ukuran, bahan, komponen, perhitungan, dan dokumen proyek tetap saling berkaitan.
 
-**Current stage: engineering documentation baseline established; operational asset snapshots under review.**
+**Current stage: engineering documentation baseline established; an executable PBPI reference prototype is now under validation. The native BIM application is not yet implemented.**
 
 The repository contains a merged documentation/governance baseline plus a separate source-asset synchronization proposal. It is not yet an implemented BIM application.
 
-The initial and current synchronization increments remain documentation/contract snapshots only. They establish traceability from Notion product, governance, prompt, input-contract and delivery records to versioned Git artifacts without prematurely selecting a technology stack or claiming product capabilities.
+The repository also contains a bounded Project Brief & Planning Intelligence (PBPI) reference prototype. It exercises the planning data model, WT-01 workflow compilation, dependency-aware scheduling, resource/cost evidence checks and BIM-IR gateway contracts. It is not a native BIM application, production AIIL integration, or an accepted production technology choice. The Notion roadmap and Delivery Register remain authoritative for product scope and delivery state.
+---
+
+## Project Brief & Planning Intelligence (PBPI)
+
+GOV-01 mengarahkan pengembangan PBPD, BPPE, schedule/resource/cost intelligence, dan Planning-to-BIM. Repository kini memuat **reference prototype v0.1.0** untuk menguji kontrak dan alur deterministik. Prototype membangun candidate WBS WT-01, dependency graph, skenario jadwal relatif, pemeriksaan kapasitas resource, estimasi biaya berbasis sumber, persistence lokal SQLite, impact analysis, serta BIM-IR proposal/gateway contract.
+
+**Batas yang berlaku:** AIIL multimodal runtime, integrasi ke native BIM authoring engine, production PBPD storage, real project pilot, dan independent acceptance belum tersedia. Tanpa BIM adapter, gateway harus mengembalikan `NOT_DISPATCHED`; itu bukan keberhasilan eksekusi. Baca [arsitektur PBPI](docs/architecture/project-brief-planning-intelligence-v0.1.md) dan [cara menjalankan reference prototype](prototypes/project-planning-intelligence/README.md).
+
 ---
 
 ## ⚠️ Baca ini sebelum mencoba memasang
@@ -26,13 +34,13 @@ Repositori GitHub ini saat ini berisi kerangka proyek dan dokumentasi engineerin
 | Apakah aplikasinya sudah bisa diunduh dan dipasang? | **Belum.** Belum ada installer atau paket aplikasi. |
 | Apakah sudah bisa dipakai untuk menggambar atau membuat model bangunan? | **Belum.** Fitur aplikasi belum diimplementasikan dan diverifikasi. |
 | Apakah sudah ada antarmuka aplikasi yang bisa dibuka? | Belum ada antarmuka aplikasi yang dapat digunakan. |
-| Apakah bahasa pemrograman dan teknologi utamanya sudah dipilih? | Belum. Masih menunggu evaluasi dan keputusan arsitektur. |
+| Apakah bahasa pemrograman dan teknologi utamanya sudah dipilih? | Belum. Python hanya dipakai untuk reference prototype PBPI; stack produksi masih menunggu evaluasi dan keputusan arsitektur. |
 | Apakah AI sudah bisa menerima perintah lalu membuat model BIM? | Belum. Itu masih rancangan kemampuan masa depan. |
 | Apa yang bisa dilakukan sekarang? | Mengunduh repositori, membaca dokumentasi, mempelajari rancangan, dan mengikuti perkembangan proyek. |
 
 Jadi, petunjuk pemasangan di bawah ini adalah **cara mengambil berkas repositori untuk dibaca**, bukan cara memasang aplikasi BIM-SALABIM. Jangan mencari-cari perintah instalasi seperti npm install, pip install, atau docker compose up: proyek belum memiliki paket aplikasi yang bisa dijalankan dengan perintah tersebut.
 
-Status ini mengikuti pembacaan repositori dan dokumentasi proyek pada **17 Desember 2026**. Roadmap produk masih berstatus rancangan dan belum disetujui untuk menjadi komitmen pelaksanaan.
+Status ini mengikuti pembacaan repositori dan dokumentasi proyek pada **18 Desember 2026**. Roadmap produk lengkap masih berstatus rancangan; instruksi GOV-01 mengotorisasi work package reference prototype PBPI, bukan membekukan seluruh roadmap atau menerima aplikasi produksi.
 
 ---
 

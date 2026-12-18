@@ -5,11 +5,11 @@
 Source: [BIM-SALABIM Master Roadmap, Work Packages & Milestone Gates v0.1](https://app.notion.com/p/42c99868397f81d8bbe0d822aa749d8a).
 
 Roadmap revision: **FBIM-RM-0.1.0-DRAFT**  
-Approval: **PENDING GOV-01**  
+Approval: **PENDING for the complete roadmap baseline**  
 Schedule: **not committed**  
-Delivery Register: **32 active records, all Backlog in the 2026-12-17 read-back**.
+Delivery Register: **32 active records, all Backlog in the 2026-12-18 read-back**.
 
-This file is a traceable snapshot of the proposed phase structure. It does not approve the roadmap or move any work item into execution.
+This file is a traceable snapshot of the proposed phase structure. The direct GOV-01 instruction on 18 December 2026 authorizes the bounded PBPI reference-prototype work package and its Notion/GitHub documentation synchronization. It does not approve or freeze the complete P0–P7 roadmap, promote a Delivery Register item, select the production stack, or authorize production deployment.
 
 ## 2. Phase map
 
@@ -31,10 +31,10 @@ The P0 work is an evidence chain, not a paperwork formality.
 1. **P0.1 — User/workflow discovery:** validate target users and priority workflows using actual observation and a real or safely anonymized project case.
 2. **P0.2 — Hardware baseline:** nominate actual reference devices and freeze CPU/ISA, RAM, storage, GPU/iGPU, OS, driver, fixture, and measurement evidence.
 3. **P0.3 — Technology/source/license evaluation:** compare candidates under equal conditions on the accepted device/fixture baseline; verify source, license, maintenance, dependencies, and integration cost.
-4. **P0.4 — BIM domain/data contracts:** define stable identity, spatial hierarchy, elements, properties, relationships, units, coordinates, serialization, and versioning.
+4. **P0.4 — BIM data contracts:** define stable identity, spatial hierarchy, elements, properties, relationships, units, coordinates, serialization, and versioning; maintain explicit project-planning boundaries and references.
 5. **P0.5 — Standards source and rights baseline:** identify official sources, jurisdiction, edition/status, applicability, and rights; separate source metadata from executable rules.
 6. **P0.6 — PRD/architecture/ADR package:** reconcile evidence and alternatives, define the test plan and risks, and submit an exact revision for decision.
-7. **P0.M0 — Product/architecture approval:** GOV-01 decides on the exact roadmap and architecture revision.
+7. **P0.M0 — Product/architecture approval:** GOV-01 decides on the exact roadmap and architecture revision. A bounded work-package instruction is not approval of the complete baseline.
 
 ### Observed P0 state at bootstrap
 
@@ -45,7 +45,7 @@ The P0 work is an evidence chain, not a paperwork formality.
 - P0.4 and P0.5 do not yet have accepted domain or standards source/rights contracts.
 - P0.6 and P0.M0 remain pending.
 
-Therefore P1 application implementation is not authorized by this draft snapshot.
+The PBPI reference prototype is a bounded technical experiment and contract proof. It is not the full application source baseline and does not authorize full P1 implementation or production technology adoption.
 
 ## 4. Stop conditions
 
@@ -56,7 +56,7 @@ Stop or return to the relevant evidence owner when:
 - architecture alternatives have not been compared where the decision materially affects the system;
 - BIM identity, units, coordinate, or data ownership contracts are ambiguous;
 - standards applicability or redistribution rights are unclear;
-- a task's approval, scope, target SHA, or evidence has changed;
+- a task's authorization, scope, source revision, or evidence has changed;
 - a required test or acceptance oracle is unavailable.
 
 Use UNKNOWN, NOT_RUN, NOT_MEASURED, BLOCKED, or NOT_APPLICABLE rather than fabricating values.

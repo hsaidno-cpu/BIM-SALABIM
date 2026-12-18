@@ -1,0 +1,12 @@
+# Python local caches
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# Local project-planning prototype databases and runtime artifacts
+*.sqlite
+*.sqlite3
+*.db
+*.log

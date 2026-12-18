@@ -1,0 +1,47 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Project Planning Intelligence Validation
+
+on:
+  pull_request:
+    paths:
+      - "prototypes/project-planning-intelligence/**"
+      - "tests/planning/**"
+      - "docs/architecture/project-brief-planning-intelligence-v0.1.md"
+      - ".github/workflows/planning-intelligence-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: planning-intelligence-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Validate planning contracts and deterministic engines
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout exact triggering revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Validate schemas and SQL migration
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sqlite3, tempfile
+          root = pathlib.Path('prototypes/project-planning-intelligence')
+          for path in (root / 'schemas').glob('*.json'):
+              json.loads(path.read_text(encoding='utf-8'))
+          with tempfile.NamedTemporaryFile(suffix='.db') as handle:
+              connection = sqlite3.connect(handle.name)
+              connection.executescript((root / 'migrations/001_initial.sql').read_text(encoding='utf-8'))
+              result = connection.execute('PRAGMA integrity_check').fetchone()[0]
+              assert result == 'ok', result
+              connection.close()
+          PY
+      - name: Run planning tests
+        env:
+          PYTHONPATH: prototypes/project-planning-intelligence/src
+        run: python3 -m unittest discover -s tests/planning -p 'test_*.py' -v

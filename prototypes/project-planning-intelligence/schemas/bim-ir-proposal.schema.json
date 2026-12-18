@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bim-salabim.org/schemas/bim-ir-proposal-0.1.0.json",
+  "title": "BIM-SALABIM BIM-IR Change Proposal",
+  "type": "object",
+  "required": ["proposal_id", "project_id", "source_plan_id", "source_plan_digest", "target_model_revision", "state", "changes"],
+  "properties": {
+    "proposal_id": {"type": "string"},
+    "project_id": {"type": "string"},
+    "source_plan_id": {"type": "string"},
+    "source_plan_digest": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "target_model_revision": {"type": "string"},
+    "state": {"enum": ["DRAFT", "NEEDS_REVIEW", "APPROVED_FOR_EXECUTION", "GENERATED", "VALIDATION_FAILED", "VERIFIED", "ACCEPTED"]},
+    "unresolved_questions": {"type": "array", "items": {"type": "string"}},
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["change_id", "operation", "entity_type", "properties"],
+        "properties": {
+          "change_id": {"type": "string"},
+          "operation": {"enum": ["CREATE", "UPDATE", "DELETE", "RELATE", "UNRELATE"]},
+          "entity_type": {"type": "string"},
+          "entity_id": {"type": ["string", "null"]},
+          "properties": {"type": "object"},
+          "requirement_ids": {"type": "array", "items": {"type": "string"}}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bim-salabim.org/schemas/project-brief-0.1.0.json",
+  "title": "BIM-SALABIM Project Brief",
+  "type": "object",
+  "required": ["project_id", "title", "project_type", "brief_text", "revision", "source_refs"],
+  "properties": {
+    "project_id": {"type": "string", "minLength": 1},
+    "title": {"type": "string", "minLength": 1},
+    "project_type": {"type": "string", "minLength": 1},
+    "brief_text": {"type": "string", "minLength": 1},
+    "revision": {"type": "string", "minLength": 1},
+    "location": {"type": ["string", "null"]},
+    "jurisdiction": {"type": ["string", "null"]},
+    "currency": {"type": ["string", "null"], "pattern": "^[A-Z]{3}$"},
+    "price_region": {"type": ["string", "null"]},
+    "missing_inputs": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "source_refs": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/sourceRef"}},
+    "requirements": {"type": "array", "items": {"$ref": "#/$defs/requirement"}},
+    "constraints": {"type": "array", "items": {"$ref": "#/$defs/constraint"}},
+    "assumptions": {"type": "array", "items": {"$ref": "#/$defs/assumption"}}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "sourceRef": {
+      "type": "object",
+      "required": ["locator", "source_type", "evidence_state", "permission_state"],
+      "properties": {
+        "locator": {"type": "string", "minLength": 1},
+        "source_type": {"type": "string"},
+        "evidence_state": {"enum": ["USER_PROVIDED", "OBSERVED", "SOURCE_VERIFIED", "INFERRED", "ASSUMPTION", "UNKNOWN", "CONTRADICTED"]},
+        "sha256": {"type": ["string", "null"], "pattern": "^[a-fA-F0-9]{64}$"},
+        "observed_at": {"type": ["string", "null"], "format": "date-time"},
+        "permission_state": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "requirement": {
+      "type": "object",
+      "required": ["requirement_id", "description", "category", "source_refs", "state"],
+      "properties": {
+        "requirement_id": {"type": "string", "minLength": 1},
+        "description": {"type": "string", "minLength": 1},
+        "category": {"type": "string"},
+        "priority": {"type": "string"},
+        "state": {"enum": ["USER_PROVIDED", "OBSERVED", "SOURCE_VERIFIED", "INFERRED", "ASSUMPTION", "UNKNOWN", "CONTRADICTED"]},
+        "source_refs": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/sourceRef"}}
+      },
+      "additionalProperties": false
+    },
+    "constraint": {
+      "type": "object",
+      "required": ["constraint_id", "category", "description", "strength", "state"],
+      "properties": {
+        "constraint_id": {"type": "string"},
+        "category": {"type": "string"},
+        "description": {"type": "string"},
+        "strength": {"enum": ["HARD", "SOFT", "CONTRACTUAL", "REGULATORY", "UNKNOWN"]},
+        "value": {"type": ["string", "null"]},
+        "unit": {"type": ["string", "null"]},
+        "state": {"enum": ["USER_PROVIDED", "OBSERVED", "SOURCE_VERIFIED", "INFERRED", "ASSUMPTION", "UNKNOWN", "CONTRADICTED"]},
+        "source_refs": {"type": "array", "items": {"$ref": "#/$defs/sourceRef"}}
+      },
+      "additionalProperties": false
+    },
+    "assumption": {
+      "type": "object",
+      "required": ["assumption_id", "statement", "impact", "confidence", "validation_required"],
+      "properties": {
+        "assumption_id": {"type": "string"},
+        "statement": {"type": "string"},
+        "impact": {"type": "string"},
+        "confidence": {"enum": ["LOW", "MEDIUM", "HIGH", "UNASSESSED"]},
+        "validation_required": {"type": "boolean"},
+        "source_refs": {"type": "array", "items": {"$ref": "#/$defs/sourceRef"}}
+      },
+      "additionalProperties": false
+    }
+  }
+}

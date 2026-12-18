@@ -8,6 +8,8 @@ This directory contains the Git-backed engineering reference derived from the cu
 | [Roadmap](roadmap/baseline.md) | P0–P7 phases, dependencies, and current stop gates |
 | [WT-01 workflow](workflows/WT-01.md) | User-provided end-to-end project lifecycle and stage controls |
 | [Architecture](architecture/status-baseline.md) | Status and lineage of proposed architecture workstreams |
+| [PBPI architecture and implementation contract](architecture/project-brief-planning-intelligence-v0.1.md) | PBPD, BPPE, schedule/resource/cost intelligence, BIM-IR and Planning-to-BIM reference prototype |
+| [PBPI reference prototype](../prototypes/project-planning-intelligence/README.md) | Executable Python standard-library reference implementation and tests |
 | [Assurance](assurance/9E.md) | 9E evidence baseline and evidence-depth limitations |
 | [Source registry](source-registry/notion-source-registry.md) | Notion source pages, IDs, and inventory gaps |
 | [Recursive inventory snapshot](source-registry/recursive-inventory-snapshot.md) | Reachable Notion graph, complete active database views, external locators, and P0 evidence disposition |

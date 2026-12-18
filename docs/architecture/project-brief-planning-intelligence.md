@@ -1,8 +1,8 @@
 # Project Brief & Planning Intelligence System
 
-**Document ID:** BSB-PBPI-ARCH-001  
-**Version:** 0.1.0  
-**GOV-01 disposition:** Authorized work-package scope, 2026-12-18  
+**Document ID:** BSB-PBPI-ARCH-001
+**Version:** 0.1.0
+**GOV-01 disposition:** Authorized work-package scope, 2026-12-18
 **Maturity:** Contract and reference-kernel increment; production runtime not implemented or verified.
 
 Canonical design and full delivery contract: [Notion PBPD/BPPE Architecture & Delivery Contract](https://app.notion.com/p/43a99868397f812096c3eeec1943cc47).

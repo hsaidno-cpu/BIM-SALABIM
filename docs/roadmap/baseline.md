@@ -4,9 +4,9 @@
 
 Source: [BIM-SALABIM Master Roadmap, Work Packages & Milestone Gates v0.1](https://app.notion.com/p/42c99868397f81d8bbe0d822aa749d8a).
 
-Roadmap revision: **FBIM-RM-0.1.0-DRAFT**  
-Approval: **SCOPE-SPECIFIC GOV-01 AUTHORIZATION RECORDED 2026-12-18 FOR PBPD/BPPE WORK PACKAGE; OVERALL ROADMAP DRAFT / NOT FROZEN**  
-Schedule: **not committed**  
+Roadmap revision: **FBIM-RM-0.1.0-DRAFT**
+Approval: **SCOPE-SPECIFIC GOV-01 AUTHORIZATION RECORDED 2026-12-18 FOR PBPD/BPPE WORK PACKAGE; OVERALL ROADMAP DRAFT / NOT FROZEN**
+Schedule: **not committed**
 Delivery Register: **32 active records, all Backlog in the 2026-12-17 read-back**.
 
 This file is a traceable snapshot of the proposed phase structure. GOV-01 explicitly authorized the PBPD/BPPE work-package scope on 2026-12-18; that authorization is recorded in Notion and does not freeze the entire roadmap. Product-wide P0 evidence gates and other phase work remain distinct. Dedicated PBPD/BPPE sub-work items are tracked in the Notion Delivery Register.

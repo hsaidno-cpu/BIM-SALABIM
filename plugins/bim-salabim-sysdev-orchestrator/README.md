@@ -1,6 +1,6 @@
 # ARCHIVED — BIM-SALABIM SYSDEV Orchestrator v0.1.2
 
-**State:** source snapshot only; **not loadable / not an active plugin distribution**.
+**State:** source snapshot only; **non-loadable / not an active plugin distribution**.
 
 The canonical SYSDEV product distribution is now `plugins/bim-salabim-sysdev/` with package ID `bim-salabim-sysdev`, version 0.2.0, 12 active skills / 77 subskills.
 

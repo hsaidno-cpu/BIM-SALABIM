@@ -97,11 +97,11 @@ def validate() -> list[str]:
     root_prompt = manifest.get("extensions", {}).get("com.openai", {}).get("interface", {}).get("defaultPrompt")
     if not isinstance(root_prompt, list) or not 1 <= len(root_prompt) <= 3:
         errors.append("root defaultPrompt must be an array of one to three prompts")
-    if codex_manifest.get("extensions", {}).get("com.openai", {}).get("apps") != "./.app.json":
+    if codex_manifest.get("apps") != "./.app.json":
         errors.append("Codex manifest must reference the same .app.json")
     if manifest.get("extensions", {}).get("com.openai", {}).get("interface", {}).get("displayName") != "BIM-SALABIM Sysdev":
         errors.append("canonical display name mismatch")
-    if codex_manifest.get("extensions", {}).get("com.openai", {}).get("interface", {}).get("displayName") != "BIM-SALABIM Sysdev":
+    if codex_manifest.get("interface", {}).get("displayName") != "BIM-SALABIM Sysdev":
         errors.append("Codex display name mismatch")
 
     if not {"notion", "github"}.issubset(set(app_manifest.get("apps", {}))):

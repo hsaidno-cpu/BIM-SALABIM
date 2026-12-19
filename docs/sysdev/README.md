@@ -1,7 +1,7 @@
 # BIM-SALABIM Sysdev
 
-**Canonical distribution:** `bim-salabim-sysdev@0.2.0`  
-**Active inventory:** 12 skills / 77 subskills  
+**Canonical distribution:** `bim-salabim-sysdev@0.2.0`
+**Active inventory:** 12 skills / 77 subskills
 **Runtime status:** no deployed application/runtime is claimed.
 
 BIM-SALABIM Sysdev is the single canonical software and systems engineering product line within BIM-SALABIM. It owns SWE and SYS semantics and acceptance oracles. AIE remains cross-cutting; ECO remains controlled interoperability.

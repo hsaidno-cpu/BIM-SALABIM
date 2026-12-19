@@ -1,19 +1,45 @@
-# BIM-SALABIM Sysdev Orchestrator — Package Architecture
+# BIM-SALABIM Sysdev — Canonical Package Architecture
 
-**Version:** 0.1.2 · **Status:** draft package architecture.
+**Decision:** `bim-salabim-sysdev`  
+**Version:** 0.2.0  
+**Active inventory:** 12 skills / 77 subskills  
+**Status:** canonical package definition; runtime not verified.
 
-Create a sibling package under `plugins/`; preserve the current `plugins/bim-salabim-orchestrator/`. The product split follows the [Federated Domain Products & Collective Intelligence Architecture](https://app.notion.com/p/43b99868397f81ffa1b3deca318ee36e): Archi owns AEC/BIM; Sysdev owns SWE+SYS; AIE is cross-cutting; ECO is controlled interoperability.
+## Package identity
 
-## 10 Skills / 60 Subskills
-BSO-00 (5), SRC-01 (6), ENG-02 (6), CTR-03 (6), REQ-04 (6), SYSDEV-05 (7), FLO-06 (6), EXE-07 (6), VER-08 (6), SYN-09 (6). The domain-specific BIM-05 block in the Archi package is replaced by SYSDEV-05 in this sibling package. Full taxonomy is inside the package.
+The only active SYSDEV distribution is `plugins/bim-salabim-sysdev/`. Its root manifest, Codex compatibility manifest, app bindings, skills, validator and release path share the canonical package identity `bim-salabim-sysdev`. The product display name is **BIM-SALABIM Sysdev**.
 
-## SYSDEV-05
-A architecture/decomposition; B code/API/components; C services/events/workflows; D data/storage/migrations; E infrastructure/network/security; F reliability/performance/resources; G lifecycle/release/recovery.
+The former `bim-salabim-sysdev-orchestrator@0.1.2` package remains as a non-loadable source snapshot. Its plugin manifest and app bindings are renamed to explicit legacy filenames. The 10/60 skill definitions are copied into the canonical package by Git blob identity. Original source files remain in the archived directory.
+
+## 12 skills / 77 subskills
+
+BSO-00 (5), SRC-01 (6), ENG-02 (6), CTR-03 (6), REQ-04 (6), SYSDEV-05 (7), FLO-06 (6), EXE-07 (6), VER-08 (6), SYN-09 (6), AEDC-01 (8), MREP-07 (9).
+
+BSO-00 is the sole product-local router. AEDC-01 performs in-task decision and IBA behavior. MREP-07 supplies HSMART–HSO merger-specific work packages and consumes AEDC. HSMART, HSO and GOV-01 retain their existing authority boundaries.
+
+## Legacy skill reconciliation
+
+The seven overlapping legacy skill families are decomposed and mapped:
+- SYS-00 → BSO-00
+- ARCH-01 → SYSDEV-05A
+- REPO-02 → SRC-01 + ENG-02
+- legacy CTR-03 → canonical CTR-03
+- XRE-04 → REQ-04C + EXE-07
+- MIG-05 → SYSDEV-05D + SYSDEV-05G
+- VER-06 → VER-08
+
+Their full source texts are retained under `plugins/bim-salabim-sysdev/references/legacy-skill-sources/`. AEDC-01 and MREP-07 remain active specialist skills. The machine-readable consistency validator requires exactly 12 active skill paths and 77 taxonomy IDs.
 
 ## Acceptance boundaries
-SWE uses behavioral/API/build/security/supply-chain/maintainability oracles. SYS uses contract/state/event invariants, fault injection, idempotency/replay/fencing, load/resource, service-level and backup/restore/migration/recovery drills. AIE/ECO and Archi AEC retain their own domain oracles. Cross-product knowledge is only promoted after recipient-side validation.
+
+- **SWE:** behavior/API/build/security/supply-chain/maintainability oracles.
+- **SYS:** contract/state/event invariants, fault injection, idempotency/replay/fencing, load/resource, SLO, backup/restore and migration/recovery.
+- **AIE:** model/dataset/prompt/retrieval/agent/safety/cost oracles.
+- **ECO:** adapter, governance, Action authorization and read-back oracles.
+- **Archi:** AEC/BIM, geometry, spatial, IFC/OpenBIM, quantity and professional acceptance.
 
 ## Authority and non-claims
-Notion owns live product/work-item decisions. GitHub owns implementation/evidence. HSMART–HSO owns accepted ecosystem governance and canonical Action Ledger when available. GOV-01 remains human approval authority.
 
-This is a skills-first package, not a deployed runtime, scheduler, database, Action Ledger, approval authority or deployment service. AUT-01–03 remain draft/proposed. Package tests only validate source/manifests/taxonomy; they do not prove host invocation, runtime behavior, reliability or acceptance.
+Notion owns live product/work-item/decision/approval state. GitHub owns implementation and exact revision evidence. HSMART–HSO owns accepted ecosystem governance and canonical Action Ledger authority where available. GOV-01 remains human approval authority.
+
+This is a skills-first package, not a deployed runtime, scheduler, database, Action Ledger, approval authority or deployment service. Exact package tests validate package and contract invariants only; they do not prove host invocation or operational acceptance.

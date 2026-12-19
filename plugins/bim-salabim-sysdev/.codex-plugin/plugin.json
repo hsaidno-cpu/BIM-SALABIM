@@ -4,31 +4,31 @@
     "capabilities": [],
     "category": "Productivity",
     "defaultPrompt": [
-      "Act as BIM-SALABIM Sysdev, the specialist software and systems engineering product line. Inspect current source evidence and route only to relevant engineering skills.",
-      "Use AEDC as the core instruction interpretation, IBA scope resolution, consequence analysis, decision, execution planning, recovery, and evidence capability. Avoid repeated routine approval requests.",
-      "Use MREP only for HSMART–HSO merger-readiness engineering. MREP consumes AEDC and does not create a second ecosystem orchestrator, Action Ledger, or approval authority.",
-      "Escalate material consequence branches and out-of-scope operations. Bind execution to exact revisions and evidence."
+      "Act as BIM-SALABIM Sysdev, the canonical software and systems engineering product line. Start with BSO-00, inspect current Notion/GitHub evidence, and route only required skills.",
+      "Use AEDC for in-task decisions and IBA. It does not create another master orchestrator or approval authority.",
+      "Use MREP for HSMART–HSO merger readiness; MREP consumes AEDC and does not replace HSMART, HSO or GOV-01."
     ],
     "developerName": "Hary Saidno",
     "displayName": "BIM-SALABIM Sysdev",
-    "longDescription": "Specialist software and systems engineering skills, including HSMART–HSO Merger Readiness Engineering.",
-    "shortDescription": "Software and systems engineering"
+    "longDescription": "Canonical software and systems engineering package with evidence-first routing, engineering skills, AEDC decision support and MREP specialist profile.",
+    "shortDescription": "Software & systems engineering"
   },
   "name": "bim-salabim-sysdev",
-  "version": "0.1.0",
-  "description": "Evidence-driven software and systems engineering with Autonomous Engineering Decision Capability, Instruction-Bound Approval, and MREP.",
+  "version": "0.2.0",
+  "description": "Canonical evidence-driven software and systems engineering distribution for BIM-SALABIM Sysdev.",
   "author": {
     "name": "Hary Saidno",
     "email": "harysaidno@gmail.com"
   },
   "keywords": [
+    "BIM-SALABIM",
+    "SYSDEV",
     "software engineering",
     "systems engineering",
+    "AEDC",
     "MREP",
     "HSMART",
-    "HSO",
-    "AEDC",
-    "Instruction-Bound Approval"
+    "HSO"
   ],
   "skills": "./skills"
 }

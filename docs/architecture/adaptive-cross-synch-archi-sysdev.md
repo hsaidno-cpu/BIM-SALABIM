@@ -101,14 +101,13 @@ The existing **BIM-05 — BIM Lifecycle & AIIL** remains an Archi/AEC specialist
 
 Conversely, Sysdev's GitHub-oriented execution is not a BIM authoring engine. Its reusable controls must be adapted behind Archi-specific project, model, import/export and engine contracts.
 
-### SYSDEV package identity gate
+### SYSDEV package identity gate — decision recorded 20 December 2026
 
-The repository contains two SYSDEV package candidates:
+The canonical SYSDEV distribution is `plugins/bim-salabim-sysdev/`, manifest ID `bim-salabim-sysdev`, target version `0.2.0`, with 12 active skills / 77 subskills. It contains BSO-00 as its sole product-local router, AEDC-01 as the in-task decision capability, and MREP-07 as a specialist profile consuming AEDC.
 
-- `plugins/bim-salabim-sysdev` — v0.1.0, 8 skills.
-- `plugins/bim-salabim-sysdev-orchestrator` — v0.1.2, 10 skills / 60 subskills.
+The former `bim-salabim-sysdev-orchestrator@0.1.2` package is retained as a non-loadable source snapshot; its 10/60 skill definitions are carried into the canonical package. Seven overlapping first-generation skill definitions are preserved under `plugins/bim-salabim-sysdev/references/legacy-skill-sources/` with an explicit identifier crosswalk.
 
-Canonical package/distribution identity reconciliation remains open under SYSDEV KM-02 / MS-02. Therefore, this document maps capability transfer but does **not** select one package, copy skills into both packages, rewrite manifests or publish a plugin release. Package integration follows the canonical identity decision and exact-source read-back.
+The implementation and exact-head tests are proposed in [ADR-SYSDEV-001](../adr/ADR-SYSDEV-001-CANONICAL-PACKAGE-IDENTITY.md). The decision does not claim runtime activation, host migration, release publication, or Cross-Synch execution. Package-level Cross-Synch adaptation still follows the separate shared contract and recipient-owned acceptance requirements.
 
 ## 7. Transfer contracts and lifecycle
 

@@ -1,95 +1,160 @@
-# Sysdev skill taxonomy
+# BIM-SALABIM Sysdev Canonical Skill Taxonomy
 
-Version 0.1.0. Status: specialist skill-package definition; runtime capability activation is not established.
+**Package:** `bim-salabim-sysdev`  
+**Version:** 0.2.0  
+**Active inventory:** 12 skills / 77 subskills  
+**Identity status:** Canonical distribution; source package migration is recorded in ADR-SYSDEV-001.
 
-| Skill ID | Skill | Primary trigger | Main outputs |
-|---|---|---|---|
-| SYS-00 | Sysdev Engineering | Software/system engineering request routing within Sysdev | Scoped engineering plan and skill composition |
-| AEDC-01 | Autonomous Engineering Decision Capability | Instruction interpretation, IBA scope resolution, consequence-based choices, execution planning and recovery | Typed intent, decision record, bounded execution plan, escalation and evidence receipt |
-| ARCH-01 | Architecture Reconciliation | Architecture mismatch, system boundaries, ownership, ADRs, capability overlap | Compatibility Report, Ownership Matrix |
-| REPO-02 | Repository Engineering | Repository discovery, code anatomy, dependency, CI, security, permissions | Exact-SHA repository baseline |
-| CTR-03 | Contract Engineering | API, event, source identity, action, approval, receipt, schema compatibility | Canonical Contract Specifications |
-| XRE-04 | Cross-Repository Engineering | Work across two or more code repositories | Change plan, implementation diff, reproducibility receipt |
-| MIG-05 | Migration Engineering | Database/schema/dependency migration, rollback, reapply | Migration plan and receipts |
-| VER-06 | Verification & Evidence Engineering | Test oracles, exact-SHA CI, reproducibility, SBOM/security, independent review | Evidence matrix and verification package |
-| MREP-07 | HSMART–HSO Merger Readiness Engineering | Prepare HSMART and HSO for merger criteria | Merger readiness package and acceptance matrix |
+Sysdev owns Software Engineering (SWE) and Systems Engineering (SYS). AIE remains cross-cutting; ECO remains controlled interoperability. Archi retains AEC/BIM semantics and its own reconstruction and acceptance engines.
 
-## Subskills
+## Active skill inventory
 
-### SYS-00 — Sysdev Engineering
-- SYS-00A Intent and task-mode classification: explain, discover, analyze, design, implement, test, verify, operate.
-- SYS-00B Requirement decomposition: outcomes, constraints, exclusions, measurable acceptance.
-- SYS-00C Engineering routing: select the minimum relevant domain skills.
-- SYS-00D Scope and dependency planning: target, allowed paths, affected components, prerequisites, risks, rollback.
-- SYS-00E Result/status classification: proposed, implemented, tested, verified, accepted, active, blocked, not-run.
+| Skill family | Skill | Responsibility | Subskills |
+|---|---|---|---:|
+| BSO-00 | Sysdev Master Orchestrator | Product-local routing, source-aware planning, gates and handoffs | 5 |
+| SRC-01 | Source Intelligence / AUT-01 | Notion/GitHub inventory, pagination, provenance, coverage | 6 |
+| ENG-02 | Engineering Foundation / AUT-02 | Repository anatomy, CI, security, licenses and supply chain | 6 |
+| CTR-03 | Integration Contract / AUT-03 | Events, sources, tasks, authorization, receipts and reliability | 6 |
+| REQ-04 | Requirement & Task Intelligence | Requirements, dependencies, eligibility and work proposals | 6 |
+| SYSDEV-05 | Software & Systems Development | Software/system architecture and specialist engineering | 7 |
+| FLO-06 | FLOSS Reuse Intelligence | Reuse/adapt/build decisions with rights and provenance | 6 |
+| EXE-07 | Bounded Engineering Execution | Exact-scope preflight, authorized change and recovery | 6 |
+| VER-08 | Verification & Evidence Assurance | SWE/SYS oracles, exact-SHA validation and independent review | 6 |
+| SYN-09 | Knowledge Reconciliation | Authority, lineage, drift, preservation and read-back | 6 |
+| AEDC-01 | Autonomous Engineering Decision Capability | In-task instruction interpretation, IBA, consequences, planning and escalation | 8 |
+| MREP-07 | HSMART–HSO Merger Readiness Engineering | Specialist merger-readiness requirements, phases and acceptance | 9 |
 
-### AEDC-01 — Autonomous Engineering Decision Capability
-- AEDC-01A Intent Interpretation Engine.
-- AEDC-01B Scope & Authorization Resolver.
-- AEDC-01C Engineering Decision Engine.
-- AEDC-01D Consequence & Impact Analyzer.
-- AEDC-01E Execution Planning Engine.
-- AEDC-01F Failure Recovery Engine.
-- AEDC-01G Evidence & Verification Engine.
-- AEDC-01H Human Decision Escalation Interface.
+## BSO-00 — Sysdev Master Orchestrator
 
-### ARCH-01 — Architecture Reconciliation
-- ARCH-01A System boundary and ownership discovery.
-- ARCH-01B Architecture comparison and incompatibility classification.
-- ARCH-01C Duplicate capability and canonical-owner analysis.
-- ARCH-01D Dependency and interface impact analysis.
-- ARCH-01E Alternatives, trade-offs, and ADR preparation.
-- ARCH-01F Compatibility report and unresolved-decision register.
+- **BSO-01:** Classify discover/explain/inventory/research/decide/design/plan/implement/test/verify/reconcile/operate; route SWE, SYS, AIE and ECO.
+- **BSO-02:** Resolve live Notion authority and exact GitHub state before status claims.
+- **BSO-03:** Plan dependencies, invalidation edges, critical path and G0–G9 gates.
+- **BSO-04:** Compose the minimum relevant skills with explicit input/output handoffs.
+- **BSO-05:** Separate observed, declared, approved, proposed, inferred, unknown, implemented, tested, verified and accepted.
 
-### REPO-02 — Repository Engineering
-- REPO-02A Repository identity, branch, exact SHA, permission and timestamp baseline.
-- REPO-02B Complete path/tree and artifact inventory.
-- REPO-02C Source, build, dependency and test anatomy.
-- REPO-02D CI/workflow execution and exact-head evidence.
-- REPO-02E Security, secrets, license, provenance and SBOM baseline.
-- REPO-02F Reproducibility and repository-readiness assessment.
+## SRC-01 — Source Intelligence
 
-### CTR-03 — Contract Engineering
-- CTR-03A Stable source and capability identity.
-- CTR-03B Domain Event Envelope and delivery/deduplication contract.
-- CTR-03C Action and execution input contracts.
-- CTR-03D Approval/authorization envelope and GOV-01 binding.
-- CTR-03E Execution Receipt, verification and status semantics.
-- CTR-03F Schema compatibility, versioning, positive/negative fixtures.
+- **SRC-01A:** Recursive Notion/GitHub traversal with stable IDs and relation edges.
+- **SRC-01B:** Pagination proof: page size, cursors, counts, `has_more` and end receipt.
+- **SRC-01C:** Files, attachments, folders, comments, discussions and embedded databases.
+- **SRC-01D:** Authority, owner, revision, retrieval, permission and provenance.
+- **SRC-01E:** Normalized digest/version, freshness and source drift.
+- **SRC-01F:** Missing, inaccessible, incomplete, restricted, stale, conflicted and excluded gaps.
 
-### XRE-04 — Cross-Repository Engineering
-- XRE-04A Per-repository baseline and source lineage.
-- XRE-04B Multi-repository dependency and change-impact graph.
-- XRE-04C Exact scope/path allowlist and isolation.
-- XRE-04D Bounded implementation and adapter integration.
-- XRE-04E Cross-repository test and clean-checkout reproduction.
-- XRE-04F Rollback, conflict handling, read-back and closure.
+## ENG-02 — Engineering Foundation
 
-### MIG-05 — Migration Engineering
-- MIG-05A Schema and data model comparison.
-- MIG-05B Identity, constraint, index, and ownership reconciliation.
-- MIG-05C Forward migration planning.
-- MIG-05D Rollback and reapply design.
-- MIG-05E Data preservation, idempotency, and migration fixtures.
-- MIG-05F Migration receipts and residual-risk reporting.
+- **ENG-02A:** Exact repository identity, branch/ref, commit SHA, tree and permissions.
+- **ENG-02B:** Code/module/service/worker/artifact anatomy, APIs, schemas, dependencies and migrations.
+- **ENG-02C:** CI triggers, permissions, pinned actions, exact-SHA jobs/steps, logs and artifacts.
+- **ENG-02D:** Secrets, trust boundaries, licenses, provenance, SBOM and supply-chain risks.
+- **ENG-02E:** Accepted stack/build/test readiness, fixtures and missing oracles.
+- **ENG-02F:** Least privilege, CODEOWNERS, branch and required-check recommendations only.
 
-### VER-06 — Verification & Evidence Engineering
-- VER-06A Requirement-to-test oracle mapping.
-- VER-06B Exact-SHA CI and check-run verification.
-- VER-06C Clean-checkout reproducibility.
-- VER-06D Security scanner execution and finding disposition.
-- VER-06E SBOM, provenance, digest, and artifact read-back.
-- VER-06F Independent review and status-promotion assessment.
+## CTR-03 — Integration Contract
 
-### MREP-07 — Merger Readiness Profile
-- MREP-07A Repository discovery and baseline.
-- MREP-07B Architecture compatibility and ownership.
-- MREP-07C Capability overlap and canonical ownership.
-- MREP-07D Canonical API/event/action/approval/receipt contracts.
-- MREP-07E Source-code remediation and cross-repository integration.
-- MREP-07F Database and dependency migration, rollback, and reapply.
-- MREP-07G Test, CI, security, provenance, and evidence assembly.
-- MREP-07H Independent acceptance and residual-risk reconciliation.
-- MREP-07I GOV-01 merger decision package and controlled execution preparation.
+- **CTR-03A:** Event Envelope: provider identity, signature state, payload digest, correlation and deduplication.
+- **CTR-03B:** Source Manifest: stable identity, authority, revision, digest, permission and pagination.
+- **CTR-03C:** Task Contract: Action ID, objective, target, baseline, allowlist, dependencies, oracle and rollback.
+- **CTR-03D:** Authorization binding: exact target/operation/base/head/scope/evidence/expiry/nonce/authority.
+- **CTR-03E:** Execution/inventory receipts: executor, timestamps, attempts, SHAs, CI/review, errors, recovery and read-back.
+- **CTR-03F:** Idempotency, deduplication, leases, fencing, concurrency, retry/dead-letter and state controls.
 
-MREP-0 through MREP-8 are lifecycle phases in the MREP skill; they are not separate orchestration agents.
+Reuse the canonical 27-field Execution Input Contract. Events are change signals, not execution permissions. Never create another Action Ledger.
+
+## REQ-04 — Requirement & Task Intelligence
+
+- **REQ-04A:** Intent extraction: problem, outcome, context, constraints, scope and exclusions.
+- **REQ-04B:** Atomic requirements, source links, rationale, measurable acceptance and test oracles.
+- **REQ-04C:** Component/service/data/API dependency and change-impact graph.
+- **REQ-04D:** Task eligibility across authority, completeness, dependencies, rights, resources and recovery.
+- **REQ-04E:** Prioritize impact, urgency, risk, reversibility, effort and dependency centrality.
+- **REQ-04F:** Non-mutating work proposal using canonical records, never invented IDs.
+
+## SYSDEV-05 — Software & Systems Development
+
+- **SYSDEV-05A:** Software/system architecture and decomposition: context, bounded contexts, components, ownership, interfaces, NFRs and ADR alternatives.
+- **SYSDEV-05B:** Code/repository/API/component engineering: modules, schemas, versioning, compatibility, refactoring and maintainability.
+- **SYSDEV-05C:** Service/event/workflow engineering: services, workers, queues, state machines, delivery, idempotency, replay, leases and fencing.
+- **SYSDEV-05D:** Data/storage/migration engineering: schemas, transactions, consistency, lineage, retention, backup/restore and recovery.
+- **SYSDEV-05E:** Infrastructure/network/security: topology, ingress/egress, identity, authn/authz, trust zones and threat modeling.
+- **SYSDEV-05F:** Reliability/performance/resources: SLI/SLO, load/capacity, budgets, fault injection, timeout/retry and observability.
+- **SYSDEV-05G:** Lifecycle/release/recovery: build/test/release, upgrade/deprecation, rollback/forward recovery, runbooks and DR.
+
+## FLO-06 — FLOSS Reuse Intelligence
+
+- **FLO-06A:** Discover official candidates for a defined capability/workload.
+- **FLO-06B:** Verify upstream owner/release, root/component/transitive licenses, provenance and advisories.
+- **FLO-06C:** Compare API/data model/runtime/performance/resource/security/failure behavior.
+- **FLO-06D:** Select REUSE_LIBRARY, ADAPTER, WORKER_SERVICE, OPTIONAL_PLUGIN, DATA_STANDARD, REFERENCE_ONLY, FORK, DEFER or REJECT.
+- **FLO-06E:** Compare reuse/adapt/build lifecycle cost, integration risk, maintenance, lock-in and exit.
+- **FLO-06F:** Prepare ADR, version pinning, migration, rollback, tests and approval gates.
+
+## EXE-07 — Bounded Engineering Execution
+
+- **EXE-07A:** Preflight, exact baseline, permissions, isolation and untrusted-input boundary.
+- **EXE-07B:** Lock path/content scope digest, allowlist, exclusions and stop conditions.
+- **EXE-07C:** Validate Action/target/operation/base/head/scope/evidence/expiry/nonce/authority.
+- **EXE-07D:** Perform exact authorized branch/file/commit/PR or adapter operations only.
+- **EXE-07E:** Preserve failure/rollback evidence; recover through authorized idempotent paths.
+- **EXE-07F:** Block unauthorized merge/release/deploy/credential/permission/ruleset/autonomy escalation.
+
+## VER-08 — Verification & Evidence Assurance
+
+- **VER-08A:** Testable criteria, domain oracle, workload, fixture and negative cases.
+- **VER-08B:** Exact commit/package/schema/config/model version validation.
+- **VER-08C:** Reproducibility manifest: environment, versions, commands, fixtures, inputs and outputs.
+- **VER-08D:** Independent review separate from executor evidence.
+- **VER-08E:** Provenance, digests, SBOM, license/security and assurance evidence.
+- **VER-08F:** Read-back and closure with evidence plus authorized acceptance.
+
+## SYN-09 — Knowledge Reconciliation
+
+- **SYN-09A:** Notion/GitHub/external issuer/HSMART–HSO authority partition.
+- **SYN-09B:** Map source IDs/revisions to paths, commits, PRs, CI, artifacts and receipts.
+- **SYN-09C:** Freeze/classify source drift and conflicts; preserve history.
+- **SYN-09D:** Evidence-backed status proposal; mutation requires authority.
+- **SYN-09E:** Continuous Value Regeneration/value preservation of deferred/rejected/failed knowledge.
+- **SYN-09F:** Read back both sides and compare IDs, digests, relations, status and coverage.
+
+## AEDC-01 — Autonomous Engineering Decision Capability
+
+- **AEDC-01A:** Intent Interpretation Engine.
+- **AEDC-01B:** Scope & Authorization Resolver.
+- **AEDC-01C:** Engineering Decision Engine.
+- **AEDC-01D:** Consequence & Impact Analyzer.
+- **AEDC-01E:** Execution Planning Engine.
+- **AEDC-01F:** Failure Recovery Engine.
+- **AEDC-01G:** Evidence & Verification Engine.
+- **AEDC-01H:** Human Decision Escalation Interface.
+
+AEDC is the in-task decision capability. It is not a master router, scheduler, ledger, identity provider or approval authority.
+
+## MREP-07 — HSMART–HSO Merger Readiness Engineering Profile
+
+- **MREP-07A:** Repository discovery and baseline.
+- **MREP-07B:** Architecture and ownership reconciliation.
+- **MREP-07C:** Capability overlap and canonical ownership.
+- **MREP-07D:** Canonical API/event/action/approval/receipt contracts.
+- **MREP-07E:** Source remediation and cross-repository integration.
+- **MREP-07F:** Database/dependency migration, rollback and reapply.
+- **MREP-07G:** Test, CI, security, provenance and evidence assembly.
+- **MREP-07H:** Independent acceptance and residual-risk reconciliation.
+- **MREP-07I:** GOV-01 merger decision package and controlled execution preparation.
+
+MREP is a specialist profile that consumes AEDC. It does not authorize or force an HSMART–HSO merger.
+
+## Legacy identifier and value-preservation crosswalk
+
+| Previous package-local family | Canonical mapping | Preservation |
+|---|---|---|
+| SYS-00 — Sysdev Engineering | BSO-00 | Full source retained in `references/legacy-skill-sources/SYS-00-sysdev-engineering.md` |
+| ARCH-01 — Architecture Reconciliation | SYSDEV-05A | Full source retained in `references/legacy-skill-sources/ARCH-01-architecture-reconciliation.md` |
+| REPO-02 — Repository Engineering | SRC-01 + ENG-02 | Full source retained in `references/legacy-skill-sources/REPO-02-repository-engineering.md` |
+| CTR-03 — Contract Engineering (legacy package) | CTR-03 | Full source retained in `references/legacy-skill-sources/CTR-03-contract-engineering.md`; semantics reconciled with canonical CTR-03 |
+| XRE-04 — Cross-Repository Engineering | REQ-04C + EXE-07 | Full source retained in `references/legacy-skill-sources/XRE-04-cross-repository-engineering.md` |
+| MIG-05 — Migration Engineering | SYSDEV-05D + SYSDEV-05G | Full source retained in `references/legacy-skill-sources/MIG-05-migration-engineering.md` |
+| VER-06 — Verification & Evidence Engineering | VER-08 | Full source retained in `references/legacy-skill-sources/VER-06-verification-evidence-engineering.md` |
+| AEDC-01 | AEDC-01 | Retained as an active specialist skill |
+| MREP-07 | MREP-07 | Retained as an active specialist profile |
+
+Legacy skills are not silently discarded. Their original source text, IDs, and mapping are preserved. Only one active package manifest is exposed for the SYSDEV product line.

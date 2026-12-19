@@ -1,36 +1,56 @@
 # BIM-SALABIM Sysdev
 
-Specialist software and systems development product-line skill package. Version 0.1.0.
+**Canonical package:** `bim-salabim-sysdev` · **Version:** 0.2.0 · **12 skills / 77 subskills**  
+**Maturity:** skills-first package; host runtime and Operational MVP are not claimed.
 
-## Purpose
-Sysdev provides software/system engineering intelligence for architecture, repository analysis, APIs/contracts, implementation planning, cross-repository changes, migration, build/test, security, reliability, and verification.
+BIM-SALABIM Sysdev is the single canonical software and systems engineering distribution within BIM-SALABIM. It owns Software Engineering (SWE) and Systems Engineering (SYS). AI Systems Engineering (AIE) remains cross-cutting; Ecosystem Engineering (ECO) remains controlled interoperability. BIM-SALABIM Archi retains AEC/BIM semantics, geometry, BIM reconstruction and its own domain acceptance oracles.
 
-This package is a modular skills/workflow layer. It is not a running IDE, execution sandbox, build farm, deployment platform, global orchestrator, canonical Action Ledger, Capability Registry, or approval authority.
+## Canonical package architecture
 
-## Core decision capability
-- autonomous-engineering-decision: interprets instructions, resolves Instruction-Bound Approval (IBA), evaluates technical consequences, plans bounded execution, handles recoverable failures, and escalates only material decisions. It is not a master orchestrator or approval authority.
+| Layer | Skill family | Responsibility |
+|---|---|---|
+| Routing | BSO-00 | Sole product-local Sysdev master router |
+| Source and engineering foundation | SRC-01, ENG-02 | Provenance, inventory, code/CI/security anatomy |
+| Contracts and requirements | CTR-03, REQ-04 | Event, source, action, authorization, receipt and work decomposition |
+| Domain engineering | SYSDEV-05 | Software and systems architecture, code, services, data, infrastructure, reliability and lifecycle |
+| Reuse and bounded execution | FLO-06, EXE-07 | FLOSS evaluation and exact-scope authorized execution |
+| Verification and learning | VER-08, SYN-09 | SWE/SYS oracles, provenance, reconciliation and continuous value preservation |
+| In-task decision | AEDC-01 | Instruction interpretation, IBA, consequence analysis, bounded planning, recovery and escalation |
+| Specialist profile | MREP-07 | HSMART–HSO merger-readiness requirements, phases and acceptance |
 
-## Skills
-- sysdev-engineering: product-domain entry/router within Sysdev, not an ecosystem master orchestrator.
-- architecture-reconciliation: boundaries, ownership, architecture comparison, ADR support.
-- repository-engineering: exact repository identity, source anatomy, dependency, CI, security forensics.
-- contract-engineering: API, event, Action, Approval, Receipt, and compatibility contracts.
-- cross-repository-engineering: bounded multi-repository implementation and reproduction.
-- migration-engineering: data/schema/dependency migration, rollback, reapply.
-- verification-evidence-engineering: exact-SHA validation, test oracles, security/provenance, independent review.
-- merger-readiness-engineering: HSMART–HSO MREP specialist profile that consumes AEDC rather than duplicating its decision/approval/recovery logic.
+Full IDs and migration lineage are in `references/skill-taxonomy.md`.
 
-## AEDC and MREP boundary
-AEDC is the shared core engineering decision capability. MREP is a specialist profile that supplies HSMART–HSO merger requirements and gates while consuming AEDC. Neither creates a master orchestrator or canonical global ledger.
+## One router, one decision capability, one authority boundary
 
-## MREP boundary
-MREP is a specialist engineering profile, not a master orchestrator. HSMART and HSO retain their own identities and owners until a separately authorized merger.
+- BSO-00 is the only master router inside this product package.
+- AEDC is an in-task decision capability. It does not create a master orchestrator, scheduler, Action Ledger, Capability Registry or approval authority.
+- MREP is a specialist profile that consumes AEDC; it does not authorize or force an HSMART–HSO merger.
+- GOV-01 remains the human approval authority.
+- HSO remains the external ecosystem orchestration plane and owns canonical global Action Ledger authority where accepted.
+- Notion owns current product/roadmap/work-item/decision/approval state; GitHub owns implementation and revision evidence.
 
-## Governance
-Explicit GOV-01-holder instructions authorize work specifically included in their scope. Routine deterministic subtasks do not trigger repeated approval requests. Material decision branches, scope expansion, and operations not expressly included must be escalated. Work binds to Action ID, exact repository/operation, SHAs, scope digest, evidence, expiry, nonce, and audit record.
+## Separate acceptance oracles
 
-## Source of truth
-Notion remains authority for requirements, work items, decisions, and approvals. GitHub remains implementation/revision authority. HSO remains owner of canonical global orchestration records. This plugin does not write to HSMART/HSO unless expressly directed and within exact scope.
+- **SWE:** unit/integration/regression/property/fuzz tests, API compatibility, reproducible build, security, supply-chain/license, maintainability and reliability.
+- **SYS:** contract/state/event invariants, fault injection, idempotency/replay/fencing, load/resource, SLO, backup/restore and migration/recovery drills.
+- **AIE:** model/dataset/prompt/retrieval/agent/safety/cost oracles remain separate.
+- **ECO:** adapter contracts, source lineage, authorization, receipt read-back and interoperability checks remain separate.
+- **Archi/AEC:** BIM object semantics, geometry, IFC, quantities and professional/AEC acceptance remain exclusively Archi-owned.
 
-## Maturity
-Presence in this repository means the skill package is version-controlled. It does not mean the Sysdev application, runtime adapters, code execution, cross-repository execution, or merger engineering capability is active or independently verified.
+A unit test is not proof of distributed correctness. A design diagram is not a deployed topology. A model response is not a domain acceptance oracle.
+
+## Cross-Synch and collective learning
+
+Sysdev may share a common adaptive-learning contract with Archi, but does not share Archi's reconstruction engine or acceptance oracle. The recipient product decides domain truth. Cross-domain patterns require source preservation, decomposition, transformation lineage, recipient adaptation and recipient-owned validation. See `references/domain-acceptance-and-collective-learning.md`.
+
+## Legacy package migration
+
+The former `bim-salabim-sysdev-orchestrator@0.1.2` directory is retained as a non-loadable source snapshot. Its source skills, manifest, taxonomy and references are preserved. Seven overlapping first-generation skills from `bim-salabim-sysdev@0.1.0` are retained under `references/legacy-skill-sources/` with a family-ID crosswalk. No legacy knowledge or failure evidence is silently discarded.
+
+See `references/package-identity-and-migration.md`.
+
+## Integrations and non-claims
+
+The package reuses the existing Notion and GitHub app bindings in `.app.json`; it does not invent MCP endpoints or provision a server.
+
+This is a reasoning/workflow and skill-distribution layer, not a running IDE, execution sandbox, build farm, scheduler, persistent Action Ledger, GOV-01 substitute or production deployment service. Package presence does not prove host invocation, runtime behavior, reliability, verification or acceptance.

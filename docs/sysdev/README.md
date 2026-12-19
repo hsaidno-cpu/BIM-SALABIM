@@ -1,23 +1,23 @@
 # BIM-SALABIM Sysdev
 
-Status: specialist skill package in implementation review; no running application/runtime is claimed.
+**Canonical distribution:** `bim-salabim-sysdev@0.2.0`  
+**Active inventory:** 12 skills / 77 subskills  
+**Runtime status:** no deployed application/runtime is claimed.
 
-BIM-SALABIM Sysdev is the software and systems development product line within BIM-SALABIM. It owns software/system architecture, repositories, code, APIs, build/test, security, infrastructure, distributed systems, reliability, migration, and recovery.
+BIM-SALABIM Sysdev is the single canonical software and systems engineering product line within BIM-SALABIM. It owns SWE and SYS semantics and acceptance oracles. AIE remains cross-cutting; ECO remains controlled interoperability.
 
-## Product boundary
-- Archi owns AEC/BIM semantics, geometry, construction workflows, and AEC acceptance oracles.
-- Sysdev owns software/system semantic models, engineering workflows, and software/system acceptance oracles.
-- Shared contracts may be reused only where semantics are genuinely common.
-- Sysdev does not create another global orchestrator, canonical Action Ledger, Capability Registry, or human approval authority.
-- HSMART and HSO remain separate external systems until their own merger criteria are met.
+## Canonical package architecture
 
-## AEDC
-Autonomous Engineering Decision Capability (AEDC) is the core Sysdev decision capability for instruction interpretation, Instruction-Bound Approval, consequence analysis, execution planning, bounded recovery, evidence, and material-decision escalation. It does not replace HSO or create another global orchestrator. See [AEDC specification](aedc-spec.md).
+The active skill package is `plugins/bim-salabim-sysdev/`. BSO-00 is the sole product-local router. SRC-01/ENG-02/CTR-03/REQ-04/SYSDEV-05/FLO-06/EXE-07/VER-08/SYN-09 form the 10-skill core. AEDC-01 provides in-task decision and IBA support. MREP-07 is the HSMART–HSO merger-readiness specialist profile and consumes AEDC.
 
-## MREP
-The HSMART–HSO Merger Readiness Engineering Profile is a specialist engineering profile inside Sysdev and consumes AEDC for instruction, decision, and execution governance. It analyzes, reconciles, implements, tests, and prepares evidence for merger readiness. It is not a master orchestrator and cannot approve or force the merger.
+Archi owns AEC/BIM semantics, geometry, IFC, quantities and professional oracles. Shared learning contracts do not make Archi and Sysdev share reconstruction engines or acceptance logic.
 
-See mrep-profile-spec.md and the plugin package at plugins/bim-salabim-sysdev.
+## Identity and migration
+
+`bim-salabim-sysdev` is the sole installable SYSDEV package identity. The former `bim-salabim-sysdev-orchestrator@0.1.2` directory is a non-loadable historical source snapshot. Its 10/60 skill definitions were adopted into the canonical package; overlapping first-generation skill definitions are preserved under `references/legacy-skill-sources/` with an explicit ID crosswalk.
+
+See [Canonical Package Identity ADR](../adr/ADR-SYSDEV-001-CANONICAL-PACKAGE-IDENTITY.md), [canonical package](../../plugins/bim-salabim-sysdev/README.md), [AEDC specification](aedc-spec.md), and [MREP profile specification](mrep-profile-spec.md).
 
 ## Maturity
-A Git skill package is not proof of a running Sysdev application, active connector, successful cross-repository execution, or verified merger capability. Promotion requires exact-revision tests, reproducible execution evidence, independent review, and applicable GOV-01 disposition.
+
+The canonical package definition and its consistency tests do not prove a running Sysdev application, host invocation, execution sandbox, active adapters, persistent recovery, end-to-end engineering capability or HSMART–HSO merger capability. Promotion still requires exact-revision behavior, reproducible operational evidence, independent review and the applicable authority decision.

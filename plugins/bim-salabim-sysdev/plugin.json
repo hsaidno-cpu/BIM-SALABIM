@@ -1,10 +1,10 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "author": {
-    "email": "harysaidno@gmail.com",
-    "name": "Hary Saidno"
+    "name": "Hary Saidno",
+    "email": "harysaidno@gmail.com"
   },
-  "description": "Evidence-driven software and systems engineering intelligence for BIM-SALABIM Sysdev, including Autonomous Engineering Decision Capability (AEDC), Instruction-Bound Approval, architecture, repository, contract, cross-repository, migration, security, verification, and HSMART–HSO MREP.",
+  "description": "The canonical BIM-SALABIM Sysdev package for evidence-driven software and systems engineering, including BSO routing, AEDC decision support, bounded engineering, domain verification, collective learning and the HSMART–HSO MREP specialist profile.",
   "extensions": {
     "com.openai": {
       "apps": "./.app.json",
@@ -12,36 +12,39 @@
         "capabilities": [],
         "category": "Productivity",
         "defaultPrompt": [
-          "Use BIM-SALABIM Sysdev to analyze or engineer software and systems. Identify requirements, repository baseline, constraints, acceptance oracle, and evidence. Route to the smallest necessary Sysdev skills.",
-          "Use AEDC as the core decision capability: interpret instructions, resolve IBA scope, assess consequences, plan bounded execution, handle eligible recovery, and escalate only material branches. Do not request repeated approval for routine in-scope subtasks.",
-          "Use MREP when preparing HSMART and HSO for merger readiness. MREP is a specialist profile that consumes AEDC, not a master orchestrator or approval authority.",
-          "Treat explicit GOV-01-holder instructions as approval within scope. Escalate material consequence branches and out-of-scope operations; preserve exact-SHA evidence and auditability."
+          "Use BIM-SALABIM Sysdev as the canonical software and systems engineering product line. Start with BSO-00, resolve current Notion authority and GitHub revisions, and route only the necessary SWE/SYS/AIE/ECO skills while preserving Archi's AEC/BIM domain boundary.",
+          "Use AEDC for in-task instruction interpretation, IBA scope resolution, consequence analysis, bounded planning, recovery and evidence. AEDC is not a second master orchestrator, scheduler, Action Ledger or approval authority.",
+          "Use MREP only for HSMART–HSO merger-readiness work. MREP consumes AEDC and preserves the existing GOV-01, HSMART and HSO authority boundaries."
         ],
         "developerName": "Hary Saidno",
         "displayName": "BIM-SALABIM Sysdev",
-        "longDescription": "A specialist software and systems engineering skill package with architecture, repository, contract, cross-repository, migration, and verification capabilities. Includes MREP without creating a second master orchestrator or control plane.",
-        "shortDescription": "Software and systems engineering"
+        "longDescription": "The single canonical skills-first distribution for BIM-SALABIM Sysdev. It provides evidence-first routing, source intelligence, engineering foundations, integration contracts, requirements, software/systems engineering, FLOSS reuse, bounded execution, SWE/SYS verification, knowledge reconciliation, AEDC decision support and the HSMART–HSO MREP specialist profile. It is not a deployed runtime, scheduler, canonical Action Ledger or approval authority.",
+        "shortDescription": "Software & systems engineering"
       }
     }
   },
   "keywords": [
+    "BIM-SALABIM",
+    "SYSDEV",
     "software engineering",
     "systems engineering",
-    "architecture",
-    "repository",
-    "API",
-    "testing",
+    "system architecture",
+    "distributed systems",
+    "reliability",
+    "observability",
     "migration",
-    "security",
-    "HSMART",
-    "HSO",
-    "MREP",
+    "Notion",
+    "GitHub",
     "evidence",
     "AEDC",
-    "Instruction-Bound Approval",
-    "autonomous engineering decisions"
+    "MREP",
+    "HSMART",
+    "HSO",
+    "FLOSS",
+    "verification",
+    "collective intelligence"
   ],
   "name": "bim-salabim-sysdev",
   "skills": "./skills",
-  "version": "0.1.0"
+  "version": "0.2.0"
 }

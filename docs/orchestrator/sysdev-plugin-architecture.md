@@ -1,6 +1,6 @@
 # BIM-SALABIM Sysdev Orchestrator — Package Architecture
 
-**Version:** 0.1.0 · **Status:** draft package architecture.
+**Version:** 0.1.2 · **Status:** draft package architecture.
 
 Create a sibling package under `plugins/`; preserve the current `plugins/bim-salabim-orchestrator/`. The product split follows the [Federated Domain Products & Collective Intelligence Architecture](https://app.notion.com/p/43b99868397f81ffa1b3deca318ee36e): Archi owns AEC/BIM; Sysdev owns SWE+SYS; AIE is cross-cutting; ECO is controlled interoperability.
 

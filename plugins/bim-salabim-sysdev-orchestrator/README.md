@@ -1,6 +1,6 @@
 # BIM-SALABIM SYSDEV Orchestrator
 
-Version **0.1.0** · **Private skills-first package** · **Host runtime not verified**
+Version **0.1.2** · **Private skills-first package** · **Host runtime not verified**
 
 BIM-SALABIM Sysdev is the software and systems development specialist product line inside BIM-SALABIM. This package provides its evidence-first reasoning and workflow orchestration layer:
 

@@ -1,7 +1,7 @@
 {
   "$schema":"https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name":"bim-salabim-sysdev-orchestrator",
-  "version":"0.1.0",
+  "version":"0.1.2",
   "author":{"name":"Hary Saidno"},
   "description":"Evidence-first orchestration for BIM-SALABIM Sysdev software and systems development.",
   "extensions":{"com.openai":{

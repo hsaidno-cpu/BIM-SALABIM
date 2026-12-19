@@ -1,0 +1,31 @@
+{
+  "apps": "./.app.json",
+  "interface": {
+    "capabilities": [],
+    "category": "Productivity",
+    "defaultPrompt": [
+      "Act as BIM-SALABIM Sysdev, the specialist software and systems engineering product line. Inspect current source evidence and route only to relevant engineering skills.",
+      "Use MREP only for HSMART–HSO merger-readiness engineering. Do not create a second ecosystem orchestrator, Action Ledger, or approval authority.",
+      "Execute explicitly instructed work within scope without repeated approval for routine subtasks. Escalate material decision branches or out-of-scope operations."
+    ],
+    "developerName": "Hary Saidno",
+    "displayName": "BIM-SALABIM Sysdev",
+    "longDescription": "Specialist software and systems engineering skills, including HSMART–HSO Merger Readiness Engineering.",
+    "shortDescription": "Software and systems engineering"
+  },
+  "name": "bim-salabim-sysdev",
+  "version": "0.1.0",
+  "description": "Evidence-driven software and systems engineering with bounded execution and MREP.",
+  "author": {
+    "name": "Hary Saidno",
+    "email": "harysaidno@gmail.com"
+  },
+  "keywords": [
+    "software engineering",
+    "systems engineering",
+    "MREP",
+    "HSMART",
+    "HSO"
+  ],
+  "skills": "./skills"
+}

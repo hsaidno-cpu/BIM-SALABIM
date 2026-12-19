@@ -1,6 +1,6 @@
 # BIM-SALABIM Sysdev
 
-**Canonical package:** `bim-salabim-sysdev` · **Version:** 0.2.0 · **12 skills / 77 subskills**  
+**Canonical package:** `bim-salabim-sysdev` · **Version:** 0.2.0 · **12 skills / 77 subskills**
 **Maturity:** skills-first package; host runtime and Operational MVP are not claimed.
 
 BIM-SALABIM Sysdev is the single canonical software and systems engineering distribution within BIM-SALABIM. It owns Software Engineering (SWE) and Systems Engineering (SYS). AI Systems Engineering (AIE) remains cross-cutting; Ecosystem Engineering (ECO) remains controlled interoperability. BIM-SALABIM Archi retains AEC/BIM semantics, geometry, BIM reconstruction and its own domain acceptance oracles.

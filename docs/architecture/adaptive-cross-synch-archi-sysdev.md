@@ -269,3 +269,96 @@ Do not create an additional orchestrator or inflate skill counts yet. Reuse the 
 An explicit Cross-Synch trigger/subskill can be added after the ARCHI package identity and SYSDEV KM-02 / MS-02 distribution identity are reconciled, and only if trigger/coverage tests demonstrate that existing skills cannot perform the routing safely and unambiguously.
 
 **Audit state:** SOURCE INSPECTED / CONTRACT CI PASS / CROSS-PRODUCT RUNTIME NOT VERIFIED / PACKAGE INTEGRATION BLOCKED BY IDENTITY RECONCILIATION.
+
+
+## 14. Locked architecture invariants — reciprocal Cross-Synch
+
+This section locks the four architecture rules and acceptance boundary for subsequent schema, skill, adapter, runtime and pilot work.
+
+### 14.1 Shared contract does not imply shared runtime
+
+ARCHI and SYSDEV share one **Shared Adaptive Learning Contract** covering provenance, value decomposition, transformation lineage and evidence. They do not need identical reconstruction engines, domain models, execution environments or acceptance oracles.
+
+| Layer | ARCHI responsibility | SYSDEV responsibility |
+|---|---|---|
+| Shared Adaptive Learning Contract | Same contract and lineage envelope | Same contract and lineage envelope |
+| Reconstruction | BIM object, geometry, IFC, quantity and project/model semantics | Software architecture, API, dependency, migration and runtime semantics |
+| Acceptance authority | ARCHI-owned domain engine and acceptance oracle | SYSDEV-owned domain engine and acceptance oracle |
+
+This does not create duplicated Cross-Synch engines, a second master orchestrator, a parallel capability registry, a parallel Action Ledger or a new approval authority.
+
+### 14.2 Implementation disposition and value disposition are independent
+
+Do not overload one `status` field with the implementation decision and the fate of extracted learning. Record both axes independently. These are typical associations, not a one-to-one mapping:
+
+| Implementation decision | Typical value disposition |
+|---|---|
+| `ADOPT` | `PRESERVED` |
+| `ADAPT` | `VALUE_EXTRACTED` |
+| `RECONSTRUCT` | `TRANSFORMED` |
+| `DEFER` | `REASSESSMENT_PENDING` |
+| `DO_NOT_IMPLEMENT` | Preserve and route value to a suitable destination, such as a guardrail, negative test or research asset |
+| `RESEARCH_ONLY` | Retain bounded knowledge and evidence under explicit access, rights and use constraints |
+
+Rejecting an implementation path does not authorize deletion of its source, evidence, failure record or reusable learning. Zero-waste preservation is bounded: secrets, unlawful or unsafe material, unnecessary personal data and restricted content must be excluded, redacted or sanitized according to their obligations.
+
+### 14.3 N-to-M decomposition and transformation lineage
+
+The contract must support one source capability decomposing into many independently identified `ValueItem` records, repeated transformations, multiple outputs and multiple candidate destinations. It must also support many-to-many transformations when multiple inputs are recomposed into recipient-native outputs.
+
+Minimum logical relationships:
+
+- One `Asset` can produce many `ValueItem` records.
+- `ValueItem` records can form a parent-child decomposition hierarchy.
+- One `TransformationRun` can consume multiple input `ValueItem` records and produce multiple output `ValueItem` records.
+- One input `ValueItem` can participate in multiple `TransformationRun` records over time.
+- Each output can be evaluated against multiple candidate `DestinationContract` records; the decision records the contract/version actually selected.
+- Every split, merge, transform, route, defer, rejection and reassessment retains source-to-output lineage and links its decision/evidence.
+
+| Entity | Responsibility |
+|---|---|
+| `Asset` | Source identity, originating product/domain, revision, provenance, ownership/rights and original context |
+| `ValueItem` | Independently evaluable value component, identity, parent/child relations, domain classification, assumptions, constraints and lineage |
+| `LifecycleTransition` | From/to state, actor/authority, timestamp, reason, scope and linked evidence |
+| `TransformationRun` | Method/version, inputs/outputs, configuration digest, input/output digests, run lineage and result |
+| `DestinationContract` | Recipient identity/version, required semantics, constraints, acceptance oracle/version and destination decision |
+| `EvidenceLink` | Evidence reference, issuer, digest, timestamp/version, claim/transition/run linkage and verification status |
+
+These entities align CVR with existing BSE/BDT; they do not authorize a competing registry or database. Exact JSON fields and migrations remain subject to schema review and tests.
+
+A BIM partial-reconstruction asset can, for example, decompose into source provenance, confidence classification, BIM object semantics, geometry validation and incomplete-source handling. These components may route independently to shared engineering principles, SYSDEV reconstruction, ARCHI knowledge, ARCHI test oracles and shared learning patterns, while retaining full source-to-output lineage.
+
+### 14.4 The recipient owns domain truth
+
+The receiving product is the final authority for domain acceptance. SYSDEV API tests cannot prove BIM model correctness. ARCHI visual reconstruction cannot prove software architecture correctness. The source product may provide evidence and expertise, but cannot unilaterally certify recipient acceptance.
+
+Graph operations must use typed nodes, edges and domain-specific invariants. A cycle in a software dependency graph may violate dependency rules; a cycle in a physical or spatial network can be valid. Transfer typed graph primitives and analysis methods, not unqualified assumptions.
+
+### 14.5 Cross-Synch acceptance criteria
+
+Cross-Synch must not be described as working until these criteria are supported by evidence from actual product cases, not only synthetic schema fixtures:
+
+| Acceptance test | Required evidence |
+|---|---|
+| Source preservation | Original source identity, revision, provenance and digest are traceable |
+| Atomic decomposition | One source capability decomposes into multiple independently addressable `ValueItem` records |
+| Multi-destination routing | Distinct value items can be evaluated and routed to different destinations |
+| Non-destructive rejection | Rejection/deferment leaves permitted source, value, lineage and failure learning intact |
+| Reconstructability | Each recipient output traces to its input assets/items and transformation runs |
+| Domain isolation | No invalid transfer of ARCHI semantics into SYSDEV or SYSDEV-only assumptions into ARCHI |
+| Recipient validation | Recipient-owned fixtures and acceptance oracle pass, including negative and boundary cases |
+| Reproducibility | A run can be repeated or independently inspected using pinned input, method/version and configuration digests |
+| Failure regeneration | Failed/partial/inconclusive results become evidence for revision, alternative routing or reassessment |
+
+Schema-valid fixtures and repository CI prove only their respective layers. Neither alone proves runtime transfer, recipient correctness or operational acceptance.
+
+### 14.6 Implementation critical path
+
+1. **Identity reconciliation:** resolve SYSDEV 8-skill versus 10-skill/60-subskill package identity and establish ARCHI package ownership in the repository.
+2. **Shared Adaptive Learning Contract:** align BSE/BDT with the six CVR entities and N-to-M lineage without creating a parallel registry.
+3. **Contract and lineage tests:** cover positive, negative, split, merge, repeated transformation, multi-destination, rejection-preservation and digest/lineage integrity cases.
+4. **ARCHI → SYSDEV pilot:** use an actual partial-source/legacy-software reconstruction case with a SYSDEV-owned acceptance oracle.
+5. **SYSDEV → ARCHI pilot:** adapt a real migration/recovery mechanism to BIM project/model migration and validate it against ARCHI-owned model/project invariants.
+6. **Independent verification:** inspect evidence, lineage, reproducibility, domain isolation and recipient acceptance before assigning any verified capability status.
+
+**Final architectural principle:** ARCHI and SYSDEV do not need to become more alike. They must become better at understanding, decomposing, regenerating and validating one another's proven value while retaining their own product identity and domain authority.

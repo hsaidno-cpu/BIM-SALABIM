@@ -1,8 +1,8 @@
 # HSMART–HSO Merger Readiness Engineering Profile (MREP)
 
-Version: 0.1.0  
-Status: specialist skill-package candidate; review and exact-head CI required. Not an active production runtime capability.  
-Owner: BIM-SALABIM Sysdev  
+Version: 0.1.0
+Status: specialist skill-package candidate; review and exact-head CI required. Not an active production runtime capability.
+Owner: BIM-SALABIM Sysdev
 Authority: GOV-01 through instruction-bound human approval.
 
 ## 1. Purpose and identity

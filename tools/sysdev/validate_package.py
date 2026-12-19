@@ -37,9 +37,8 @@ REQUIRED_REFERENCES = {
     "floss-reuse-policy.md",
     "automation-contract-and-gates.md",
 }
-EXPECTED_IDS: set[str] = set()
+EXPECTED_IDS: set[str] = {f"BSO-{n:02d}" for n in range(1, 6)}
 for family, number, suffixes in (
-    ("BSO", 0, "12345"),
     ("SRC", 1, "ABCDEF"),
     ("ENG", 2, "ABCDEF"),
     ("CTR", 3, "ABCDEF"),

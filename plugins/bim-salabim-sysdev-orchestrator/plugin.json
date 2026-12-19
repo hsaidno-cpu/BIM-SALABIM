@@ -1,0 +1,24 @@
+{
+  "$schema":"https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name":"bim-salabim-sysdev-orchestrator",
+  "version":"0.1.0",
+  "author":{"name":"Hary Saidno"},
+  "description":"Evidence-first orchestration for BIM-SALABIM Sysdev software and systems development.",
+  "extensions":{"com.openai":{
+    "apps":"./.app.json",
+    "interface":{
+      "displayName":"BIM-SALABIM SYSDEV",
+      "shortDescription":"Software & systems engineering",
+      "longDescription":"A modular, evidence-first skill system for BIM-SALABIM Sysdev. It routes software and systems engineering across source intelligence, requirements, architecture, code and API design, services, events, data, infrastructure, security, reliability, migration, bounded execution and domain-specific verification. It binds to existing Notion and GitHub connectors. It is a reasoning/workflow layer, not a deployed runtime, scheduler, Action Ledger, approval authority or production execution service.",
+      "developerName":"Hary Saidno",
+      "category":"Developer Tools",
+      "capabilities":[],
+      "defaultPrompt":[
+        "Orchestrate a Sysdev task from current Notion and GitHub evidence.",
+        "Design software or system architecture with explicit contracts and test oracles.",
+        "Audit a service or repository; separate proposals, implementation, tests and acceptance."
+      ]
+    }
+  }},
+  "keywords":["BIM-SALABIM","SYSDEV","software engineering","systems engineering","system architecture","distributed systems","reliability","observability","migration","Notion","GitHub","evidence"]
+}

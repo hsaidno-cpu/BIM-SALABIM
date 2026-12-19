@@ -125,4 +125,4 @@ if __name__ == "__main__":
         for issue in issues:
             print("FAIL:", issue)
         raise SystemExit(1)
-    print("PASS: Sysdev package identity, 8 skills, MREP phases, governance, and evidence contract.")
+    print("PASS: Sysdev package identity, 9 skills, AEDC decision contracts, MREP phases, governance, and evidence contract.")

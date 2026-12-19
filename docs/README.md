@@ -10,6 +10,7 @@ This directory contains the Git-backed engineering reference derived from the cu
 | [Architecture](architecture/status-baseline.md) | Status and lineage of proposed architecture workstreams |
 | [Project Brief & Planning Intelligence](architecture/project-brief-planning-intelligence.md) | PBPD, BPPE, schedule/resource/cost intelligence and Planning-to-BIM contracts |
 | [Project Planning contracts](contracts/project-planning/README.md) | Project/planning/BIM schemas, deterministic kernels, WT-01 plan compiler, SQLite reference store and change-impact tracing |
+| [Federated Domain Products & Collective Intelligence](architecture/federated-domain-products-and-collective-intelligence.md) | Archi/Sysdev product boundaries, shared Platform Core, evidence-bound cross-domain knowledge exchange and HSMART–HSO boundary |
 | [Assurance](assurance/9E.md) | 9E evidence baseline and evidence-depth limitations |
 | [Source registry](source-registry/notion-source-registry.md) | Notion source pages, IDs, and inventory gaps |
 | [Recursive inventory snapshot](source-registry/recursive-inventory-snapshot.md) | Reachable Notion graph, complete active database views, external locators, and P0 evidence disposition |
@@ -18,6 +19,7 @@ This directory contains the Git-backed engineering reference derived from the cu
 | [Execution Input Contract](contracts/execution-input-contract.md) | 27 typed input-variable definitions, validation and sensitivity declarations |
 | [Smart Automation Architecture & Execution Contract](automation/smart-automation-architecture-and-execution-contract-v0.1.md) | AUT-01 source inventory, AUT-02 GitHub foundation, AUT-03 integration and execution contracts |
 | [Automation JSON Schema](contracts/automation/automation-contract.schema.json) | Machine-readable draft schemas for source manifest, event, task, authorization, receipt, and inventory run |
+| [Collective Intelligence contracts](contracts/collective-intelligence/) | Draft engineering-experience and cross-domain-transfer JSON Schemas, with positive and negative contract tests |
 
 ## Document authority
 

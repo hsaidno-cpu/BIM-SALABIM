@@ -9,6 +9,7 @@ This directory contains the Git-backed engineering reference derived from the cu
 | [WT-01 workflow](workflows/WT-01.md) | End-to-end project lifecycle |
 | [Architecture](architecture/status-baseline.md) | Status and lineage of proposed architecture workstreams |
 | [Sysdev Orchestrator Architecture](orchestrator/sysdev-plugin-architecture.md) | Sysdev sibling package, 10 Skills / 60 Subskills and evidence boundaries |
+| [Adaptive Cross-Synch ARCHI ↔ SYSDEV](architecture/adaptive-cross-synch-archi-sysdev.md) | Reciprocal pattern transfers, shared philosophical DNA, recipient-domain validation and package-identity gate |
 | [Project Brief & Planning Intelligence](architecture/project-brief-planning-intelligence.md) | PBPD, BPPE, schedule/resource/cost intelligence |
 | [Project Planning contracts](contracts/project-planning/README.md) | Project/planning/BIM schemas and deterministic kernels |
 | [Assurance](assurance/9E.md) | 9E evidence baseline and limitations |

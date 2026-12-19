@@ -1,8 +1,8 @@
 # Autonomous Engineering Decision Capability (AEDC)
 
-Version: 0.1.0  
-Status: architecture and reference-policy implementation candidate; exact-head tests required. Not a production agent runtime or autonomous execution service.  
-Owner: BIM-SALABIM Sysdev  
+Version: 0.1.0
+Status: architecture and reference-policy implementation candidate; exact-head tests required. Not a production agent runtime or autonomous execution service.
+Owner: BIM-SALABIM Sysdev
 Governance: Instruction-Bound Human Approval (IBA), under GOV-01
 
 ## 1. Purpose

@@ -1,8 +1,8 @@
 # BIM-SALABIM Sysdev — Canonical Package Architecture
 
-**Decision:** `bim-salabim-sysdev`  
-**Version:** 0.2.0  
-**Active inventory:** 12 skills / 77 subskills  
+**Decision:** `bim-salabim-sysdev`
+**Version:** 0.2.0
+**Active inventory:** 12 skills / 77 subskills
 **Status:** canonical package definition; runtime not verified.
 
 ## Package identity

@@ -1,0 +1,645 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:bim-salabim:collective-intelligence:engineering-experience:0.1.0",
+  "$comment": "SPDX-License-Identifier: Apache-2.0. Consumers must preserve provenance, rights and append-only history.",
+  "title": "BIM-SALABIM Engineering Experience Record",
+  "description": "Evidence-bound record of an engineering problem, experiment, outcome, failure and candidate pattern. This is a draft data contract, not a deployed service.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_id",
+    "status",
+    "source",
+    "observed_at",
+    "context",
+    "problem",
+    "outcome",
+    "evidence",
+    "access"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "record_id": {
+      "type": "string",
+      "pattern": "^BSE-[A-Z0-9][A-Z0-9._:-]{2,95}$"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "OBSERVED",
+        "EVIDENCE_CAPTURED",
+        "PATTERN_CANDIDATE",
+        "TRANSFER_PROPOSED",
+        "CROSS_DOMAIN_TESTING",
+        "CROSS_DOMAIN_VERIFIED",
+        "SHARED_STANDARD",
+        "TRANSFER_CONDITIONAL",
+        "TRANSFER_REJECTED",
+        "DEFERRED"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "product",
+        "domain",
+        "component",
+        "source_locator",
+        "source_revision"
+      ],
+      "properties": {
+        "product": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "domain": {
+          "type": "string",
+          "enum": [
+            "AEC",
+            "SWE",
+            "AIE",
+            "SYS",
+            "ECO"
+          ]
+        },
+        "component": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "source_locator": {
+          "type": "string",
+          "format": "uri"
+        },
+        "source_revision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "owner_ref": {
+          "type": "string",
+          "maxLength": 240
+        }
+      }
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "product_version",
+        "execution_environment"
+      ],
+      "properties": {
+        "product_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "execution_environment": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "fixture_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 1000
+          }
+        },
+        "dependency_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 240
+          }
+        },
+        "reproducibility": {
+          "type": "string",
+          "enum": [
+            "REPRODUCIBLE",
+            "PARTIALLY_REPRODUCIBLE",
+            "NON_REPRODUCIBLE",
+            "UNKNOWN"
+          ]
+        }
+      }
+    },
+    "problem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "summary",
+        "expected",
+        "observed"
+      ],
+      "properties": {
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "expected": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 3000
+        },
+        "observed": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 3000
+        },
+        "impact": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "LOW",
+            "MEDIUM",
+            "HIGH",
+            "CRITICAL",
+            "UNKNOWN"
+          ]
+        }
+      }
+    },
+    "hypotheses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "hypothesis",
+          "state"
+        ],
+        "properties": {
+          "hypothesis": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "OPEN",
+              "SUPPORTED",
+              "CONTRADICTED",
+              "UNTESTED"
+            ]
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "interventions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "action",
+          "result"
+        ],
+        "properties": {
+          "action": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 3000
+          },
+          "configuration": {
+            "type": "string",
+            "maxLength": 3000
+          },
+          "result": {
+            "type": "string",
+            "enum": [
+              "SUCCESS",
+              "PARTIAL",
+              "FAILURE",
+              "INCONCLUSIVE",
+              "NOT_RUN"
+            ]
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "result",
+        "summary"
+      ],
+      "properties": {
+        "result": {
+          "type": "string",
+          "enum": [
+            "SUCCESS",
+            "PARTIAL",
+            "FAILURE",
+            "INCONCLUSIVE",
+            "NOT_RUN"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 3000
+        },
+        "measured_effect": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "evidence_id",
+          "kind",
+          "locator",
+          "digest",
+          "verification_status"
+        ],
+        "properties": {
+          "evidence_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "source",
+              "commit",
+              "test-report",
+              "build-artifact",
+              "benchmark",
+              "review",
+              "runtime-receipt",
+              "dataset",
+              "other"
+            ]
+          },
+          "locator": {
+            "type": "string",
+            "format": "uri"
+          },
+          "digest": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "algorithm",
+              "value"
+            ],
+            "properties": {
+              "algorithm": {
+                "const": "sha256"
+              },
+              "value": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
+          },
+          "verification_status": {
+            "type": "string",
+            "enum": [
+              "UNVERIFIED",
+              "CHECKED",
+              "INDEPENDENTLY_VERIFIED",
+              "FAILED",
+              "NOT_APPLICABLE"
+            ]
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 4000
+          }
+        }
+      }
+    },
+    "failure_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "failure_mode",
+        "preservation_action"
+      ],
+      "properties": {
+        "failure_mode": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "root_cause_status": {
+          "type": "string",
+          "enum": [
+            "KNOWN",
+            "PARTIALLY_KNOWN",
+            "UNKNOWN",
+            "NOT_ANALYZED"
+          ]
+        },
+        "recovery_or_mitigation": {
+          "type": "string",
+          "maxLength": 3000
+        },
+        "preservation_action": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "retained_asset_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    },
+    "pattern_candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "principle",
+        "preconditions",
+        "invariants",
+        "limitations"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "principle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 3000
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 1000
+          }
+        },
+        "preconditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 1000
+          }
+        },
+        "invariants": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 1000
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 1000
+          }
+        },
+        "prohibited_extrapolations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 1000
+          }
+        }
+      }
+    },
+    "transferability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assessment",
+        "rationale"
+      ],
+      "properties": {
+        "assessment": {
+          "type": "string",
+          "enum": [
+            "UNASSESSED",
+            "UNIVERSAL_CANDIDATE",
+            "TRANSFER_CANDIDATE",
+            "DOMAIN_SPECIFIC",
+            "NOT_TRANSFERABLE"
+          ]
+        },
+        "target_domains": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "AEC",
+              "SWE",
+              "AIE",
+              "SYS",
+              "ECO"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 3000
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "known_differences": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 1000
+          }
+        }
+      }
+    },
+    "access": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "classification",
+        "cross_domain_allowed",
+        "redaction_required",
+        "rights_basis"
+      ],
+      "properties": {
+        "classification": {
+          "type": "string",
+          "enum": [
+            "PUBLIC",
+            "INTERNAL",
+            "CONFIDENTIAL",
+            "RESTRICTED"
+          ]
+        },
+        "cross_domain_allowed": {
+          "type": "boolean"
+        },
+        "redaction_required": {
+          "type": "boolean"
+        },
+        "rights_basis": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "retention_policy_ref": {
+          "type": "string",
+          "maxLength": 240
+        }
+      }
+    },
+    "lineage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "supersedes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "derived_from": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "created_by": {
+          "type": "string",
+          "maxLength": 160
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "EVIDENCE_CAPTURED",
+              "PATTERN_CANDIDATE",
+              "TRANSFER_PROPOSED",
+              "CROSS_DOMAIN_TESTING",
+              "CROSS_DOMAIN_VERIFIED",
+              "SHARED_STANDARD",
+              "TRANSFER_CONDITIONAL",
+              "TRANSFER_REJECTED"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "evidence": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "PATTERN_CANDIDATE",
+              "TRANSFER_PROPOSED",
+              "CROSS_DOMAIN_TESTING",
+              "CROSS_DOMAIN_VERIFIED",
+              "SHARED_STANDARD",
+              "TRANSFER_CONDITIONAL",
+              "TRANSFER_REJECTED"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "pattern_candidate"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "properties": {
+              "result": {
+                "const": "FAILURE"
+              }
+            },
+            "required": [
+              "result"
+            ]
+          }
+        },
+        "required": [
+          "outcome"
+        ]
+      },
+      "then": {
+        "required": [
+          "failure_record"
+        ]
+      }
+    }
+  ]
+}

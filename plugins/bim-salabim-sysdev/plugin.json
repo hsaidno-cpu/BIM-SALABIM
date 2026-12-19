@@ -1,0 +1,43 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "email": "harysaidno@gmail.com",
+    "name": "Hary Saidno"
+  },
+  "description": "Evidence-driven software and systems engineering intelligence for BIM-SALABIM Sysdev, including architecture, repository, contract, cross-repository, migration, security, verification, and HSMART–HSO Merger Readiness Engineering.",
+  "extensions": {
+    "com.openai": {
+      "apps": "./.app.json",
+      "interface": {
+        "capabilities": [],
+        "category": "Productivity",
+        "defaultPrompt": [
+          "Use BIM-SALABIM Sysdev to analyze or engineer software and systems. Identify requirements, repository baseline, constraints, acceptance oracle, and evidence. Route to the smallest necessary Sysdev skills.",
+          "Use MREP when preparing HSMART and HSO for merger readiness. MREP is a specialist engineering profile, not a master orchestrator or approval authority.",
+          "Treat explicit GOV-01-holder instructions as approval within scope. Avoid repeated approvals for routine deterministic subtasks; escalate material consequence branches and out-of-scope operations."
+        ],
+        "developerName": "Hary Saidno",
+        "displayName": "BIM-SALABIM Sysdev",
+        "longDescription": "A specialist software and systems engineering skill package with architecture, repository, contract, cross-repository, migration, and verification capabilities. Includes MREP without creating a second master orchestrator or control plane.",
+        "shortDescription": "Software and systems engineering"
+      }
+    }
+  },
+  "keywords": [
+    "software engineering",
+    "systems engineering",
+    "architecture",
+    "repository",
+    "API",
+    "testing",
+    "migration",
+    "security",
+    "HSMART",
+    "HSO",
+    "MREP",
+    "evidence"
+  ],
+  "name": "bim-salabim-sysdev",
+  "skills": "./skills",
+  "version": "0.1.0"
+}

@@ -1,8 +1,8 @@
 # BIM-SALABIM Sysdev Canonical Skill Taxonomy
 
-**Package:** `bim-salabim-sysdev`  
-**Version:** 0.2.0  
-**Active inventory:** 12 skills / 77 subskills  
+**Package:** `bim-salabim-sysdev`
+**Version:** 0.2.0
+**Active inventory:** 12 skills / 77 subskills
 **Identity status:** Canonical distribution; source package migration is recorded in ADR-SYSDEV-001.
 
 Sysdev owns Software Engineering (SWE) and Systems Engineering (SYS). AIE remains cross-cutting; ECO remains controlled interoperability. Archi retains AEC/BIM semantics and its own reconstruction and acceptance engines.

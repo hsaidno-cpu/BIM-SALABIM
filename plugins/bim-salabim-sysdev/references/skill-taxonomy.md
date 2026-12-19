@@ -5,6 +5,7 @@ Version 0.1.0. Status: specialist skill-package definition; runtime capability a
 | Skill ID | Skill | Primary trigger | Main outputs |
 |---|---|---|---|
 | SYS-00 | Sysdev Engineering | Software/system engineering request routing within Sysdev | Scoped engineering plan and skill composition |
+| AEDC-01 | Autonomous Engineering Decision Capability | Instruction interpretation, IBA scope resolution, consequence-based choices, execution planning and recovery | Typed intent, decision record, bounded execution plan, escalation and evidence receipt |
 | ARCH-01 | Architecture Reconciliation | Architecture mismatch, system boundaries, ownership, ADRs, capability overlap | Compatibility Report, Ownership Matrix |
 | REPO-02 | Repository Engineering | Repository discovery, code anatomy, dependency, CI, security, permissions | Exact-SHA repository baseline |
 | CTR-03 | Contract Engineering | API, event, source identity, action, approval, receipt, schema compatibility | Canonical Contract Specifications |
@@ -21,6 +22,16 @@ Version 0.1.0. Status: specialist skill-package definition; runtime capability a
 - SYS-00C Engineering routing: select the minimum relevant domain skills.
 - SYS-00D Scope and dependency planning: target, allowed paths, affected components, prerequisites, risks, rollback.
 - SYS-00E Result/status classification: proposed, implemented, tested, verified, accepted, active, blocked, not-run.
+
+### AEDC-01 — Autonomous Engineering Decision Capability
+- AEDC-01A Intent Interpretation Engine.
+- AEDC-01B Scope & Authorization Resolver.
+- AEDC-01C Engineering Decision Engine.
+- AEDC-01D Consequence & Impact Analyzer.
+- AEDC-01E Execution Planning Engine.
+- AEDC-01F Failure Recovery Engine.
+- AEDC-01G Evidence & Verification Engine.
+- AEDC-01H Human Decision Escalation Interface.
 
 ### ARCH-01 — Architecture Reconciliation
 - ARCH-01A System boundary and ownership discovery.

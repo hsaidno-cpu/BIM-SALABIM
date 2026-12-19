@@ -40,6 +40,19 @@ class SysdevPackageContractTests(unittest.TestCase):
         positions = [skill.index(f"MREP-{n}") for n in range(9)]
         self.assertEqual(positions, sorted(positions))
 
+    def test_aedc_is_core_capability_and_mrep_consumes_it(self) -> None:
+        aedc = (self.package / "skills" / "autonomous-engineering-decision" / "SKILL.md").read_text(encoding="utf-8")
+        mrep = (self.package / "skills" / "merger-readiness-engineering" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("AEDC-01H", aedc)
+        self.assertIn("MREP supplies merger-specific requirements", aedc)
+        self.assertIn("MREP delegates", mrep)
+
+    def test_aedc_policy_contracts_are_valid_json(self) -> None:
+        request_schema = ROOT / "tools" / "sysdev" / "contracts" / "decision-request.schema.json"
+        result_schema = ROOT / "tools" / "sysdev" / "contracts" / "decision-result.schema.json"
+        json.loads(request_schema.read_text(encoding="utf-8"))
+        json.loads(result_schema.read_text(encoding="utf-8"))
+
     def test_manifest_exposes_all_sysdev_skills(self) -> None:
         manifest = json.loads((self.package / "plugin.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["name"], "bim-salabim-sysdev")

@@ -60,3 +60,14 @@ Canonical architecture and delivery contract: [Notion PBPD/BPPE specification](h
 ## 6. Architecture decision rule
 
 No proposal in this table becomes an implementation decision by being copied into GitHub. An accepted decision requires a reviewed ADR, linked source evidence, impact analysis, and the required GOV-01 disposition.
+
+
+## 7. Federated domain products and collective intelligence
+
+The platform identity expansion direction already covers AEC, SWE, AIE, SYS and ECO. The 2026-12-19 architecture refinement allocates the first two specialist product lines as BIM-SALABIM Archi (AEC) and BIM-SALABIM Sysdev (SWE/SYS). AIE remains cross-cutting; ECO remains an integration responsibility. The official BIM-SALABIM parent identity is unchanged.
+
+The target design adds an evidence-bound Shared Intelligence & Evolution Layer over common platform services. It records source-domain experiences, evidence, failures and patterns, then supports transfer proposals that must be adapted and validated by the recipient domain. Domain models and acceptance oracles remain federated.
+
+Canonical architecture: [Federated Domain Products & Collective Intelligence](federated-domain-products-and-collective-intelligence.md).
+
+**Status boundary:** direction and documentation are recorded; implementation of Archi, Sysdev, the Shared Intelligence Layer, cross-product retrieval/dispatch, and a production knowledge repository is NOT IMPLEMENTED / NOT RUNTIME-VERIFIED. The draft JSON Schemas and their CI tests validate contract shape only. No technology stack, runtime, database, deployment or autonomous promotion mechanism is selected by this architecture increment.

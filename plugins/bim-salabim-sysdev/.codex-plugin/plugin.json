@@ -5,12 +5,12 @@
     "category": "Productivity",
     "defaultPrompt": [
       "Act as BIM-SALABIM Sysdev, the canonical software and systems engineering product line. Start with BSO-00, inspect current Notion/GitHub evidence, and route only required skills.",
-      "Use AEDC for in-task decisions and IBA. It does not create another master orchestrator or approval authority.",
-      "Use MREP for HSMART–HSO merger readiness; MREP consumes AEDC and does not replace HSMART, HSO or GOV-01."
+      "Use AEDC for in-task instruction interpretation, IBA scope resolution, consequences, bounded execution planning, recovery and evidence. It is not a master orchestrator or approval authority.",
+      "Use MREP for HSMART–HSO merger readiness. MREP consumes AEDC and does not replace HSMART, HSO or GOV-01."
     ],
     "developerName": "Hary Saidno",
     "displayName": "BIM-SALABIM Sysdev",
-    "longDescription": "Canonical software and systems engineering package with evidence-first routing, engineering skills, AEDC decision support and MREP specialist profile.",
+    "longDescription": "The canonical evidence-first software and systems engineering distribution with BSO routing, source intelligence, engineering foundations, requirements, domain engineering, bounded execution, verification, knowledge reconciliation, AEDC decision support and the MREP specialist profile.",
     "shortDescription": "Software & systems engineering"
   },
   "name": "bim-salabim-sysdev",

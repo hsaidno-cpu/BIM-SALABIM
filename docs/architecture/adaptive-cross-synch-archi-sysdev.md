@@ -209,3 +209,63 @@ CSX labels are local to this specification. They do not replace P0.1–P0.6, SYS
 **Not done:** canonical SYSDEV package identity, package-specific skill changes, host/runtime invocation, recipient-domain pilot execution, independent verification and operational acceptance.
 
 The next valid engineering gate is **SYSDEV KM-02 / MS-02 package identity reconciliation**. Contract alignment and pilot fixture design may be prepared without changing runtime or product authority.
+
+
+## 13. Capability-readiness audit — 2026-12-19
+
+This audit distinguishes source-defined skills, documented architecture, tested contracts, and an operational capability. The first three do not prove the fourth.
+
+### 13.1 Current readiness by product/layer
+
+| Layer | ARCHI-side evidence | SYSDEV-side evidence | Audit disposition |
+|---|---|---|---|
+| Domain reasoning | `BIM-05A–G` covers WT-01, multimodal evidence intake, intent compilation, BIM-IR, capability routing, preview/approval/validation and professional boundaries | `SYSDEV-05A–G` covers software/system architecture, code/API, services/events, data/migration, infrastructure/security, reliability/performance and lifecycle/recovery | Both have specialist reasoning definitions; no cross-product runtime proof |
+| Shared engineering skills | General BIM-SALABIM Orchestrator contains BSO-00, SRC-01, ENG-02, CTR-03, REQ-04, FLO-06, EXE-07, VER-08 and SYN-09; SYN-09E preserves rejected/deferred/failed learning | SYSDEV 10/60 taxonomy retains the shared reasoning families and separates SWE/SYS acceptance oracles | Relevant patterns exist and should be reused; trigger coverage and host invocation remain unverified |
+| Adaptive transfer method | CVR-CV describes seven-stage observe/preserve → deconstruct → extract → invert/transform → reconstruct → adapt → validate/regenerate | `domain-acceptance-and-collective-learning.md` explicitly describes recipient adaptation and testing | Explicitly documented, not an operational engine; CVR-CV itself is marked NOT IMPLEMENTED / NOT INDEPENDENTLY VERIFIED |
+| Exchange contracts | ARCHI is represented as an AEC source in synthetic experience/transfer fixtures | SYSDEV is represented as the recipient in a synthetic transfer fixture | Draft BSE/BDT schemas exist; they do not execute transfer |
+| Contract verification | Shared schema validation workflow and `tests/collective_intelligence/test_contracts.py` | Same shared tests and schemas | Seven contract-level tests pass in GitHub Actions run 50493006980; these validate schema/record invariants, not product learning or runtime behavior |
+| Runtime/host execution | No evidence of an ARCHI agent/skill being dispatched to exchange and adapt knowledge with Sysdev | No evidence of SYSDEV runtime doing the reciprocal exchange and recipient validation | NOT IMPLEMENTED / NOT RUNTIME-VERIFIED |
+| Distribution identity | The inspected repository has the general `bim-salabim-orchestrator` package with BIM-05; no dedicated `bim-salabim-archi` package appears in the current `main` tree | Two SYSDEV packages exist: `bim-salabim-sysdev` (8 skills) and `bim-salabim-sysdev-orchestrator` (10 skills / 60 subskills) | ARCHI and SYSDEV package ownership/distribution must be reconciled before package-level skill changes; SYSDEV KM-02 / MS-02 remains open |
+
+**Overall conclusion:** neither product has a proven operational adaptive Cross-Synch capability. SYSDEV has the more explicit written recipient-learning contract; ARCHI has a stronger AEC reconstruction/intermediate-representation source pattern. Both currently have ingredients, not a verified reciprocal learning loop.
+
+### 13.2 Existing capability disposition
+
+| Existing capability/pattern | Disposition | Why |
+|---|---|---|
+| BSO-00 routing, SRC-01 provenance, REQ-04 decomposition, CTR-03 contracts, FLO-06 reuse/adapt/build, VER-08 domain verification and SYN-09/SYN-09E preservation | REUSE as shared foundations | These responsibilities are meaningfully cross-domain, but each keeps its own domain payload and oracle |
+| ARCHI BIM-IR, uncertain-source handling, EXACT / MAPPED / APPROXIMATED / UNSUPPORTED classification, stable object identity and source-to-derived lineage | ADAPT / RECONSTRUCT for Sysdev | Use them for legacy system archaeology, unknown behavior, API/dependency mapping and migration confidence; do not import building entities or geometric semantics |
+| ARCHI WT-01 S00–S13 lifecycle, geometry/spatial semantics, IFC/OpenBIM rules, quantities, BOQ and professional AEC boundaries | KEEP ARCHI-SPECIFIC | Their validity is tied to building/project semantics and AEC oracles |
+| Sysdev architecture decomposition, versioned contracts, dependency/provenance inventory, impact graphs, test pyramids, migration/recovery, idempotency, sandboxing and observability | ADAPT / RECONSTRUCT for Archi | Rebuild these around BIM project/model, geometry, IFC, quantities, views, schedules and issue workflows |
+| Sysdev GitHub branch/file/commit/PR operations and software-only acceptance tests | DO NOT TRANSFER AS-IS | Extract preflight, scope locks, least privilege, receipts, rollback and reproducibility; build BIM-specific adapters and AEC test oracles |
+| Generic graph algorithms or generic "cycle is invalid" assumptions | DECOMPOSE, then ADAPT only typed graph primitives | Physical/spatial BIM networks can have valid cycles; software dependency cycles have different validity rules |
+| AI/agent-produced geometry, structural/MEP calculations or compliance conclusions | REJECT as domain authority; route to guardrails/negative tests | AI can interpret/propose; tested deterministic engines and qualified professionals retain their proper authority |
+
+### 13.3 Required CVR-to-Cross-Synch operating method
+
+A transfer must be decomposed into independently useful value components before deciding whether to adopt it:
+
+1. **OBSERVE & PRESERVE:** pin source product, skill/capability, exact revision, original context, ownership, rights, environment and evidence.
+2. **DECONSTRUCT:** separate the problem, intended outcome, function, mechanism, assumptions, preconditions, dependencies, domain semantics, invariants, trade-offs, risks, costs, outcomes and failure modes.
+3. **VALUE EXTRACTION:** classify each component as directly reusable, adaptable, domain-bound, guardrail-worthy, negative-test-worthy, research-only, or unsafe/unlawful to reproduce.
+4. **INVERT & TRANSFORM:** convert a harmful, brittle, over-complex or non-fitting mechanism into a constraint, mitigation, alternative hypothesis, portability strategy or negative test where appropriate.
+5. **RECONSTRUCT:** rebuild a recipient-native pattern using the recipient's entities, terminology, dependencies, UX, resources, ownership and domain invariants.
+6. **ROUTE:** target the extracted value to a capability, architecture pattern, adapter, workflow/SOP, guardrail/policy, test oracle/fixture, reusable asset, knowledge asset or research record.
+7. **RECIPIENT VALIDATION:** test the reconstructed pattern against recipient-owned fixtures and acceptance oracles, including negative and boundary cases. The source product cannot self-verify the recipient's result.
+8. **REASSESS:** retain the source, decomposition, transformation history, failed/partial results, new evidence and reassessment conditions.
+
+An adoption path may be `ADOPT`, `ADAPT`, `RECONSTRUCT`, `DEFER`, `RESEARCH_ONLY`, `GUARDRAIL_ONLY`, `TEST_ONLY`, or `DO_NOT_IMPLEMENT`. A negative implementation decision never means discard the value. `TRANSFER_REJECTED` means the tested transfer path is unsuitable in the recorded scope, not that the source knowledge is deleted.
+
+### 13.4 Contract gap exposed by the audit
+
+The current Engineering Experience Record and Cross-Domain Transfer schemas are useful first contracts. Their current transfer mapping is mostly a single pattern-level object. It does not yet provide a first-class, normalized decomposition of one source capability into multiple independently routed value items, nor a complete transformation-run record binding input/output digests, method/version and destination contract.
+
+CVR-CV already proposes the relevant record concepts: `Asset`, `ValueItem`, `LifecycleTransition`, `TransformationRun`, `DestinationContract` and `EvidenceLink`. The next schema increment should reconcile these with BSE/BDT instead of creating another registry or competing record system.
+
+### 13.5 Capability integration rule
+
+Do not create an additional orchestrator or inflate skill counts yet. Reuse the minimum existing skill chain: BSO-00 → SRC-01 → REQ-04/FLO-06 → recipient domain skill → CTR-03 where a typed handoff is needed → recipient VER-08 → SYN-09. Use BIM-05 for ARCHI interpretation and SYSDEV-05 for Sysdev reconstruction/engineering. Apply SYN-09E and CVR preservation for all rejected/deferred outcomes.
+
+An explicit Cross-Synch trigger/subskill can be added after the ARCHI package identity and SYSDEV KM-02 / MS-02 distribution identity are reconciled, and only if trigger/coverage tests demonstrate that existing skills cannot perform the routing safely and unambiguously.
+
+**Audit state:** SOURCE INSPECTED / CONTRACT CI PASS / CROSS-PRODUCT RUNTIME NOT VERIFIED / PACKAGE INTEGRATION BLOCKED BY IDENTITY RECONCILIATION.

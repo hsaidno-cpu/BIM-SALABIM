@@ -17,12 +17,14 @@ SKILLS = {
     "migration-engineering",
     "verification-evidence-engineering",
     "merger-readiness-engineering",
+    "autonomous-engineering-decision",
 }
 REQUIRED_REFERENCES = {
     "skill-taxonomy.md",
     "product-boundary.md",
     "instruction-bound-approval.md",
     "mrep-acceptance-matrix.md",
+    "aedc-decision-policy.md",
 }
 
 
@@ -31,8 +33,12 @@ def validate() -> list[str]:
     manifest_path = PACKAGE / "plugin.json"
     taxonomy_path = PACKAGE / "references" / "skill-taxonomy.md"
     mrep_path = PACKAGE / "skills" / "merger-readiness-engineering" / "SKILL.md"
+    aedc_path = PACKAGE / "skills" / "autonomous-engineering-decision" / "SKILL.md"
+    decision_engine = ROOT / "tools" / "sysdev" / "decision_engine.py"
+    request_schema = ROOT / "tools" / "sysdev" / "contracts" / "decision-request.schema.json"
+    result_schema = ROOT / "tools" / "sysdev" / "contracts" / "decision-result.schema.json"
 
-    for path in (manifest_path, taxonomy_path, mrep_path):
+    for path in (manifest_path, taxonomy_path, mrep_path, aedc_path, decision_engine, request_schema, result_schema):
         if not path.is_file():
             errors.append(f"required file missing: {path.relative_to(ROOT)}")
     if errors:
@@ -93,6 +99,20 @@ def validate() -> list[str]:
     docs = ROOT / "docs" / "sysdev"
     if not (docs / "mrep-profile-spec.md").is_file():
         errors.append("docs/sysdev/mrep-profile-spec.md is missing")
+    if not (docs / "aedc-spec.md").is_file():
+        errors.append("docs/sysdev/aedc-spec.md is missing")
+
+    aedc = aedc_path.read_text(encoding="utf-8")
+    for component in ("AEDC-01A", "AEDC-01B", "AEDC-01C", "AEDC-01D", "AEDC-01E", "AEDC-01F", "AEDC-01G", "AEDC-01H"):
+        if component not in aedc:
+            errors.append(f"AEDC component missing: {component}")
+    if "MREP supplies merger-specific requirements and gates but delegates decision-making and execution planning to AEDC" not in aedc:
+        errors.append("MREP must delegate decision governance to AEDC")
+    try:
+        json.loads(request_schema.read_text(encoding="utf-8"))
+        json.loads(result_schema.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        errors.append(f"AEDC JSON Schema is invalid: {exc}")
 
     if not (ROOT / "LICENSE").is_file() or not (PACKAGE / "LICENSE").is_file():
         errors.append("root and package-local LICENSE files are required")

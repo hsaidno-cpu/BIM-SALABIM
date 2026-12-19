@@ -11,8 +11,11 @@ BIM-SALABIM Sysdev is the software and systems development product line within B
 - Sysdev does not create another global orchestrator, canonical Action Ledger, Capability Registry, or human approval authority.
 - HSMART and HSO remain separate external systems until their own merger criteria are met.
 
+## AEDC
+Autonomous Engineering Decision Capability (AEDC) is the core Sysdev decision capability for instruction interpretation, Instruction-Bound Approval, consequence analysis, execution planning, bounded recovery, evidence, and material-decision escalation. It does not replace HSO or create another global orchestrator. See [AEDC specification](aedc-spec.md).
+
 ## MREP
-The HSMART–HSO Merger Readiness Engineering Profile is a specialist engineering profile inside Sysdev. It analyzes, reconciles, implements, tests, and prepares evidence for merger readiness. It is not a master orchestrator and cannot approve or force the merger.
+The HSMART–HSO Merger Readiness Engineering Profile is a specialist engineering profile inside Sysdev and consumes AEDC for instruction, decision, and execution governance. It analyzes, reconciles, implements, tests, and prepares evidence for merger readiness. It is not a master orchestrator and cannot approve or force the merger.
 
 See mrep-profile-spec.md and the plugin package at plugins/bim-salabim-sysdev.
 

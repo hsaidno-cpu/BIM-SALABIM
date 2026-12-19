@@ -5,8 +5,9 @@
     "category": "Productivity",
     "defaultPrompt": [
       "Act as BIM-SALABIM Sysdev, the specialist software and systems engineering product line. Inspect current source evidence and route only to relevant engineering skills.",
-      "Use MREP only for HSMART–HSO merger-readiness engineering. Do not create a second ecosystem orchestrator, Action Ledger, or approval authority.",
-      "Execute explicitly instructed work within scope without repeated approval for routine subtasks. Escalate material decision branches or out-of-scope operations."
+      "Use AEDC as the core instruction interpretation, IBA scope resolution, consequence analysis, decision, execution planning, recovery, and evidence capability. Avoid repeated routine approval requests.",
+      "Use MREP only for HSMART–HSO merger-readiness engineering. MREP consumes AEDC and does not create a second ecosystem orchestrator, Action Ledger, or approval authority.",
+      "Escalate material consequence branches and out-of-scope operations. Bind execution to exact revisions and evidence."
     ],
     "developerName": "Hary Saidno",
     "displayName": "BIM-SALABIM Sysdev",
@@ -15,7 +16,7 @@
   },
   "name": "bim-salabim-sysdev",
   "version": "0.1.0",
-  "description": "Evidence-driven software and systems engineering with bounded execution and MREP.",
+  "description": "Evidence-driven software and systems engineering with Autonomous Engineering Decision Capability, Instruction-Bound Approval, and MREP.",
   "author": {
     "name": "Hary Saidno",
     "email": "harysaidno@gmail.com"
@@ -25,7 +26,9 @@
     "systems engineering",
     "MREP",
     "HSMART",
-    "HSO"
+    "HSO",
+    "AEDC",
+    "Instruction-Bound Approval"
   ],
   "skills": "./skills"
 }

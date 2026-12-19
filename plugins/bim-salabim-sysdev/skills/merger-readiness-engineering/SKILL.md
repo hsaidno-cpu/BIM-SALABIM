@@ -18,10 +18,15 @@ MREP works independently of HSO during pre-merger readiness. This avoids making 
 5. Originating instruction is classified under Instruction-Bound Approval. No repeated approval for routine in-scope subtasks.
 6. Dependencies and critical-path blockers are identified before implementation.
 
+## AEDC dependency
+
+MREP delegates intent interpretation, IBA/scope resolution, engineering decisions, consequence analysis, execution planning, failure recovery, and evidence routing to the core `autonomous-engineering-decision` skill. MREP supplies merger-specific phases, system contracts, PC gates, test oracles, and acceptance criteria. It must not implement a parallel decision engine or approval workflow.
+
 ## Required specialist routing
 
 | Workstream | Skill | Output |
 |---|---|---|
+| Instruction interpretation, authorization, impact, decisions, escalation | autonomous-engineering-decision | Typed intent, IBA disposition, decision record, bounded plan |
 | Architecture mismatch and ownership | architecture-reconciliation | Architecture Compatibility Report |
 | Repository/PR/CI/dependency discovery | repository-engineering | Exact-SHA Repository Baseline |
 | API, event, identity, Action, Approval, Receipt | contract-engineering | Canonical Contract Specifications |
@@ -86,7 +91,7 @@ Prepare GOV-01 decision package with merger scope/operation; current HSMART/HSO 
 - Do not claim merger complete until post-merger acceptance criteria pass.
 
 ## Instruction-bound approval behavior
-Treat the GOV-01 holder's explicit instruction as human approval for work reasonably contained in that instruction. Do not ask again for routine engineering subtasks, deterministic reversible choices, tests, evidence capture, or in-scope phase progression.
+Use AEDC to apply IBA. Treat the GOV-01 holder's explicit instruction as human approval for work reasonably contained in that instruction. Do not ask again for routine engineering subtasks, deterministic reversible choices, tests, evidence capture, or in-scope phase progression.
 
 Escalate only when:
 - viable paths have materially different architecture, ownership, data-loss, security, cost, deployment, or reversibility consequences;

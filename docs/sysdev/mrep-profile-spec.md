@@ -9,7 +9,7 @@ Authority: GOV-01 through instruction-bound human approval.
 
 MREP is a specialist engineering profile inside BIM-SALABIM Sysdev. It prepares HSMART and HSO to satisfy agreed merger criteria through evidence-driven analysis, architecture and contract reconciliation, implementation remediation, integration testing, security assurance, and acceptance-package preparation.
 
-MREP is not a master orchestrator, runtime scheduler, global control plane, approval authority, canonical Action Ledger, or Capability Registry. It uses approved contracts to interact with HSMART and HSO.
+MREP is not a master orchestrator, runtime scheduler, global control plane, approval authority, canonical Action Ledger, or Capability Registry. It uses approved contracts to interact with HSMART and HSO. Its intent interpretation, IBA resolution, consequence analysis, technical decisions, execution planning, recovery, and evidence orchestration are delegated to Sysdev's core Autonomous Engineering Decision Capability (AEDC), defined in `aedc-spec.md`.
 
 ## 2. System boundaries
 

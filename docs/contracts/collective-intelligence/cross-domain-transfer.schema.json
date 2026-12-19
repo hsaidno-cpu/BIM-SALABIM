@@ -1,0 +1,480 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:bim-salabim:collective-intelligence:cross-domain-transfer:0.1.0",
+  "$comment": "SPDX-License-Identifier: Apache-2.0. Consumers must additionally enforce that source and recipient product/domain differ.",
+  "title": "BIM-SALABIM Cross-Domain Knowledge Transfer",
+  "description": "Proposal and verification record for adapting a source-domain pattern in a recipient product/domain. This is a draft data contract, not a deployed service.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "transfer_id",
+    "status",
+    "source",
+    "recipient",
+    "pattern_mapping",
+    "test_plan",
+    "validation",
+    "access",
+    "created_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "transfer_id": {
+      "type": "string",
+      "pattern": "^BDT-[A-Z0-9][A-Z0-9._:-]{2,95}$"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "TRANSFER_PROPOSED",
+        "CROSS_DOMAIN_TESTING",
+        "CROSS_DOMAIN_VERIFIED",
+        "SHARED_STANDARD",
+        "TRANSFER_CONDITIONAL",
+        "TRANSFER_REJECTED",
+        "DEFERRED"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "experience_record_id",
+        "product",
+        "domain",
+        "source_revision"
+      ],
+      "properties": {
+        "experience_record_id": {
+          "type": "string"
+        },
+        "product": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "domain": {
+          "type": "string",
+          "enum": [
+            "AEC",
+            "SWE",
+            "AIE",
+            "SYS",
+            "ECO"
+          ]
+        },
+        "source_revision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        }
+      }
+    },
+    "recipient": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "product",
+        "domain",
+        "product_version",
+        "execution_environment"
+      ],
+      "properties": {
+        "product": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "domain": {
+          "type": "string",
+          "enum": [
+            "AEC",
+            "SWE",
+            "AIE",
+            "SYS",
+            "ECO"
+          ]
+        },
+        "product_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "execution_environment": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "owner_ref": {
+          "type": "string",
+          "maxLength": 240
+        }
+      }
+    },
+    "pattern_mapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "summary",
+        "recipient_problem",
+        "adaptation",
+        "preserved_invariants",
+        "known_differences",
+        "limitations"
+      ],
+      "properties": {
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "recipient_problem": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 3000
+        },
+        "adaptation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "preserved_invariants": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "maxLength": 1000
+          }
+        },
+        "known_differences": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 1000
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 1000
+          }
+        },
+        "prohibited_extrapolations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 1000
+          }
+        }
+      }
+    },
+    "test_plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "acceptance_oracles",
+        "negative_cases"
+      ],
+      "properties": {
+        "fixture_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "acceptance_oracles": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "negative_cases": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "environment_notes": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "result",
+        "evidence"
+      ],
+      "properties": {
+        "result": {
+          "type": "string",
+          "enum": [
+            "PENDING",
+            "PASS",
+            "PARTIAL",
+            "FAIL",
+            "BLOCKED",
+            "NOT_RUN"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "evidence_id",
+              "kind",
+              "locator",
+              "digest",
+              "verification_status"
+            ],
+            "properties": {
+              "evidence_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "source",
+                  "commit",
+                  "test-report",
+                  "build-artifact",
+                  "benchmark",
+                  "review",
+                  "runtime-receipt",
+                  "dataset",
+                  "other"
+                ]
+              },
+              "locator": {
+                "type": "string",
+                "format": "uri"
+              },
+              "digest": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "algorithm",
+                  "value"
+                ],
+                "properties": {
+                  "algorithm": {
+                    "const": "sha256"
+                  },
+                  "value": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  }
+                }
+              },
+              "verification_status": {
+                "type": "string",
+                "enum": [
+                  "UNVERIFIED",
+                  "CHECKED",
+                  "INDEPENDENTLY_VERIFIED",
+                  "FAILED",
+                  "NOT_APPLICABLE"
+                ]
+              },
+              "notes": {
+                "type": "string",
+                "maxLength": 4000
+              }
+            }
+          }
+        },
+        "reviewer": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "verified_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 1000
+          }
+        }
+      }
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rationale"
+      ],
+      "properties": {
+        "rationale": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 3000
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 1000
+          }
+        },
+        "decision_owner_ref": {
+          "type": "string",
+          "maxLength": 240
+        }
+      }
+    },
+    "access": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "classification",
+        "cross_domain_allowed",
+        "redaction_required",
+        "rights_basis"
+      ],
+      "properties": {
+        "classification": {
+          "type": "string",
+          "enum": [
+            "PUBLIC",
+            "INTERNAL",
+            "CONFIDENTIAL",
+            "RESTRICTED"
+          ]
+        },
+        "cross_domain_allowed": {
+          "type": "boolean"
+        },
+        "redaction_required": {
+          "type": "boolean"
+        },
+        "rights_basis": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        }
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "CROSS_DOMAIN_TESTING",
+              "CROSS_DOMAIN_VERIFIED",
+              "SHARED_STANDARD",
+              "TRANSFER_CONDITIONAL",
+              "TRANSFER_REJECTED"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "test_plan": {
+            "properties": {
+              "fixture_refs": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "CROSS_DOMAIN_VERIFIED",
+              "SHARED_STANDARD"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "validation": {
+            "properties": {
+              "result": {
+                "const": "PASS"
+              },
+              "evidence": {
+                "minItems": 1
+              },
+              "reviewer": {
+                "minLength": 1
+              },
+              "verified_at": {
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "result",
+              "evidence",
+              "reviewer",
+              "verified_at"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "TRANSFER_REJECTED"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "validation": {
+            "properties": {
+              "result": {
+                "const": "FAIL"
+              }
+            },
+            "required": [
+              "result"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

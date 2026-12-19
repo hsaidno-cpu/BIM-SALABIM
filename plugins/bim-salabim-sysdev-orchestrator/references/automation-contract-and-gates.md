@@ -9,9 +9,9 @@ Record stable source ID/system/object type, authority, parent/relations, revisio
 Inspect exact repository SHA/tree, paths, dependencies, build/test manifests, ownership, workflows, logs, artifacts, licenses, security, SBOM needs and rollback. A workflow file or green unrelated status is not product validation. Bind checks to exact SHA/run/job/step, environment and readable result.
 
 ## AUT-03 — Contracts
-**Event Envelope:** provider identity/type, source revision, received time, correlation, signature state, payload digest, dedup/retrieval state and attempt. Event ≠ permission to execute.  
-**Task Contract:** contract ID/version, Action ID, source/work-item identity, objective, target/operation, base SHA, allowlist, dependencies, scope digest, oracle, acceptance, risk, rollback, budget and expiry. Reuse canonical 27-field Execution Input Contract; never invent IDs.  
-**Authorization Envelope:** exact Action ID, target/operation, base SHA, expected head SHA, scope digest, CI/test digest or NOT_RUN, authority, issued/expiry, single-use nonce and receipt locator. Any mismatch/expiry/reuse invalidates approval.  
+**Event Envelope:** provider identity/type, source revision, received time, correlation, signature state, payload digest, dedup/retrieval state and attempt. Event ≠ permission to execute.
+**Task Contract:** contract ID/version, Action ID, source/work-item identity, objective, target/operation, base SHA, allowlist, dependencies, scope digest, oracle, acceptance, risk, rollback, budget and expiry. Reuse canonical 27-field Execution Input Contract; never invent IDs.
+**Authorization Envelope:** exact Action ID, target/operation, base SHA, expected head SHA, scope digest, CI/test digest or NOT_RUN, authority, issued/expiry, single-use nonce and receipt locator. Any mismatch/expiry/reuse invalidates approval.
 **Execution Receipt:** executor/adapter/runtime, operation, digests, base/candidate/actual SHA, commit/PR, time/attempt, CI exact tested SHA, job/step, artifacts, reviewer, errors and recovery. No secrets in receipts.
 
 ## Gates

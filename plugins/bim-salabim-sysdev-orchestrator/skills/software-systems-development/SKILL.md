@@ -18,7 +18,7 @@ description: Sysdev specialist reasoning for software/system architecture, code 
 Resolve domain, context and exact source/runtime baseline. Model ownership, data/control flows and dependencies. Record measurable NFRs. Specify API/event/schema compatibility and failure behaviors. Design data consistency, migration, backup and recovery. Bound trust/network/security and resource usage. Select SWE and SYS acceptance oracles independently; AIE/ECO keep their own contracts.
 
 ## Acceptance
-**SWE:** unit/integration/regression/property/fuzz, API compatibility, reproducible build, static/dynamic security, dependency/license/provenance, maintainability/reliability.  
+**SWE:** unit/integration/regression/property/fuzz, API compatibility, reproducible build, static/dynamic security, dependency/license/provenance, maintainability/reliability.
 **SYS:** contract conformance, state/event invariants, fault injection, idempotency/replay/fencing, load/resource, service-level behavior, backup/restore and migration/recovery drills.
 
 A unit test does not prove distributed correctness. A diagram does not prove a live topology. Deployment/production operations require separate authorization.

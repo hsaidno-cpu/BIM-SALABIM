@@ -27,12 +27,12 @@ Full identifier-level taxonomy: `references/skill-taxonomy.md`.
 
 ## SYSDEV-05 specialist scope
 
-A. Software/system architecture and decomposition.  
-B. Code, repository, API and component engineering.  
-C. Service, event and workflow engineering.  
-D. Data, storage and migration engineering.  
-E. Infrastructure, network and security engineering.  
-F. Reliability, performance and resource engineering.  
+A. Software/system architecture and decomposition.
+B. Code, repository, API and component engineering.
+C. Service, event and workflow engineering.
+D. Data, storage and migration engineering.
+E. Infrastructure, network and security engineering.
+F. Reliability, performance and resource engineering.
 G. Lifecycle, release and recovery engineering.
 
 ## Separate acceptance oracles

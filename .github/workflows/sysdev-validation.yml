@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Sysdev Package Validation
+
+on:
+  pull_request:
+    paths:
+      - "plugins/bim-salabim-sysdev/**"
+      - "docs/sysdev/**"
+      - "tools/sysdev/**"
+      - "tests/sysdev/**"
+      - ".github/workflows/sysdev-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sysdev-validation-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate Sysdev package and MREP contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout exact source revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Validate package structure and contracts
+        run: python3 tools/sysdev/validate_package.py
+      - name: Run Sysdev package tests
+        run: python3 -m unittest discover -s tests/sysdev -p "test_*.py" -v

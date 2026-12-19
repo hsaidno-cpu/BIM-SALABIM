@@ -1,0 +1,39 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Collective Intelligence Contract Validation
+
+on:
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "docs/architecture/federated-domain-products-and-collective-intelligence.md"
+      - "docs/contracts/collective-intelligence/**"
+      - "tests/collective_intelligence/**"
+      - ".github/workflows/collective-intelligence-contract-validation.yml"
+  push:
+    branches: ["main"]
+    paths:
+      - "docs/architecture/federated-domain-products-and-collective-intelligence.md"
+      - "docs/contracts/collective-intelligence/**"
+      - "tests/collective_intelligence/**"
+      - ".github/workflows/collective-intelligence-contract-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: collective-intelligence-contracts-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate schemas and transfer invariants
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install pinned JSON Schema validator
+        run: python3 -m pip install --disable-pip-version-check -r tools/project_planning/requirements-test.txt
+      - name: Validate collective intelligence contracts
+        run: python3 -m unittest discover -s tests/collective_intelligence -p "test_*.py" -v

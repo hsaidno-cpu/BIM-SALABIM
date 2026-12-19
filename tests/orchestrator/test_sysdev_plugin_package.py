@@ -22,7 +22,7 @@ class SysdevPluginPackageTests(unittest.TestCase):
     def test_manifest_and_bindings(self):
         manifest = json.loads((PLUGIN/"plugin.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["name"], "bim-salabim-sysdev-orchestrator")
-        self.assertEqual(manifest["version"], "0.1.0")
+        self.assertEqual(manifest["version"], "0.1.2")
         self.assertEqual(manifest["extensions"]["com.openai"]["apps"], "./.app.json")
         apps = json.loads((PLUGIN/".app.json").read_text(encoding="utf-8"))["apps"]
         self.assertEqual({k:v["id"] for k,v in apps.items()}, EXPECTED)

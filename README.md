@@ -4,9 +4,13 @@
 
 > **Bayangkan sebuah meja kerja digital untuk proyek bangunan.** Di satu tempat, ide, sketsa, model bangunan, data ukuran, pekerjaan struktur dan instalasi, gambar kerja, perhitungan jumlah material, pemeriksaan, revisi, sampai dokumen serah-terima nantinya dapat saling terhubung.
 
-BIM-SALABIM adalah proyek pengembangan perangkat lunak OpenBIM yang dirancang untuk membantu pekerjaan perencanaan dan pengelolaan informasi bangunan dari tahap ide sampai serah-terima.
+BIM-SALABIM adalah **Evidence-Driven AI Engineering & Development Platform** dengan AEC / BIM / Built Environment Engineering sebagai domain unggulan pertama. Platform ini dirancang untuk memahami, merancang, membangun, mengintegrasikan, menguji, memverifikasi, dan mengembangkan sistem teknologi dengan bukti yang dapat ditelusuri.
 
-Bahasa sederhananya: BIM-SALABIM ingin menjadi **ruang kerja digital yang menghubungkan gambar bangunan dengan informasi di balik gambar tersebut**. Tujuannya bukan sekadar membuat bangunan terlihat bagus di layar, tetapi menjaga agar bentuk, ukuran, bahan, komponen, perhitungan, dan dokumen proyek tetap saling berkaitan.
+Dua lini produk spesialis pertamanya adalah **BIM-SALABIM Archi** untuk arsitektur, BIM, geometri, dan konstruksi; serta **BIM-SALABIM Sysdev** untuk pengembangan software dan sistem. Keduanya berbagi fondasi platform dan lapisan kecerdasan kolektif, tetapi mempertahankan model data, mesin domain, workflow, dan kriteria penerimaan yang berbeda. AI Systems Engineering (AIE) menjadi kapabilitas lintas-produk, bukan otomatis produk ketiga.
+
+Bahasa sederhananya: Archi membantu mengembangkan sistem informasi bangunan, sedangkan Sysdev membantu merancang dan mengembangkan software serta sistem teknologi. Pengalaman, pola engineering, keberhasilan, dan kegagalan keduanya dapat saling memperkaya melalui pertukaran pengetahuan yang menyimpan provenance dan evidence. Pola dari satu domain tetap harus diuji oleh domain penerima sebelum dianggap tervalidasi.
+
+Untuk domain BIM, BIM-SALABIM tetap ingin menjadi **ruang kerja digital yang menghubungkan gambar bangunan dengan informasi di balik gambar tersebut**. Tujuannya bukan sekadar membuat bangunan terlihat bagus di layar, tetapi menjaga agar bentuk, ukuran, bahan, komponen, perhitungan, dan dokumen proyek tetap saling berkaitan.
 
 **Current stage: engineering documentation baseline established; operational asset snapshots under review.**
 

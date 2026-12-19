@@ -66,6 +66,16 @@ def experience_record():
     }
 
 
+def assert_cross_domain_scope(record):
+    """Enforce the cross-product/cross-domain rule beyond JSON Schema."""
+    source = record["source"]
+    recipient = record["recipient"]
+    if source["product"] == recipient["product"]:
+        raise ValueError("A cross-domain transfer must cross product ownership.")
+    if source["domain"] == recipient["domain"]:
+        raise ValueError("A cross-domain transfer must cross domain ownership.")
+
+
 def transfer_record():
     return {
         "schema_version": "0.1.0",
@@ -163,20 +173,17 @@ class CollectiveIntelligenceContractTests(unittest.TestCase):
 
     def test_cross_domain_transfer_must_change_product_and_domain(self):
         record = transfer_record()
-        self.assertNotEqual(record["source"]["product"], record["recipient"]["product"])
-        self.assertNotEqual(record["source"]["domain"], record["recipient"]["domain"])
+        assert_cross_domain_scope(record)
+
         same_domain = transfer_record()
         same_domain["recipient"]["domain"] = same_domain["source"]["domain"]
+        with self.assertRaises(ValueError):
+            assert_cross_domain_scope(same_domain)
+
         same_product = transfer_record()
         same_product["recipient"]["product"] = same_product["source"]["product"]
-        self.assertFalse(
-            same_domain["source"]["domain"] != same_domain["recipient"]["domain"]
-            and same_domain["source"]["product"] != same_domain["recipient"]["product"]
-        )
-        self.assertFalse(
-            same_product["source"]["domain"] != same_product["recipient"]["domain"]
-            and same_product["source"]["product"] != same_product["recipient"]["product"]
-        )
+        with self.assertRaises(ValueError):
+            assert_cross_domain_scope(same_product)
 
 
 if __name__ == "__main__":

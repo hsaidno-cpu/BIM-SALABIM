@@ -1,9 +1,9 @@
 # Canonical SYSDEV Package Identity & Migration Contract
 
-**Decision:** `bim-salabim-sysdev`  
-**Canonical path:** `plugins/bim-salabim-sysdev/`  
-**Target package version:** `0.2.0`  
-**Human-facing product name:** BIM-SALABIM Sysdev  
+**Decision:** `bim-salabim-sysdev`
+**Canonical path:** `plugins/bim-salabim-sysdev/`
+**Target package version:** `0.2.0`
+**Human-facing product name:** BIM-SALABIM Sysdev
 **As of:** 20 December 2026
 
 ## Decision

@@ -587,7 +587,7 @@
         ],
         "prohibited_activities": [
           "repository writes",
-          "branch/commit/tag/PR/release creation",
+          "create branch, commit, tag, pull request or release",
           "dependency installation or update",
           "state-changing build/test commands",
           "remote/settings/permission/secret changes",

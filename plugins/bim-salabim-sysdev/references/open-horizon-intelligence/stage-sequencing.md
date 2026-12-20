@@ -1,9 +1,9 @@
 # OHPI-SYSDEV Stage Sequencing and Runtime Selection
 
-**Version:** 0.2.0  
-**Status:** Adopted sequencing baseline; plugin instruction contract integrated; runtime not verified  
-**Package:** bim-salabim-sysdev@0.2.0  
-**Router:** BSO-00  
+**Version:** 0.2.0
+**Status:** Adopted sequencing baseline; plugin instruction contract integrated; runtime not verified
+**Package:** bim-salabim-sysdev@0.2.0
+**Router:** BSO-00
 **Registry:** HSAR
 
 ## Stage I — Read-only Intelligence

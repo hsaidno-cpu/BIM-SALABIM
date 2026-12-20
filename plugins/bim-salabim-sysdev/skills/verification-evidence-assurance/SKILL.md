@@ -19,7 +19,7 @@ SWE oracle: behavior/API/build/security/supply-chain/maintainability. SYS oracle
 
 VER-08 supplies verification discipline for all OHPI domains. Bind each result to domain ID, contract version, implementation, exact source SHA, environment, fixture, toolchain, parameters and evidence locator.
 
-- SD-02/09: correctness, invariants, ground truth, negative cases, simulation limits and fault evidence.
+- SD-02 and SD-09: correctness, invariants, ground truth, negative cases, simulation limits and fault evidence.
 - SD-01/03/04/05/07: architecture traceability, interface compatibility, environment boundaries, technology provenance and work acceptance.
 - SD-06/08/11: exact-SHA build, artifact provenance, infrastructure isolation, telemetry, SLO, incident and recovery.
 - SD-10: measured versus estimated cost/resource evidence with dated basis.

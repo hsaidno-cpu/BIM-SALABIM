@@ -1,0 +1,303 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OHPI-SYSDEV Domain Map",
+  "version": "0.1.0",
+  "status": "proposed_reference_map_not_runtime_registry",
+  "product": "BIM-SALABIM Sysdev",
+  "canonical_package": {
+    "name": "bim-salabim-sysdev",
+    "version": "0.2.0"
+  },
+  "routing_owner": "BSO-00",
+  "capability_registry_owner": "HSAR",
+  "execution_authority": "existing_GOV-01_HSO_boundaries",
+  "active_skill_count_change": false,
+  "domains": [
+    {
+      "id": "OHPI-SD-01",
+      "source_domain": "Architectural Intelligence",
+      "name": "Software & Systems Architecture Intelligence",
+      "priority": "core_vertical_slice",
+      "scope": [
+        "system_context",
+        "architecture_decomposition",
+        "ADR",
+        "quality_attributes",
+        "modularity",
+        "architecture_evolution"
+      ],
+      "skill_families": [
+        "ENG-02",
+        "REQ-04",
+        "SYSDEV-05",
+        "CTR-03",
+        "VER-08"
+      ],
+      "oracle": "architecture_traceability_and_fitness"
+    },
+    {
+      "id": "OHPI-SD-02",
+      "source_domain": "Structural Intelligence",
+      "name": "Systems Integrity & Correctness Intelligence",
+      "priority": "core_assurance",
+      "scope": [
+        "state_machines",
+        "invariants",
+        "data_integrity",
+        "concurrency",
+        "consistency",
+        "fault_containment",
+        "recovery_safety"
+      ],
+      "skill_families": [
+        "SYSDEV-05",
+        "CTR-03",
+        "EXE-07",
+        "VER-08"
+      ],
+      "oracle": "state_contract_property_concurrency_fault_and_recovery_tests"
+    },
+    {
+      "id": "OHPI-SD-03",
+      "source_domain": "MEP Intelligence",
+      "name": "Integration & Interface Intelligence",
+      "priority": "core_vertical_slice",
+      "scope": [
+        "API",
+        "schema",
+        "events",
+        "protocols",
+        "service_boundaries",
+        "versioning",
+        "adapters",
+        "idempotency"
+      ],
+      "skill_families": [
+        "CTR-03",
+        "ENG-02",
+        "SYSDEV-05",
+        "EXE-07",
+        "VER-08"
+      ],
+      "oracle": "producer_consumer_contract_and_compatibility_tests"
+    },
+    {
+      "id": "OHPI-SD-04",
+      "source_domain": "Environmental Intelligence",
+      "name": "Engineering Environment & Context Intelligence",
+      "priority": "core_vertical_slice",
+      "scope": [
+        "OS_runtime",
+        "local_cloud_context",
+        "network",
+        "configuration",
+        "data_classification",
+        "trust_zones",
+        "deployment_constraints"
+      ],
+      "skill_families": [
+        "SRC-01",
+        "ENG-02",
+        "SYSDEV-05",
+        "EXE-07",
+        "VER-08"
+      ],
+      "oracle": "environment_reproducibility_and_boundary_tests"
+    },
+    {
+      "id": "OHPI-SD-05",
+      "source_domain": "Material Science Intelligence",
+      "name": "Technology, Component & Dependency Intelligence",
+      "priority": "core_vertical_slice",
+      "scope": [
+        "languages_frameworks_libraries",
+        "databases_models_providers",
+        "dependency_health",
+        "license_provenance",
+        "security",
+        "maintenance_horizon",
+        "substitution"
+      ],
+      "skill_families": [
+        "SRC-01",
+        "FLO-06",
+        "ENG-02",
+        "SYSDEV-05",
+        "VER-08"
+      ],
+      "oracle": "pinned_poc_license_security_compatibility_and_provenance_checks"
+    },
+    {
+      "id": "OHPI-SD-06",
+      "source_domain": "Manufacturing Intelligence",
+      "name": "Build, Integration & Release Engineering Intelligence",
+      "priority": "operational_mvp",
+      "scope": [
+        "build_graph",
+        "toolchain",
+        "CI",
+        "packaging",
+        "SBOM",
+        "provenance",
+        "signing",
+        "release",
+        "upgrade",
+        "rollback"
+      ],
+      "skill_families": [
+        "ENG-02",
+        "EXE-07",
+        "VER-08",
+        "SYN-09",
+        "SRC-01"
+      ],
+      "oracle": "exact_sha_reproducible_build_supply_chain_and_release_recovery"
+    },
+    {
+      "id": "OHPI-SD-07",
+      "source_domain": "Construction Intelligence",
+      "name": "Engineering Delivery & Change Intelligence",
+      "priority": "core_vertical_slice",
+      "scope": [
+        "requirements",
+        "work_packages",
+        "dependency_planning",
+        "bounded_change",
+        "change_impact",
+        "review",
+        "delivery_readiness"
+      ],
+      "skill_families": [
+        "BSO-00",
+        "REQ-04",
+        "AEDC-01",
+        "EXE-07",
+        "SYN-09"
+      ],
+      "oracle": "requirement_source_scope_work_and_acceptance_traceability"
+    },
+    {
+      "id": "OHPI-SD-08",
+      "source_domain": "Infrastructure Intelligence",
+      "name": "Platform & Distributed Infrastructure Intelligence",
+      "priority": "operational_mvp",
+      "scope": [
+        "compute",
+        "cloud",
+        "containers",
+        "storage",
+        "network",
+        "orchestration",
+        "IaC",
+        "capacity",
+        "resilience"
+      ],
+      "skill_families": [
+        "SYSDEV-05",
+        "ENG-02",
+        "EXE-07",
+        "VER-08"
+      ],
+      "oracle": "infrastructure_conformance_least_privilege_load_and_recovery_tests"
+    },
+    {
+      "id": "OHPI-SD-09",
+      "source_domain": "Simulation Intelligence",
+      "name": "Modeling, Simulation & Verification Intelligence",
+      "priority": "core_assurance",
+      "scope": [
+        "formal_models",
+        "dry_runs",
+        "test_scenarios",
+        "model_checking",
+        "fault_injection",
+        "chaos",
+        "performance_load",
+        "scenario_analysis"
+      ],
+      "skill_families": [
+        "VER-08",
+        "SYSDEV-05",
+        "EXE-07",
+        "ENG-02"
+      ],
+      "oracle": "ground_truth_fixture_oracle_and_simulation_limit_validation"
+    },
+    {
+      "id": "OHPI-SD-10",
+      "source_domain": "Financial Intelligence",
+      "name": "Engineering Economics & Resource Intelligence",
+      "priority": "progressive",
+      "scope": [
+        "TCO",
+        "FinOps",
+        "license_cost",
+        "cloud_compute_storage_cost",
+        "capacity_budgets",
+        "effort_tradeoffs",
+        "value_efficiency"
+      ],
+      "skill_families": [
+        "REQ-04",
+        "FLO-06",
+        "SYSDEV-05",
+        "AEDC-01"
+      ],
+      "oracle": "source_dated_cost_basis_and_measured_resource_budget"
+    },
+    {
+      "id": "OHPI-SD-11",
+      "source_domain": "Operational Intelligence",
+      "name": "Operations, Reliability & Service Intelligence",
+      "priority": "operational_mvp",
+      "scope": [
+        "observability",
+        "SLI_SLO",
+        "incidents",
+        "maintenance",
+        "service_lifecycle",
+        "capacity",
+        "backup_restore",
+        "disaster_recovery"
+      ],
+      "skill_families": [
+        "SYSDEV-05",
+        "VER-08",
+        "SYN-09",
+        "EXE-07"
+      ],
+      "oracle": "traceable_operational_test_incident_SLO_and_restore_evidence"
+    },
+    {
+      "id": "OHPI-SD-12",
+      "source_domain": "Regenerative Intelligence",
+      "name": "Regenerative Engineering & Evolution Intelligence",
+      "priority": "continuous_evolution_cross_cutting",
+      "scope": [
+        "legacy_reconstruction",
+        "modernization",
+        "refactoring",
+        "migration",
+        "reuse",
+        "deprecation",
+        "recovery",
+        "CVR",
+        "failure_knowledge_preservation"
+      ],
+      "skill_families": [
+        "SYN-09",
+        "FLO-06",
+        "SYSDEV-05",
+        "REQ-04",
+        "VER-08"
+      ],
+      "oracle": "lineage_preservation_transformation_reproducibility_and_recovery"
+    }
+  ],
+  "cross_cutting": {
+    "AIE": "AI Systems Engineering remains cross-cutting, not a new thirteenth OHPI domain or another master router.",
+    "ECO": "Ecosystem Engineering remains the controlled interoperability responsibility.",
+    "MREP-07": "HSMART-HSO merger-readiness specialist profile; consumes relevant domain/decision skills and cannot authorize merger.",
+    "BSO-00": "Sole product-local top-level router."
+  }
+}

@@ -60,6 +60,33 @@ class KM04ContractTests(unittest.TestCase):
         legacy=read(ROOT/"docs"/"contracts"/"execution-input-contract.json")
         self.assertEqual(legacy["schema_version"],"1.0.0")
         self.assertEqual(len(legacy["contracts"]),27)
+    def test_nested_contract_boundaries_fail_closed(self):
+        cases = [
+            ("intent", lambda x: x["scope"].update({"unexpected": "value"})),
+            ("source", lambda x: x["revision"].update({"commit_sha": "not-a-sha"})),
+            ("requirement", lambda x: x["domain_ids"].__setitem__(0, "OHPI-SD-99")),
+            ("work-package", lambda x: x.update({"environment": "PRODUCTION"})),
+            ("decision", lambda x: (x.update({"human_decision_required": True}), x.update({"authority_boundary": "NONE"}))),
+            ("authorization-reference", lambda x: x.update({"authority": "SYSDEV"})),
+            ("execution-receipt", lambda x: (x.update({"operation": "WRITE"}), x.update({"authorization_reference_id": None}))),
+            ("evidence", lambda x: x["reviewer"].update({"independence": "UNREVIEWED"})),
+            ("lifecycle-state", lambda x: x.update({"deployment_state": "PRODUCTION"})),
+        ]
+        for name, mutate in cases:
+            schema = read(CONTRACTS / f"{name}.schema.json")
+            instance = read(CONTRACTS / "fixtures" / "valid" / f"{name}.json")
+            mutate(instance)
+            issues = list(Draft202012Validator(schema, format_checker=FormatChecker()).iter_errors(instance))
+            self.assertTrue(issues, name)
+
+    def test_domain_map_is_validated_against_strict_schema(self):
+        schema = read(OHPI / "domain-contract.schema.json")
+        Draft202012Validator.check_schema(schema)
+        self.assertEqual(list(Draft202012Validator(schema, format_checker=FormatChecker()).iter_errors(self.map)), [])
+        invalid = json.loads(json.dumps(self.map))
+        invalid["domains"][0]["unknown_field"] = True
+        self.assertTrue(list(Draft202012Validator(schema).iter_errors(invalid)))
+
     def test_four_lifecycle_axes_remain_orthogonal(self):
         required=set(read(CONTRACTS/"lifecycle-state.schema.json")["required"])
         self.assertTrue({"development_maturity","evidence_confidence","authorization_scope","deployment_state"}.issubset(required))

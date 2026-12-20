@@ -1,10 +1,9 @@
 # SPDX-License-Identifier: Apache-2.0
-name: CI
+name: Repository Smoke Check
 
 on:
   push:
-    branches: ["main"]
-    branches: ["**"]
+    branches: ["main", "**"]
   pull_request:
     branches: ["main"]
   workflow_dispatch:
@@ -12,31 +11,13 @@ on:
 permissions:
   contents: read
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout source revision
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-          persist-credentials: false
-
-      - name: Run a one-line script
-        run: echo Hello, world!
-
-      - name: Run a multi-line script
-        run: |
-          echo Add other actions to build,
-          echo test, and deploy your project.
 concurrency:
   group: repository-smoke-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
-  build:
-    name: Repository smoke check
+  smoke:
+    name: Repository entry-point check
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -44,5 +25,6 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
       - name: Check repository entry point
         run: test -s README.md

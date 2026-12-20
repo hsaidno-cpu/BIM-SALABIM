@@ -58,7 +58,33 @@
       "format": "uri-reference"
     },
     "source_revision": {
-      "type": "object"
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "commit_sha"
+      ],
+      "properties": {
+        "repository": {
+          "type": "string",
+          "pattern": "^[^/\\s]+/[^/\\s]+$"
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commit_sha": {
+          "type": "string",
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+        },
+        "tree_sha": {
+          "type": "string",
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+        },
+        "package_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
     },
     "oracle": {
       "type": "string",
@@ -114,7 +140,33 @@
       "uniqueItems": true
     },
     "reviewer": {
-      "type": "object"
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "identity",
+        "role",
+        "independence"
+      ],
+      "properties": {
+        "identity": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "independence": {
+          "enum": [
+            "INDEPENDENT",
+            "NOT_INDEPENDENT",
+            "NOT_REVIEWED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      }
     },
     "provenance": {
       "type": "object"

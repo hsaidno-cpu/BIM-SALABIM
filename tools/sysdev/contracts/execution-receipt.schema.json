@@ -167,6 +167,10 @@
         "type": "string"
       },
       "uniqueItems": true
+    },
+    "base_sha": {
+      "type": "string",
+      "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
     }
   },
   "allOf": [
@@ -192,12 +196,22 @@
       },
       "then": {
         "required": [
-          "authorization_reference_id"
+          "authorization_reference_id",
+          "action_id",
+          "base_sha"
         ],
         "properties": {
           "authorization_reference_id": {
             "type": "string",
             "minLength": 1
+          },
+          "action_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "base_sha": {
+            "type": "string",
+            "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
           }
         }
       }

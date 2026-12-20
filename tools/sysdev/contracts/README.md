@@ -1,6 +1,6 @@
 # SYSDEV Typed Engineering Contracts v0.1.0
 
-**Status:** Candidate bundle; independent technical review and gate acceptance pending.  
+**Status:** Candidate bundle; independent technical review and gate acceptance pending.
 **Canonical package:** \`bim-salabim-sysdev@0.2.0\`
 
 KM-04 contains nine machine-readable envelopes, positive/negative fixtures, source-of-truth ownership mapping and a 12-domain acceptance-oracle mapping.

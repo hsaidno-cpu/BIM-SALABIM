@@ -1,8 +1,8 @@
 # OHPI-SYSDEV Acceptance Matrix
 
-**Version:** 0.1.0  
-**Status:** Test definitions only; all tests are NOT_RUN until executed and recorded.  
-**Parent specification:** `README.md`  
+**Version:** 0.1.0
+**Status:** Test definitions only; all tests are NOT_RUN until executed and recorded.
+**Parent specification:** `README.md`
 **Rule:** a PASS applies only to the exact capability, contract, repository SHA, fixture, environment and scope tested.
 
 | Test ID | Domain | Scenario | Acceptance condition | Evidence expected |

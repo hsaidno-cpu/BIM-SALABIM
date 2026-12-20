@@ -46,6 +46,7 @@ class ReadOnlyVerticalSliceTests(unittest.TestCase):
         subprocess.run(["git", "-C", str(self.repo), "add", "."], check=True)
         subprocess.run(["git", "-C", str(self.repo), "commit", "-qm", "fixture baseline"], check=True)
         self.head = subprocess.check_output(["git", "-C", str(self.repo), "rev-parse", "HEAD"], text=True).strip()
+        self.tree = subprocess.check_output(["git", "-C", str(self.repo), "rev-parse", f"{self.head}^{{tree}}"], text=True).strip()
         self.report = self.root / "report.json"
 
     def tearDown(self):
@@ -69,6 +70,7 @@ class ReadOnlyVerticalSliceTests(unittest.TestCase):
         self.assertEqual(set(report["route"]["primary_domains"]), {"OHPI-SD-01","OHPI-SD-03","OHPI-SD-04","OHPI-SD-05","OHPI-SD-07"})
         self.assertEqual(set(report["route"]["guardrail_domains"]), {"OHPI-SD-02","OHPI-SD-09"})
         self.assertEqual(report["source"]["commit_sha"], self.head)
+        self.assertEqual(report["source"]["tree_sha"], self.tree)
         self.assertTrue(report["execution"]["repository_unchanged"])
         self.assertIn("git_admin_manifest_digest", report["execution"]["state_before"])
         self.assertEqual(report["execution"]["state_before"], report["execution"]["state_after"])

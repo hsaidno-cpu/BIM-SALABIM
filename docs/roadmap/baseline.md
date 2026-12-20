@@ -5,17 +5,20 @@
 Source: [BIM-SALABIM Master Roadmap, Work Packages & Milestone Gates v0.1](https://app.notion.com/p/42c99868397f81d8bbe0d822aa749d8a).
 
 Roadmap revision: **FBIM-RM-0.1.0-DRAFT**
-Approval: **SCOPE-SPECIFIC GOV-01 AUTHORIZATION RECORDED 2026-12-18 FOR PBPD/BPPE WORK PACKAGE; OVERALL ROADMAP DRAFT / NOT FROZEN**
-Schedule: **not committed**
-Delivery Register: **32 active records, all Backlog in the 2026-12-17 read-back**.
 
-This file is a traceable snapshot of the proposed phase structure. GOV-01 explicitly authorized the PBPD/BPPE work-package scope on 2026-12-18; that authorization is recorded in Notion and does not freeze the entire roadmap. Product-wide P0 evidence gates and other phase work remain distinct. Dedicated PBPD/BPPE sub-work items are tracked in the Notion Delivery Register.
+Approval: **SCOPE-SPECIFIC GOV-01 AUTHORIZATION RECORDED 2026-12-18 FOR PBPD/BPPE WORK PACKAGE; ARCHI P0.3/P0.4 DIRECTIONS CAPTURED 2026-12-20; OVERALL ROADMAP DRAFT / NOT FROZEN**
+
+Schedule: **not committed**
+
+Delivery Register: **32 active records; last confirmed read-back was 2026-12-17. Reconcile before using this count as current.**
+
+This file is a traceable snapshot of the proposed phase structure. GOV-01 explicitly authorized the PBPD/BPPE work-package scope on 2026-12-18 and provided the ARCHI P0.3/P0.4 direction on 2026-12-20. Those directions do not freeze the entire roadmap. Product-wide P0 evidence gates and other phase work remain distinct.
 
 ## 2. Phase map
 
 | Phase | Objective | Major scope | Exit dependency |
 | --- | --- | --- | --- |
-| **P0 — Product discovery, baseline and architecture** | Convert product intent into evidence-backed requirements before stack commitment | P0.1 user/workflow discovery; P0.2 hardware baseline; P0.3 technology/source/license evaluation; P0.4 BIM data architecture; P0.5 standards source/rights research; P0.6 PRD, architecture, ADRs, risks, and acceptance plan | P0.1–P0.6 evidence and exact GOV-01 decision; milestone P0.M0 |
+| **P0 — Product discovery, baseline and architecture** | Convert product intent into evidence-backed requirements before stack adoption | P0.1 user/workflow discovery; P0.2 hardware baseline; P0.3 technology/source/license evaluation; P0.4 BIM data architecture; P0.5 standards source/rights research; P0.6 PRD, architecture, ADRs, risks, and acceptance plan | P0.1–P0.6 evidence and exact GOV-01 decision; milestone P0.M0 |
 | **P1 — Lightweight application and local BIM foundation** | Prove native local application and deterministic BIM project core | App shell, local project container, stable IDs, object model, units, serialization, journal, transactions, migration, backup, restore, crash recovery | Accepted P0 architecture and license choices |
 | **P2 — 2D-first drafting and selective 3D** | Deliver a useful modeling vertical slice while protecting low-spec performance | 2D canvas, parametric elements, constraints, on-demand geometry, selective 3D, views, drawings, instrumentation | P1 local BIM foundation |
 | **P3 — OpenBIM interoperability** | Exchange BIM information without silent data loss | Declared IFC schemas, entity/property mapping, geometry tolerance, diagnostics, import/export, round-trip corpus, optional IDS/BCF | Accepted BIM data model and authoring baseline |
@@ -36,18 +39,37 @@ The P0 work is an evidence chain, not a paperwork formality.
 6. **P0.6 — PRD/architecture/ADR package:** reconcile evidence and alternatives; include BPPE, deterministic schedule/resource/cost intelligence, feasibility/scenario evaluation, typed Planning-to-BIM handoff and replanning contracts; define test plans, risks and professional review boundaries. The PBPD/BPPE work-package direction was authorized by GOV-01 on 2026-12-18; no duplicate approval is required for that same scope.
 7. **P0.M0 — Product/architecture approval:** GOV-01 decides on the exact roadmap and architecture revision.
 
-### Observed P0 state at bootstrap
+### Current P0 evidence disposition — 2026-12-20
 
-- P0.1 has a discovery framework and a user-provided WT-01 workflow map; real project/user validation remains pending.
-- WT01-CASE-001 has not received its minimum M0 source package: project brief/scope, dimensioned architectural drawing baseline, and BOQ/RAB or quantity takeoff.
-- P0.2 has a capture template and benchmark protocol, but no accepted nominated reference device or benchmark receipt.
-- P0.3 has preparatory candidate research; stack selection and equal-condition benchmarking remain open and dependent on P0.2.
-- P0.4 and P0.5 do not yet have accepted domain or standards source/rights contracts.
-- P0.6 and P0.M0 remain pending.
+- **P0.1:** discovery framework and user-provided WT-01 lifecycle exist; real project/user validation and the minimum permission-cleared source package remain pending.
+- **P0.2:** GOV-01 declared an extreme-legacy challenge envelope: CPU below Intel Atom/Celeron class, RAM below 1 GB, no discrete/usable GPU acceleration, 1–2 GB storage, Windows. This is a target profile, not an inspected device or supported OS matrix. Exact CPU/ISA, RAM, storage meaning/type, Windows edition/build/architecture and graphics driver must be captured from a real device. Below-1-GB RAM is not a normal Windows 10/11 support profile. P0.2 remains NOT_DONE / DEVICE_EVIDENCE_PENDING / BENCHMARK_NOT_RUN.
+- **P0.3:** preferred benchmark architecture is recorded in [ADR-ARCHI-001](../adr/ADR-ARCHI-001-TECHNOLOGY-STACK-BENCHMARK-BASELINE.md): Rust shared core; Slint Software Renderer desktop candidate (egui comparison); React/TypeScript/Vite web; Rust WASM for portable pure compute; SQLite desktop; IndexedDB browser; CPU-first desktop 2D and Canvas 2D web; truck vs OCCT B-rep comparison; optional IfcOpenShell adapter; optional Python intelligence services. This is PREFERRED_BENCHMARK_BASELINE only. Stack adoption, benchmark PASS, exact production dependency lock and final license/SBOM review are still pending P0.2 device/fixture evidence.
+- **P0.4:** GOV-01 accepted the native BIM model direction v0.1. A machine-readable JSON Schema and positive/negative/semantic contract tests are present on the ARCHI P0.3/P0.4 review branch. Technical closure still requires successful exact-head CI, migration tests, full referential/cardinality checks and IFC mapping/loss fixtures.
+- **P0.5:** standards source, jurisdiction, edition, applicability and redistribution rights evidence remain pending.
+- **P0.6:** complete PRD/architecture/ADR/risk/acceptance package and revision reconciliation remain pending.
+- **P0.M0:** NOT ACCEPTED. P1 product implementation remains gated.
 
-The PBPD/BPPE contract/reference-kernel increment is authorized as a bounded P0 work package. It does not authorize or imply production application implementation, physical database selection, BIM engine selection, or the full P1 application baseline. Other P1 product work remains gated by its existing prerequisites.
+The PBPD/BPPE contract/reference-kernel increment is authorized as a bounded P0 work package. It does not authorize or imply production application implementation, physical database selection, BIM engine selection, or the full P1 application baseline.
 
-## 4. Stop conditions
+## 4. P0 → P1 mandatory entry gate
+
+P1 product implementation may start only after all P0.1–P0.6 exit evidence is reconciled and GOV-01 accepts P0.M0 against one exact roadmap/architecture revision and evidence set. The decision binds the exact revision, scope and evidence digest. A document, schema test or successful prototype alone does not close P0.
+
+## 5. Parallel isolated work lanes before P0.M0
+
+Two lanes are allowed before the P0 gate, but neither is P1 implementation:
+
+### A. Visual UX prototype — `EXPERIMENTAL_PROTOTYPE`
+
+May explore desktop/web navigation, toolbars, project browser, property panels, viewport composition, beginner/advanced progressive disclosure and design tokens. Use synthetic data or permission-cleared fixtures. Keep a separate branch/revision. Do not establish production BIM persistence, adopt a geometry/IFC engine, or silently promote prototype code into the product baseline.
+
+### B. Application evaluation / Mission Control — `EVALUATION_APP`
+
+May build a separate PC/Web surface for repository/work-package status, evidence freshness, blockers, benchmark results and P0/P1 gate status. It is read-only by default. It must distinguish proposed, implemented, tested, verified and accepted, link to source revisions, and must not mutate canonical roadmap statuses merely because a visualization exists.
+
+Both lanes remain isolated from the P1 product baseline. Their existence does not satisfy P0 acceptance or count as delivered BIM authoring capability.
+
+## 6. Stop conditions
 
 Stop or return to the relevant evidence owner when:
 
@@ -61,14 +83,11 @@ Stop or return to the relevant evidence owner when:
 
 Use UNKNOWN, NOT_RUN, NOT_MEASURED, BLOCKED, or NOT_APPLICABLE rather than fabricating values.
 
-## 5. Milestone semantics
+## 7. Milestone semantics and schedule
 
 P0.M0 is the product/architecture baseline approval milestone. P1.M1 is the local BIM foundation offline acceptance milestone. A milestone becomes Accepted only after its stated evidence and authorized acceptance decision are recorded in Notion and linked to exact GitHub artifacts.
 
-## 6. No artificial schedule
-
-The Notion roadmap does not commit delivery dates or durations. This GitHub snapshot does not add estimated dates, velocity assumptions, or percentage-complete calculations.
-
+No delivery dates, durations or velocity claims are added without measured evidence and approval.
 
 ## PBPD/BPPE implementation increment (scope-specific)
 

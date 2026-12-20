@@ -69,6 +69,7 @@ class ReadOnlyVerticalSliceTests(unittest.TestCase):
         self.assertEqual(set(report["route"]["guardrail_domains"]), {"OHPI-SD-02","OHPI-SD-09"})
         self.assertEqual(report["source"]["commit_sha"], self.head)
         self.assertTrue(report["execution"]["repository_unchanged"])
+        self.assertIn("git_admin_manifest_digest", report["execution"]["state_before"])
         self.assertEqual(report["execution"]["state_before"], report["execution"]["state_after"])
         self.assertEqual(report["route"]["host_invocation"], "NOT_VERIFIED")
 

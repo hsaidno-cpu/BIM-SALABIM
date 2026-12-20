@@ -50,3 +50,13 @@ Hold affected work when target identity, source authority, scope, SHA, authoriza
 
 ## Required output
 Typed intent; task mode; target/exact baseline; IBA/scope disposition; decision alternatives/impact; selected path/rationale; bounded task graph; preconditions/test oracles/rollback; execution/recovery results; exact-SHA evidence; human decisions only where required; receipt and residual risks.
+
+## OHPI-SYSDEV stage-aware decision use
+
+AEDC supports BSO-00 after routing; it is not an independent master router. Use stage/domain context for task mode, consequences, reversibility, preconditions, oracles and permission boundaries.
+
+- Stage I means READ_ONLY or PREPARE_ONLY: source inspection, requirements, architecture analysis and planning only.
+- Stage II allows only explicitly scoped work in a named isolated environment with verified preconditions, permissions, resource budget, oracle and recovery.
+- Stage III requires source lineage, invariants, before/after evidence, recipient-domain validation and rollback/forward recovery.
+
+Explicit instructions cover only their stated work and consequences. Do not repeatedly ask for deterministic in-scope subtasks. Escalate material forks, scope expansion, destructive/irreversible changes, privileged access, credentials, production deployment, cost commitments or governance-boundary changes. GOV-01 remains the only human approval authority.

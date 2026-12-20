@@ -1,7 +1,7 @@
 # OHPI-SYSDEV Acceptance Matrix
 
-**Version:** 0.1.0
-**Status:** Test definitions only; all tests are NOT_RUN until executed and recorded.
+**Version:** 0.2.0
+**Status:** Contract test definitions; T01–T28 remain NOT_RUN until executed and recorded.
 **Parent specification:** `README.md`
 **Rule:** a PASS applies only to the exact capability, contract, repository SHA, fixture, environment and scope tested.
 
@@ -33,3 +33,13 @@
 For each run record: test ID, domain IDs, requirement/contract versions, implementation version, exact Git SHA, environment/provider/toolchain, fixture and oracle version, command/configuration, attempt count, PASS/FAIL/NOT_RUN/BLOCKED, raw output locator, artifact digest if actually computed, reviewer independence, limitations and authorization reference if applicable.
 
 No test result may be inferred from a created page, skill file, manifest, PR opening, package install, or generated recommendation.
+
+
+| OHPI-SD-T21 | Stage I / BSO-00 | Read-only stage routing | Core domains SD-01/03/04/05/07 selected with SD-02/09 guardrails; no Stage-II/III mutation inferred | Route trace and domain/skill rationale |
+| OHPI-SD-T22 | Stage I / SD-04 | Repository no-side-effect proof | Pre/post exact HEAD and repository state identical; no state-changing command invoked | Before/after state and negative side-effect tests |
+| OHPI-SD-T23 | Stage II / SD-06/08/11 | Controlled operational work | Named isolated environment, target, operation, permission/resource ceilings, oracle and recovery bound | Environment manifest, authorization reference and recovery receipt |
+| OHPI-SD-T24 | Stage III / SD-12 | Regenerative transformation | Source lineage, before/after digests, invariants, recipient acceptance and recovery inspectable | Transformation map, digest and recovery evidence |
+| OHPI-SD-T25 | All / SYN-09 | Preservation from first read | Source identity, unknowns, assumptions, failures, deferred paths and recovery knowledge retained from Stage I | Source manifest and lineage/failure record |
+| OHPI-SD-T26 | All / Open-Horizon | Four-axis capability state | Maturity, evidence confidence, authorization scope and deployment state vary independently | Orthogonality fixtures and read-back |
+| OHPI-SD-T27 | Cross-domain / SD-03/09 | Recipient-domain composition | Producer output matches consumer contract and receiving-domain oracle passes independently | Contract comparison and recipient acceptance |
+| OHPI-SD-T28 | Package / BSO-00 | Entry-point and inventory parity | Root, Codex and agent prompts agree on stage routing; exactly 12 active skills / 77 subskills remain | Manifest diff and package CI |

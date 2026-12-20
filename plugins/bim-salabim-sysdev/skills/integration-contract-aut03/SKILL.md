@@ -17,3 +17,9 @@ Reuse the canonical 27-field Execution Input Contract. Never invent official wor
 
 ## Gates
 G0 authority, G1 typed scope, G2 dependencies, G3 exact baseline, G4 exact authorization, G5 bounded operation, G6 exact-SHA checks, G7 independent review, G8 authorized acceptance, G9 audit closure. No self-acceptance.
+
+## OHPI-SYSDEV domain contribution
+
+CTR-03 supplies contracts for SD-02 invariants/state/idempotency/replay; SD-03 API/schema/event/service/protocol compatibility; SD-06/08/11 artifact, infrastructure, operations and recovery interfaces; SD-07 typed work packages and authorization references; and SD-12 migration/transformation receipts.
+
+Reuse the canonical 27-field Execution Input Contract and current receipt/action ownership. Domain ID, contract version, owner, scope, oracle and evidence references are context, not a new Action Ledger. Authorization remains distinct from recommendation or test pass.

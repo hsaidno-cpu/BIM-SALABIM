@@ -14,3 +14,9 @@ description: Evaluate FLOSS libraries, frameworks, databases, queues, workflow e
 - **FLO-06F:** Prepare ADR, version pinning, migration, rollback, tests and approval gates.
 
 Define real workload first. Check upstream, rights, maintenance, APIs, isolation and resources. Benchmark reproducibly or mark NOT_RUN. DEFER/REJECT do not mean delete: preserve source, evidence, limitations and reconsideration criteria.
+
+## OHPI-SYSDEV domain contribution
+
+FLO-06 supports SD-05 technology/dependency selection and provenance; SD-06 build/release tooling; SD-10 license/lifecycle/TCO comparisons; and SD-12 reusable value, compatibility shims, successor components and exit/migration paths.
+
+Separate candidate, selected option, implemented dependency and verified suitability. Preserve deferred/rejected rationale and reconsideration criteria. Discovery or favorable license does not imply production approval.

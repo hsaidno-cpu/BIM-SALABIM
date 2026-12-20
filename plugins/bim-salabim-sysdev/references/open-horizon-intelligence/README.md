@@ -1,8 +1,8 @@
 # OHPI-SYSDEV — Open-Horizon 12-Domain Intelligence Adaptation
 
 **Document:** Architecture adaptation specification
-**Version:** 0.1.0
-**Status:** Proposed architecture/reference contract; not runtime implementation
+**Version:** 0.2.0
+**Status:** Adopted sequencing baseline and plugin behaviour contract; runtime capability not verified
 **Product:** BIM-SALABIM Sysdev
 **Canonical package:** `bim-salabim-sysdev@0.2.0`
 **Baseline:** `ebcab4c02c7801c64a11c6994dee612f74d90b10c4563a060ca9f2e1324061a5`
@@ -266,11 +266,21 @@ The canonical package remains `bim-salabim-sysdev@0.2.0`. BSO-00 remains the sol
 
 Canonical governance, permissions and approval authority remain unchanged. Any future package/runtime/permission/deployment mutation follows its existing scoped authorization boundary. Notion stores the architecture, requirements, decisions, roadmap and evidence index; GitHub stores source, schemas, tests, PRs and exact revision evidence.
 
-## 12. Required next actions
+## 12. Adopted sequencing and plugin integration
 
-1. Accept/revise this domain adaptation as the SYSDEV Open-Horizon architecture baseline.
-2. Link the 12 domain IDs to HSAR capability contracts without creating a second registry.
-3. Add domain-selection and oracle fields to KM-04's contract work.
-4. Define and execute the read-only multi-domain pilot under KM-05.
-5. Add domain-specific benchmark records only when fixtures and actual execution exist.
-6. Revisit the domain map when evidence shows a domain split, overlap or new horizon is necessary; preserve the 12-domain source lineage.
+The three-stage sequence is adopted as the OHPI-SYSDEV baseline on 20 December 2026:
+
+1. **Read-only Intelligence:** SD-01/03/04/05/07 primary; SD-02/09 guardrails. Prove instruction-to-source-to-requirement-to-architecture-to-plan with no repository mutation.
+2. **Operational Engineering:** SD-06/08/11 as workload requires; SD-10 conditional for material cost/resource decisions. Execute only in named, isolated, controlled environments.
+3. **Continuous Evolution:** SD-12 progressively for modernization, reconstruction, migration, reuse, deprecation and CVR. Preserve lineage and failure knowledge from Stage I.
+
+The plugin behaviour contract is defined in stage-sequencing.md; domain, stage, skill and oracle composition is in domain-map.json. BSO-00 is the only top-level router and composes the existing 12 skill families / 77 subskills. No extra skill, agent, registry, Action Ledger or roadmap is introduced.
+
+The plugin instruction layer, domain contracts, skill-family guidance, entry prompts and package contract tests now include the sequence. These artifacts do not prove host-invoked runtime, isolated execution, production operation or domain acceptance.
+
+## 13. Next evidence gates
+
+1. Pass package validation and OHPI domain-contract tests at the exact PR head.
+2. Complete KM-04 / MS-04 with schema/fixture/oracle review and independent technical acceptance.
+3. Execute the KM-05 read-only vertical slice on a real repository and prove identical pre/post repository state.
+4. Keep Stage-II/III capability statements NOT_RUN or NOT_VERIFIED until exact-environment evidence exists.

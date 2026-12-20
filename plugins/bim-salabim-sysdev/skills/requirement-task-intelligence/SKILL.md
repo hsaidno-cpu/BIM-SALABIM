@@ -14,3 +14,9 @@ description: Translate Sysdev needs, Notion decisions, incidents and architectur
 - **REQ-04F:** Non-mutating work proposal without invented official IDs or status changes.
 
 Choose SWE or SYS oracle explicitly. Define fixtures, workload, environment and negative cases. Label unknown dependencies and blockers. Return minimum viable next action, missing data, risks, permission needs and readiness state. Compile a typed Task Contract before execution.
+
+## OHPI-SYSDEV domain contribution
+
+REQ-04 supports SD-01 architecture/NFR requirements; SD-03 interface/schema/compatibility requirements; SD-07 traceable decomposition, dependencies, bounded work packages and acceptance; SD-10 cost/resource constraints and uncertainty; SD-12 modernization/migration goals, invariants, lineage and recoverability.
+
+Every requirement identifies source/rationale, supported scope, measurable acceptance, domain oracle and evidence. Stage-I output is a non-mutating proposal, not repository change authorization.

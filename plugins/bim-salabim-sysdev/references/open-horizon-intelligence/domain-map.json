@@ -1,8 +1,8 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$schema": "./domain-contract.schema.json",
   "title": "OHPI-SYSDEV Domain Map",
-  "version": "0.1.0",
-  "status": "proposed_reference_map_not_runtime_registry",
+  "version": "0.2.0",
+  "status": "adopted_sequencing_baseline_and_plugin_behavior_contract; runtime_not_verified",
   "product": "BIM-SALABIM Sysdev",
   "canonical_package": {
     "name": "bim-salabim-sysdev",
@@ -33,7 +33,27 @@
         "CTR-03",
         "VER-08"
       ],
-      "oracle": "architecture_traceability_and_fitness"
+      "oracle": "architecture_traceability_and_fitness",
+      "stage": "stage_1",
+      "stage_role": "primary",
+      "activation_triggers": [
+        "architecture",
+        "decomposition",
+        "ADR",
+        "quality attributes"
+      ],
+      "outputs": [
+        "context map",
+        "component/dependency model",
+        "architecture decision",
+        "NFR/risk register"
+      ],
+      "acceptance_criteria": [
+        "trace to requirements/sources",
+        "explicit ownership/boundaries",
+        "measurable quality attributes",
+        "disclosed assumptions"
+      ]
     },
     {
       "id": "OHPI-SD-02",
@@ -55,7 +75,27 @@
         "EXE-07",
         "VER-08"
       ],
-      "oracle": "state_contract_property_concurrency_fault_and_recovery_tests"
+      "oracle": "state_contract_property_concurrency_fault_and_recovery_tests",
+      "stage": "stage_1",
+      "stage_role": "guardrail",
+      "activation_triggers": [
+        "state",
+        "invariants",
+        "concurrency",
+        "consistency",
+        "fault/recovery"
+      ],
+      "outputs": [
+        "invariant catalogue",
+        "state/event model",
+        "failure/recovery conditions"
+      ],
+      "acceptance_criteria": [
+        "invalid transitions detected",
+        "duplicate/replay effects tested",
+        "concurrency/partial failure explicit",
+        "safe recovery"
+      ]
     },
     {
       "id": "OHPI-SD-03",
@@ -79,7 +119,29 @@
         "EXE-07",
         "VER-08"
       ],
-      "oracle": "producer_consumer_contract_and_compatibility_tests"
+      "oracle": "producer_consumer_contract_and_compatibility_tests",
+      "stage": "stage_1",
+      "stage_role": "primary",
+      "activation_triggers": [
+        "API",
+        "schema",
+        "events",
+        "protocols",
+        "compatibility",
+        "idempotency"
+      ],
+      "outputs": [
+        "interface contract",
+        "schema fixtures",
+        "producer/consumer map",
+        "compatibility matrix"
+      ],
+      "acceptance_criteria": [
+        "consumer/provider compatibility",
+        "negative schema tests",
+        "retry/pagination/idempotency explicit",
+        "interface owner traceable"
+      ]
     },
     {
       "id": "OHPI-SD-04",
@@ -102,7 +164,27 @@
         "EXE-07",
         "VER-08"
       ],
-      "oracle": "environment_reproducibility_and_boundary_tests"
+      "oracle": "environment_reproducibility_and_boundary_tests",
+      "stage": "stage_1",
+      "stage_role": "primary",
+      "activation_triggers": [
+        "OS/runtime",
+        "environment",
+        "network",
+        "configuration",
+        "trust zone"
+      ],
+      "outputs": [
+        "environment profile",
+        "reproducibility manifest",
+        "trust boundary map"
+      ],
+      "acceptance_criteria": [
+        "environment identified",
+        "unsupported assumptions disclosed",
+        "least privilege and boundary explicit",
+        "Stage I no mutation"
+      ]
     },
     {
       "id": "OHPI-SD-05",
@@ -125,7 +207,27 @@
         "SYSDEV-05",
         "VER-08"
       ],
-      "oracle": "pinned_poc_license_security_compatibility_and_provenance_checks"
+      "oracle": "pinned_poc_license_security_compatibility_and_provenance_checks",
+      "stage": "stage_1",
+      "stage_role": "primary",
+      "activation_triggers": [
+        "language/framework/library",
+        "database/model/provider",
+        "dependency",
+        "license/provenance"
+      ],
+      "outputs": [
+        "dependency graph",
+        "technology ADR",
+        "license/provenance record",
+        "substitution plan"
+      ],
+      "acceptance_criteria": [
+        "direct/transitive dependencies identified",
+        "license/security/maintenance evidence",
+        "workload-based comparison",
+        "unknowns not invented"
+      ]
     },
     {
       "id": "OHPI-SD-06",
@@ -151,7 +253,30 @@
         "SYN-09",
         "SRC-01"
       ],
-      "oracle": "exact_sha_reproducible_build_supply_chain_and_release_recovery"
+      "oracle": "exact_sha_reproducible_build_supply_chain_and_release_recovery",
+      "stage": "stage_2",
+      "stage_role": "primary",
+      "activation_triggers": [
+        "build",
+        "CI",
+        "toolchain",
+        "packaging",
+        "SBOM",
+        "release",
+        "rollback"
+      ],
+      "outputs": [
+        "reproducible build",
+        "artifact manifest",
+        "release record",
+        "rollback plan"
+      ],
+      "acceptance_criteria": [
+        "exact-SHA build",
+        "artifact digest/provenance readback",
+        "clean-checkout reproduction",
+        "controlled upgrade/rollback test"
+      ]
     },
     {
       "id": "OHPI-SD-07",
@@ -174,7 +299,29 @@
         "EXE-07",
         "SYN-09"
       ],
-      "oracle": "requirement_source_scope_work_and_acceptance_traceability"
+      "oracle": "requirement_source_scope_work_and_acceptance_traceability",
+      "stage": "stage_1",
+      "stage_role": "primary",
+      "activation_triggers": [
+        "intent",
+        "requirements",
+        "work package",
+        "dependency plan",
+        "change impact",
+        "acceptance"
+      ],
+      "outputs": [
+        "traceable requirements",
+        "dependency-aware plan",
+        "impact/risk report",
+        "acceptance/evidence plan"
+      ],
+      "acceptance_criteria": [
+        "each item traces to source/intent",
+        "scope/dependencies/stop conditions explicit",
+        "analysis separate from authorization",
+        "measurable acceptance"
+      ]
     },
     {
       "id": "OHPI-SD-08",
@@ -198,7 +345,29 @@
         "EXE-07",
         "VER-08"
       ],
-      "oracle": "infrastructure_conformance_least_privilege_load_and_recovery_tests"
+      "oracle": "infrastructure_conformance_least_privilege_load_and_recovery_tests",
+      "stage": "stage_2",
+      "stage_role": "primary",
+      "activation_triggers": [
+        "cloud/platform",
+        "compute/storage/network",
+        "containers",
+        "orchestration",
+        "IaC",
+        "capacity"
+      ],
+      "outputs": [
+        "topology model",
+        "infrastructure contract",
+        "resource envelope",
+        "recovery topology"
+      ],
+      "acceptance_criteria": [
+        "environment/trust zones named",
+        "permission/resource ceilings",
+        "fault/recovery evidence",
+        "bounded infra changes"
+      ]
     },
     {
       "id": "OHPI-SD-09",
@@ -221,7 +390,29 @@
         "EXE-07",
         "ENG-02"
       ],
-      "oracle": "ground_truth_fixture_oracle_and_simulation_limit_validation"
+      "oracle": "ground_truth_fixture_oracle_and_simulation_limit_validation",
+      "stage": "stage_1",
+      "stage_role": "guardrail",
+      "activation_triggers": [
+        "test oracle",
+        "formal/state model",
+        "dry run",
+        "simulation",
+        "property/fuzz",
+        "fault injection"
+      ],
+      "outputs": [
+        "oracle/fixture set",
+        "scenario plan",
+        "model assumptions/limits",
+        "verification or NOT_RUN report"
+      ],
+      "acceptance_criteria": [
+        "ground truth/toolchain/fixtures explicit",
+        "negative/boundary cases",
+        "simulation not field proof",
+        "NOT_RUN disclosed"
+      ]
     },
     {
       "id": "OHPI-SD-10",
@@ -243,7 +434,28 @@
         "SYSDEV-05",
         "AEDC-01"
       ],
-      "oracle": "source_dated_cost_basis_and_measured_resource_budget"
+      "oracle": "source_dated_cost_basis_and_measured_resource_budget",
+      "stage": "stage_2",
+      "stage_role": "conditional",
+      "activation_triggers": [
+        "TCO",
+        "FinOps",
+        "license cost",
+        "resource budget",
+        "capacity trade-off"
+      ],
+      "outputs": [
+        "cost model",
+        "source/assumption register",
+        "resource budget",
+        "scenario comparison"
+      ],
+      "acceptance_criteria": [
+        "currency/date/region/workload/source recorded",
+        "measured vs estimated separated",
+        "uncertainty disclosed",
+        "resource limits measurable"
+      ]
     },
     {
       "id": "OHPI-SD-11",
@@ -266,7 +478,29 @@
         "SYN-09",
         "EXE-07"
       ],
-      "oracle": "traceable_operational_test_incident_SLO_and_restore_evidence"
+      "oracle": "traceable_operational_test_incident_SLO_and_restore_evidence",
+      "stage": "stage_2",
+      "stage_role": "primary",
+      "activation_triggers": [
+        "runtime operations",
+        "logs/metrics/traces",
+        "SLO",
+        "incident",
+        "backup/restore",
+        "DR"
+      ],
+      "outputs": [
+        "observability contract",
+        "runbook/SLO",
+        "incident/recovery report",
+        "operational risks"
+      ],
+      "acceptance_criteria": [
+        "telemetry binds to revision/environment",
+        "SLO has workload/threshold/window",
+        "recovery exercised",
+        "privacy-safe logs"
+      ]
     },
     {
       "id": "OHPI-SD-12",
@@ -291,7 +525,32 @@
         "REQ-04",
         "VER-08"
       ],
-      "oracle": "lineage_preservation_transformation_reproducibility_and_recovery"
+      "oracle": "lineage_preservation_transformation_reproducibility_and_recovery",
+      "stage": "stage_3",
+      "stage_role": "progressive",
+      "activation_triggers": [
+        "modernization",
+        "reconstruction",
+        "refactoring",
+        "migration",
+        "reuse",
+        "deprecation",
+        "CVR"
+      ],
+      "outputs": [
+        "source lineage",
+        "transformation map",
+        "migration/recovery plan",
+        "CVR/failure knowledge record"
+      ],
+      "acceptance_criteria": [
+        "before/after traceable",
+        "invariants/digests recorded",
+        "repeatable or forward-recoverable",
+        "safe negative knowledge retained",
+        "unsafe raw material excluded"
+      ],
+      "preservation_from_stage": "stage_1"
     }
   ],
   "cross_cutting": {
@@ -299,5 +558,227 @@
     "ECO": "Ecosystem Engineering remains the controlled interoperability responsibility.",
     "MREP-07": "HSMART-HSO merger-readiness specialist profile; consumes relevant domain/decision skills and cannot authorize merger.",
     "BSO-00": "Sole product-local top-level router."
-  }
+  },
+  "sequencing_baseline": {
+    "adopted_on": "2026-12-20",
+    "stages": [
+      {
+        "id": "stage_1",
+        "name": "Read-only Intelligence",
+        "primary_domains": [
+          "OHPI-SD-01",
+          "OHPI-SD-03",
+          "OHPI-SD-04",
+          "OHPI-SD-05",
+          "OHPI-SD-07"
+        ],
+        "guardrail_domains": [
+          "OHPI-SD-02",
+          "OHPI-SD-09"
+        ],
+        "conditional_domains": [],
+        "objective": "Understand instructions, read authoritative sources and repository revisions, map dependencies, derive requirements, analyze architecture and prepare a traceable change plan without repository mutation.",
+        "allowed_activities": [
+          "read repository/source files",
+          "inspect refs/commits/manifests/dependency declarations",
+          "derive requirements and impact",
+          "prepare architecture/work package/acceptance/evidence plans",
+          "design static/read-only verification"
+        ],
+        "prohibited_activities": [
+          "repository writes",
+          "branch/commit/tag/PR/release creation",
+          "dependency installation or update",
+          "state-changing build/test commands",
+          "remote/settings/permission/secret changes",
+          "deployment/publication/provisioning or external state changes"
+        ],
+        "acceptance_gate": "KM-05/MS-05: source-bound end-to-end read-only case, exact revision, traceable architecture/requirements/dependency/work package outputs, SD-02/09 guardrails and identical pre/post repository state."
+      },
+      {
+        "id": "stage_2",
+        "name": "Operational Engineering",
+        "primary_domains": [
+          "OHPI-SD-06",
+          "OHPI-SD-08",
+          "OHPI-SD-11"
+        ],
+        "guardrail_domains": [
+          "OHPI-SD-02",
+          "OHPI-SD-09"
+        ],
+        "conditional_domains": [
+          "OHPI-SD-10"
+        ],
+        "objective": "Prove build, runtime, infrastructure, resource/cost, observability, reliability and recovery in named isolated environments.",
+        "allowed_activities": [
+          "run pinned builds/tests in isolated validation",
+          "use explicitly scoped adapters/providers",
+          "measure resource/cost/telemetry",
+          "exercise fault/recovery/rollback/restore"
+        ],
+        "prohibited_activities": [
+          "infer production permission from validation",
+          "expand target/network/filesystem/credentials/resources implicitly",
+          "claim operational acceptance without exact environment/artifact evidence"
+        ],
+        "acceptance_gate": "KM-06 to KM-10: isolation, scoped execution, exact-SHA tests, resource limits, telemetry and recovery evidence."
+      },
+      {
+        "id": "stage_3",
+        "name": "Continuous Evolution",
+        "primary_domains": [
+          "OHPI-SD-12"
+        ],
+        "guardrail_domains": [
+          "OHPI-SD-02",
+          "OHPI-SD-09"
+        ],
+        "conditional_domains": [
+          "OHPI-SD-05",
+          "OHPI-SD-06",
+          "OHPI-SD-10",
+          "OHPI-SD-11"
+        ],
+        "objective": "Modernize, reconstruct, refactor, migrate, reuse, deprecate and regenerate value while preserving lineage, invariants and recovery.",
+        "allowed_activities": [
+          "reconstruct source/dependency lineage",
+          "model transformations and compatibility",
+          "prepare bounded modernization/migration/reuse",
+          "preserve safe failure knowledge and CVR"
+        ],
+        "prohibited_activities": [
+          "discard source lineage/failure evidence",
+          "destructive migration without distinct scope/authority",
+          "promote without recipient-domain verification"
+        ],
+        "acceptance_gate": "KM-13: source/target lineage, transformation evidence, invariant/compatibility checks, recipient oracle, recovery and CVR record."
+      }
+    ],
+    "cross_stage_invariants": [
+      "Domain profiles are declarative routing/acceptance contracts, not agents, schedulers or authorities.",
+      "BSO-00 is sole SYSDEV router; AEDC-01 is an in-task decision capability.",
+      "HSAR remains the registry; domain map is not a second registry.",
+      "HSMART and HSO remain separate; HSO owns canonical ecosystem Action Ledger where accepted.",
+      "Preserve source identity, exact revision, provenance, assumptions, unknowns, failures and recovery knowledge from first read.",
+      "Keep maturity, evidence confidence, authorization scope and deployment state orthogonal.",
+      "Documentation, test definition or PR creation never implies stage promotion."
+    ]
+  },
+  "domain_selection_policy": {
+    "selector": "BSO-00",
+    "rule": "Select the smallest sufficient domain set using task intent, system context, risk, dependencies, source evidence, workload and authorized stage.",
+    "required_route_output": [
+      "stage_id",
+      "domain_ids",
+      "existing_skill_families",
+      "selection_rationale",
+      "source_revision",
+      "expected_outputs",
+      "acceptance_oracles",
+      "environment",
+      "permission_scope",
+      "evidence_plan",
+      "unknowns",
+      "stop_conditions"
+    ],
+    "ordering": "BSO-00 routes to existing skill families; VER-08 supplies domain verification; SYN-09 reconciles lineage. No per-domain router/agent."
+  },
+  "capability_state_axes": {
+    "development_maturity": [
+      "HYPOTHESIS",
+      "MODELED",
+      "PROTOTYPE",
+      "IMPLEMENTED",
+      "TESTED"
+    ],
+    "evidence_confidence": [
+      "NONE",
+      "SOURCE_SUPPORTED",
+      "TEST_VERIFIED",
+      "INDEPENDENTLY_VERIFIED",
+      "FIELD_VALIDATED"
+    ],
+    "authorization_scope": [
+      "NONE",
+      "RESEARCH_ONLY",
+      "INTERNAL_TEST",
+      "LIMITED_PILOT",
+      "APPROVED_FOR_SCOPE"
+    ],
+    "deployment_state": [
+      "ISOLATED",
+      "STAGED",
+      "AVAILABLE",
+      "ACTIVE",
+      "SUSPENDED",
+      "RETIRED"
+    ]
+  },
+  "environments": {
+    "EXPLORATION": "Source research and architecture analysis; no implicit trust or canonical writes.",
+    "VALIDATION": "Pinned tools, fixtures, CI and verification in declared scope.",
+    "PRODUCTION": "Approved workflows only, least privilege, telemetry, recovery and audit."
+  },
+  "roadmap_overlay": [
+    {
+      "phase": "OH-0 Contract Hardening",
+      "roadmap": [
+        "KM-04",
+        "MS-04"
+      ]
+    },
+    {
+      "phase": "OH-1 Capability Registry",
+      "roadmap": [
+        "KM-04",
+        "KM-05"
+      ],
+      "authority": "HSAR"
+    },
+    {
+      "phase": "OH-2 Execution & Isolation",
+      "roadmap": [
+        "KM-06",
+        "KM-07",
+        "KM-08"
+      ]
+    },
+    {
+      "phase": "OH-3 Deep Domain Pilot",
+      "roadmap": [
+        "KM-05",
+        "KM-11"
+      ],
+      "sequence": "KM-05 read-only before bounded KM-11"
+    },
+    {
+      "phase": "OH-4 Engineering Intelligence",
+      "roadmap": [
+        "KM-05",
+        "KM-09"
+      ]
+    },
+    {
+      "phase": "OH-5 Documentation & Cost",
+      "roadmap": [
+        "KM-09",
+        "KM-10"
+      ]
+    },
+    {
+      "phase": "OH-6 Cross-Domain Composition",
+      "roadmap": [
+        "KM-11",
+        "KM-13"
+      ],
+      "condition": "recipient-domain acceptance"
+    },
+    {
+      "phase": "OH-7 Continuous Evolution",
+      "roadmap": [
+        "KM-13"
+      ]
+    }
+  ]
 }

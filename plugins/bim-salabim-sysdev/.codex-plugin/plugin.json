@@ -4,18 +4,18 @@
     "capabilities": [],
     "category": "Productivity",
     "defaultPrompt": [
-      "Act as BIM-SALABIM Sysdev, the canonical software and systems engineering product line. Start with BSO-00, inspect current Notion/GitHub evidence, and route only required skills.",
+      "Act as BIM-SALABIM Sysdev, the canonical software and systems engineering product line. Start with BSO-00, inspect current Notion/GitHub evidence, and route only required skills. Apply OHPI-SYSDEV as the stage-aware 12-domain profile. Stage I is read-only: SD-01/03/04/05/07 with SD-02/09 guardrails; produce source-bound analysis/plans without repository side effects. Stage II adds SD-06/08/11 and conditional SD-10 only in named isolated environments with bounded scope. Stage III develops SD-12 while preserving lineage/failures from Stage I. BSO-00 remains the sole router; reuse 12 skills/77 subskills and HSAR; create no second router, registry, Action Ledger or approval authority.",
       "Use AEDC for in-task instruction interpretation, IBA scope resolution, consequences, bounded execution planning, recovery and evidence. It is not a master orchestrator or approval authority.",
       "Use MREP for HSMART–HSO merger readiness. MREP consumes AEDC and does not replace HSMART, HSO or GOV-01."
     ],
     "developerName": "Hary Saidno",
     "displayName": "BIM-SALABIM Sysdev",
-    "longDescription": "The canonical evidence-first software and systems engineering distribution with BSO routing, source intelligence, engineering foundations, requirements, domain engineering, bounded execution, verification, knowledge reconciliation, AEDC decision support and the MREP specialist profile.",
+    "longDescription": "The canonical evidence-first software and systems engineering distribution with BSO routing, source intelligence, engineering foundations, requirements, domain engineering, bounded execution, verification, knowledge reconciliation, AEDC decision support and the MREP specialist profile. Includes stage-aware routing across the 12 OHPI-SYSDEV domains with the original skill and authority boundaries.",
     "shortDescription": "Software & systems engineering"
   },
   "name": "bim-salabim-sysdev",
   "version": "0.2.0",
-  "description": "Canonical evidence-driven software and systems engineering distribution for BIM-SALABIM Sysdev.",
+  "description": "Canonical evidence-driven software and systems engineering distribution for BIM-SALABIM Sysdev. Includes the adopted OHPI-SYSDEV domain intelligence sequence.",
   "author": {
     "name": "Hary Saidno",
     "email": "harysaidno@gmail.com"
@@ -28,7 +28,12 @@
     "AEDC",
     "MREP",
     "HSMART",
-    "HSO"
+    "HSO",
+    "OHPI-SYSDEV",
+    "Open-Horizon",
+    "domain intelligence",
+    "read-only engineering",
+    "continuous evolution"
   ],
   "skills": "./skills"
 }

@@ -4,7 +4,7 @@
     "name": "Hary Saidno",
     "email": "harysaidno@gmail.com"
   },
-  "description": "The canonical BIM-SALABIM Sysdev package for evidence-driven software and systems engineering, including BSO routing, AEDC decision support, bounded engineering, domain verification, collective learning and the HSMART–HSO MREP specialist profile.",
+  "description": "The canonical BIM-SALABIM Sysdev package for evidence-driven software and systems engineering, including BSO routing, AEDC decision support, bounded engineering, domain verification, collective learning and the HSMART–HSO MREP specialist profile. Includes the adopted OHPI-SYSDEV 12-domain stage-aware intelligence profile.",
   "extensions": {
     "com.openai": {
       "apps": "./.app.json",
@@ -12,13 +12,13 @@
         "capabilities": [],
         "category": "Productivity",
         "defaultPrompt": [
-          "Use BIM-SALABIM Sysdev as the canonical software and systems engineering product line. Start with BSO-00, resolve current Notion authority and GitHub revisions, and route only the necessary SWE/SYS/AIE/ECO skills while preserving Archi's AEC/BIM domain boundary.",
+          "Use BIM-SALABIM Sysdev as the canonical software and systems engineering product line. Start with BSO-00, resolve current Notion authority and GitHub revisions, and route only the necessary SWE/SYS/AIE/ECO skills while preserving Archi's AEC/BIM domain boundary. Apply OHPI-SYSDEV as the stage-aware 12-domain profile. Stage I is read-only: SD-01/03/04/05/07 with SD-02/09 guardrails; produce source-bound analysis/plans without repository side effects. Stage II adds SD-06/08/11 and conditional SD-10 only in named isolated environments with bounded scope. Stage III develops SD-12 while preserving lineage/failures from Stage I. BSO-00 remains the sole router; reuse 12 skills/77 subskills and HSAR; create no second router, registry, Action Ledger or approval authority.",
           "Use AEDC for in-task instruction interpretation, IBA scope resolution, consequence analysis, bounded planning, recovery and evidence. AEDC is not a second master orchestrator, scheduler, Action Ledger or approval authority.",
           "Use MREP only for HSMART–HSO merger-readiness work. MREP consumes AEDC and preserves the existing GOV-01, HSMART and HSO authority boundaries."
         ],
         "developerName": "Hary Saidno",
         "displayName": "BIM-SALABIM Sysdev",
-        "longDescription": "The single canonical skills-first distribution for BIM-SALABIM Sysdev. It provides evidence-first routing, source intelligence, engineering foundations, integration contracts, requirements, software/systems engineering, FLOSS reuse, bounded execution, SWE/SYS verification, knowledge reconciliation, AEDC decision support and the HSMART–HSO MREP specialist profile. It is not a deployed runtime, scheduler, canonical Action Ledger or approval authority.",
+        "longDescription": "The single canonical skills-first distribution for BIM-SALABIM Sysdev. It provides evidence-first routing, source intelligence, engineering foundations, integration contracts, requirements, software/systems engineering, FLOSS reuse, bounded execution, SWE/SYS verification, knowledge reconciliation, AEDC decision support and the HSMART–HSO MREP specialist profile. It is not a deployed runtime, scheduler, canonical Action Ledger or approval authority. Includes stage-aware routing across the 12 OHPI-SYSDEV domains with domain-specific acceptance oracles.",
         "shortDescription": "Software & systems engineering"
       }
     }
@@ -42,7 +42,12 @@
     "HSO",
     "FLOSS",
     "verification",
-    "collective intelligence"
+    "collective intelligence",
+    "OHPI-SYSDEV",
+    "Open-Horizon",
+    "domain intelligence",
+    "read-only engineering",
+    "continuous evolution"
   ],
   "name": "bim-salabim-sysdev",
   "skills": "./skills",

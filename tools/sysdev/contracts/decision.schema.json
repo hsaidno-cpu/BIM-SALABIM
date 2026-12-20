@@ -104,5 +104,29 @@
       "type": "string",
       "format": "date-time"
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "human_decision_required": {
+            "const": true
+          }
+        },
+        "required": [
+          "human_decision_required"
+        ]
+      },
+      "then": {
+        "required": [
+          "authority_boundary"
+        ],
+        "properties": {
+          "authority_boundary": {
+            "const": "GOV-01"
+          }
+        }
+      }
+    }
+  ]
 }

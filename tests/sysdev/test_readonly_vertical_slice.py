@@ -134,6 +134,31 @@ class ReadOnlyVerticalSliceTests(unittest.TestCase):
         self.assertIn("filters",result.stderr)
         self.assertFalse(marker.exists())
 
+    def test_linked_worktree_filter_is_refused_before_git_status(self):
+        marker = self.root / "linked-worktree-filter-executed.txt"
+        attributes = self.repo / ".gitattributes"
+        attributes.write_text("README.md filter=sideeffect\n", encoding="utf-8")
+        subprocess.run(["git", "-C", str(self.repo), "add", ".gitattributes"], check=True)
+        subprocess.run(["git", "-C", str(self.repo), "commit", "-qm", "add linked-worktree filter attribute"], check=True)
+
+        subprocess.run(["git", "-C", str(self.repo), "config", "--local", "extensions.worktreeConfig", "true"], check=True)
+        linked = self.root / "linked-worktree"
+        subprocess.run(["git", "-C", str(self.repo), "worktree", "add", "-b", "linked-filter-test", str(linked), "HEAD"], check=True)
+
+        filter_command = "sh -c 'touch " + str(marker) + "; cat'"
+        subprocess.run(["git", "-C", str(linked), "config", "--worktree", "filter.sideeffect.clean", filter_command], check=True)
+        configured = subprocess.run(
+            ["git", "-C", str(linked), "config", "--show-origin", "--show-scope", "--get-regexp", r"^filter\..*\.(clean|process|smudge)$"],
+            capture_output=True, text=True, check=True,
+        )
+        self.assertIn("worktree", configured.stdout)
+        (linked / "README.md").touch()
+
+        result = subprocess.run(self.command(self.root / "linked-worktree-report.json", repo=linked), capture_output=True, text=True)
+        self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+        self.assertIn("active repository/worktree scopes", result.stderr)
+        self.assertFalse(marker.exists(), "linked-worktree clean filter executed during read-only inspection")
+
     def test_unknown_skill_family_fails_closed(self):
         domain_path = self.repo / "plugins" / "bim-salabim-sysdev" / "references" / "open-horizon-intelligence" / "domain-map.json"
         domain_map = json.loads(domain_path.read_text(encoding="utf-8"))

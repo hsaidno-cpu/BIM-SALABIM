@@ -13,10 +13,10 @@ def digest(data): return "sha256:"+hashlib.sha256(data).hexdigest()
 
 def git(repo,*args,allow_failure=False):
     env=os.environ.copy()
-    env.update({"GIT_OPTIONAL_LOCKS":"0","GIT_CONFIG_NOSYSTEM":"1","GIT_CONFIG_GLOBAL":os.devnull,"GIT_TERMINAL_PROMPT":"0","GIT_NO_REPLACE_OBJECTS":"1"})
+    env.update({"GIT_OPTIONAL_LOCKS":"0","GIT_CONFIG_NOSYSTEM":"1","GIT_CONFIG_GLOBAL":os.devnull,"GIT_TERMINAL_PROMPT":"0","GIT_NO_REPLACE_OBJECTS":"1","GIT_NO_LAZY_FETCH":"1"})
     for key in ("GIT_DIR","GIT_WORK_TREE","GIT_INDEX_FILE","GIT_OBJECT_DIRECTORY","GIT_ALTERNATE_OBJECT_DIRECTORIES","GIT_COMMON_DIR","GIT_CONFIG_PARAMETERS","GIT_CONFIG_COUNT"):
         env.pop(key,None)
-    result=subprocess.run(["git","-C",str(repo),"--no-optional-locks",*args],stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=env,check=False)
+    result=subprocess.run(["git","-C",str(repo),"--no-optional-locks","-c","core.fsmonitor=false","-c","core.untrackedCache=false",*args],stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=env,check=False)
     if result.returncode and not allow_failure:
         raise RuntimeError(result.stderr.decode("utf-8","replace").strip())
     return result.stdout

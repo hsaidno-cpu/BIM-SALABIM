@@ -36,3 +36,19 @@ Use the OHPI domain-map and stage-sequencing contract as declarative routing con
 Select the smallest sufficient domain set. Record stage, domain IDs and roles, existing skill families, rationale, exact source revision, outputs, domain oracles, environment, permission scope, evidence, unknowns and stop conditions. Compose existing skills only; do not create domain agents or another router. VER-08 owns verification discipline; SYN-09 reconciles lineage. A stage label is not permission.
 
 BSO-00 remains the sole SYSDEV router. AEDC-01 is an in-task decision capability, not a router, scheduler, Action Ledger, registry or approval authority.
+
+
+## KM-05 Stage-I execution protocol
+
+For repository analysis use the Stage-I set declared in \`references/open-horizon-intelligence/domain-map.json\`: primary SD-01/03/04/05/07 and guardrails SD-02/09.
+
+When a local Git checkout is available, \`tools/sysdev/readonly_vertical_slice.py\` is the deterministic reference route. It captures exact HEAD/tree, branch/ref, Git index, refs, tracked object inventory, worktree manifest, manifests/dependency declarations and evidence blobs. It returns selected domains, existing skill families, domain oracles, requirements, work package and verification plan.
+
+1. Require a clean checkout. If dirty/untracked state exists, preserve it and HOLD; never clean it to make a test pass.
+2. Run only the reference runner with \`python3 -B\`. Do not install dependencies into the target, run target builds/tests, create branches/commits/PRs, change remotes/settings or deploy.
+3. Report output must be outside the target repository.
+4. Verify HEAD/tree/refs/index/status and every non-\`.git\` worktree file digest are identical after analysis.
+5. Explicitly report \`host_invocation=NOT_VERIFIED\` unless the actual plugin host supplies its own invocation receipt.
+6. Route verification to VER-08 and lineage reconciliation to SYN-09.
+
+For remote connector-only inspection without a local checkout, use read-only GET/fetch requests pinned to one exact commit and compare the target ref/tree before and after. Do not claim a working-tree proof when no checkout was observed.

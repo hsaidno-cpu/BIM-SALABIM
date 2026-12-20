@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:bim-salabim:sysdev:0.1.0:authorization-reference",
+  "title": "Authorization Reference v0.1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "authorization_reference_id",
+    "action_id",
+    "authority",
+    "decision",
+    "originating_instruction_digest",
+    "target_repository",
+    "operation",
+    "base_sha",
+    "expected_head_sha",
+    "scope_digest",
+    "allowed_paths",
+    "excluded_paths",
+    "ci_evidence_digest",
+    "issued_at",
+    "expires_at",
+    "nonce",
+    "nonce_state"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": "0.1.0"
+    },
+    "authorization_reference_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "action_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authority": {
+      "const": "GOV-01"
+    },
+    "decision": {
+      "enum": [
+        "APPROVED",
+        "REJECTED",
+        "CONDITIONAL",
+        "EXPIRED",
+        "INVALIDATED"
+      ]
+    },
+    "originating_instruction_digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "target_repository": {
+      "type": "string",
+      "pattern": "^[^/\\s]+/[^/\\s]+$"
+    },
+    "operation": {
+      "enum": [
+        "WRITE",
+        "BUILD",
+        "TEST",
+        "MERGE",
+        "RELEASE",
+        "DEPLOY",
+        "CREDENTIAL_CHANGE",
+        "PERMISSION_CHANGE",
+        "RULESET_CHANGE",
+        "AUTONOMY_CHANGE",
+        "MIGRATION"
+      ]
+    },
+    "base_sha": {
+      "type": "string",
+      "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+    },
+    "expected_head_sha": {
+      "type": "string",
+      "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+    },
+    "scope_digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "allowed_paths": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "excluded_paths": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "ci_evidence_digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "issued_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "nonce": {
+      "type": "string",
+      "minLength": 16
+    },
+    "nonce_state": {
+      "enum": [
+        "UNUSED",
+        "CONSUMED",
+        "REVOKED",
+        "UNKNOWN"
+      ]
+    },
+    "approval_locator": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    }
+  }
+}

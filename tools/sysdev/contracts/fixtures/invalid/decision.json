@@ -1,0 +1,25 @@
+{
+  "contract_version": "0.1.0",
+  "decision_type": "ROUTING",
+  "context": "Select minimal Stage I domains.",
+  "options": [
+    {
+      "option_id": "OPT-CORE",
+      "description": "Stage I primary and guardrails.",
+      "reversible": true
+    }
+  ],
+  "selected_option_id": "OPT-CORE",
+  "rationale": "Task is repository read-only analysis.",
+  "source_ids": [
+    "SRC-GITHUB-MAIN"
+  ],
+  "evidence_ids": [
+    "EVD-SLICE-001"
+  ],
+  "decision_state": "PROPOSED",
+  "human_decision_required": false,
+  "authority_boundary": "NONE",
+  "authorization_reference_id": null,
+  "created_at": "2026-12-20T14:00:00Z"
+}

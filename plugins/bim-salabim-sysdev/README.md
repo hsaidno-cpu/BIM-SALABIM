@@ -73,3 +73,18 @@ OHPI-SYSDEV is now integrated into the canonical plugin as a stage-aware 12-doma
 - Domain acceptance definitions: [acceptance-matrix.md](references/open-horizon-intelligence/acceptance-matrix.md)
 
 The integration keeps BSO-00 as the sole master router, HSAR as capability registry, and the canonical inventory at 12 active skills / 77 subskills. It adds no domain agents, registry, Action Ledger, scheduler or approval authority. Plugin instructions and contracts are integrated in this branch; host/runtime invocation and operational domain capabilities remain NOT_VERIFIED until exact-environment evidence exists.
+
+
+## KM-04 typed contracts and KM-05 read-only proof
+
+The candidate KM-04 bundle under \`tools/sysdev/contracts/\` contains nine typed envelopes, JSON Schemas, valid/invalid fixtures, source-of-truth ownership mapping and a 12-domain acceptance-oracle matrix. The existing 27-field Execution Input Contract v1.0.0 is reused unchanged. HSO remains the canonical ecosystem Action Ledger owner when its accepted contract is available; no SYSDEV-local global ledger is introduced.
+
+The KM-05 reference runner is \`tools/sysdev/readonly_vertical_slice.py\`. It inspects an exact Git checkout, applies BSO-00's Stage-I route, inventories manifests and dependency declarations, prepares a bounded work package/evidence plan, then compares HEAD/tree/refs/index/status/worktree digests before and after. It fails closed on dirty checkouts and refuses report output inside the target repository.
+
+\`\`\`bash
+python3 -m pip install -r tools/sysdev/requirements-contracts.txt
+python3 tools/sysdev/validate_contracts.py
+python3 -B tools/sysdev/readonly_vertical_slice.py --repo . --repository-id owner/repo --instruction "Analyze the repository read-only."
+\`\`\`
+
+This is an executable reference implementation of the BSO-00 Stage-I routing contract, not proof of native plugin-host invocation. The report explicitly sets \`host_invocation=NOT_VERIFIED\`. It does not run target builds/tests, install dependencies in the target, change refs or write target files. Independent technical acceptance remains a separate gate.

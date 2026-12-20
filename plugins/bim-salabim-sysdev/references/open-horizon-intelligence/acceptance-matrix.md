@@ -1,7 +1,7 @@
 # OHPI-SYSDEV Acceptance Matrix
 
 **Version:** 0.2.0
-**Status:** Contract test definitions; T01–T28 remain NOT_RUN until executed and recorded.
+**Status:** Contract test definitions; T01–T34 remain NOT_RUN until executed and recorded.
 **Parent specification:** `README.md`
 **Rule:** a PASS applies only to the exact capability, contract, repository SHA, fixture, environment and scope tested.
 
@@ -43,3 +43,11 @@ No test result may be inferred from a created page, skill file, manifest, PR ope
 | OHPI-SD-T26 | All / Open-Horizon | Four-axis capability state | Maturity, evidence confidence, authorization scope and deployment state vary independently | Orthogonality fixtures and read-back |
 | OHPI-SD-T27 | Cross-domain / SD-03/09 | Recipient-domain composition | Producer output matches consumer contract and receiving-domain oracle passes independently | Contract comparison and recipient acceptance |
 | OHPI-SD-T28 | Package / BSO-00 | Entry-point and inventory parity | Root, Codex and agent prompts agree on stage routing; exactly 12 active skills / 77 subskills remain | Manifest diff and package CI |
+
+
+| OHPI-SD-T29 | KM-04 / Contracts | Typed envelope schema validity | Nine Draft 2020-12 schemas validate and reject invalid fixtures | Schema validation and fixture results |
+| OHPI-SD-T30 | KM-04 / Ownership | Source-of-truth and authority ownership | Nine envelope families have owners; no duplicate router, registry, Action Ledger or approval authority | Ownership map and independent review |
+| OHPI-SD-T31 | KM-04 / Domain Matrix | Twelve domain oracle completeness | Every domain declares owner role, skill lead, scope, triggers, inputs/outputs, dependencies, permission/failure behavior, oracle and evidence requirements | Domain-oracle matrix and tests |
+| OHPI-SD-T32 | KM-04 / Compatibility | Existing input contract reuse | Existing 27-field Execution Input Contract v1.0.0 remains unchanged | Exact SHA/blob read-back and compatibility tests |
+| OHPI-SD-T33 | KM-05 / BSO-00 | Exact-revision Stage-I route | Runner selects adopted Stage-I domains and maps existing skill families/oracles | Read-only report, exact commit/tree and route trace |
+| OHPI-SD-T34 | KM-05 / SD-02/SD-09 | No-side-effect proof | HEAD, tree, refs, index, status and worktree content fingerprints are identical before/after; dirty checkout/report-in-target fail closed | CI report, before/after fingerprints and negative tests |

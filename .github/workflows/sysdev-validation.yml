@@ -30,8 +30,32 @@ jobs:
     steps:
       - name: Checkout exact source revision
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+      - name: Install pinned JSON Schema validator
+        run: python3 -m pip install --disable-pip-version-check -r tools/sysdev/requirements-contracts.txt
       - name: Validate canonical package identity, active skills and legacy migration
         run: python3 tools/sysdev/validate_package.py
+      - name: Validate KM-04 typed contracts and OHPI domain acceptance matrix
+        run: python3 tools/sysdev/validate_contracts.py
+      - name: Execute KM-05 reference-routed read-only vertical slice
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          RUNNER_TEMP: ${{ runner.temp }}
+        run: |
+          python3 -B tools/sysdev/readonly_vertical_slice.py \
+            --repo . \
+            --repository-id "$GITHUB_REPOSITORY" \
+            --instruction "Analyze the canonical SYSDEV package, exact revision, architecture, interfaces and dependencies, then prepare a bounded plan without repository mutation." \
+            --requirement "Capture exact source revision, tracked tree, manifests, dependency declarations and evidence pointers." \
+            --requirement "Route Stage-I domains SD-01/03/04/05/07 with SD-02/09 guardrails and map them to existing skills/oracles." \
+            --requirement "Produce requirements, work package, acceptance criteria and evidence plan without writes or target builds/tests." \
+            --output "$RUNNER_TEMP/sysdev-readonly-slice.json"
+      - name: Validate KM-05 read-only run report
+        env:
+          RUNNER_TEMP: ${{ runner.temp }}
+        run: python3 tools/sysdev/validate_contracts.py --report "$RUNNER_TEMP/sysdev-readonly-slice.json"
       - name: Run Sysdev contract tests
         run: python3 -m unittest discover -s tests/sysdev -p "test_*.py" -v
       - name: Run SYSDEV package migration tests

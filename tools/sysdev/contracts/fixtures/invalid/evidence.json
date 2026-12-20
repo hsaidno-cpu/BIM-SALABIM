@@ -1,0 +1,44 @@
+{
+  "contract_version": "0.1.0",
+  "evidence_type": "READ_ONLY_SLICE",
+  "domain_ids": [
+    "OHPI-SD-01",
+    "OHPI-SD-04",
+    "OHPI-SD-07",
+    "OHPI-SD-02",
+    "OHPI-SD-09"
+  ],
+  "subject_ref": "https://github.com/hsaidno-cpu/BIM-SALABIM",
+  "source_revision": {
+    "repository": "hsaidno-cpu/BIM-SALABIM",
+    "ref": "main",
+    "commit_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "tree_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "oracle": "repository_state_unchanged",
+  "fixture_ref": "tests/sysdev/fixtures/read-only-repository",
+  "environment": "EXPLORATION",
+  "observed_at": "2026-12-20T14:00:00Z",
+  "result": "PASS",
+  "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+  "run_id": "CI-EXAMPLE-001",
+  "toolchain": [
+    "python3",
+    "git"
+  ],
+  "reviewer": {
+    "identity": null,
+    "role": "not assigned",
+    "independence": "NOT_REVIEWED"
+  },
+  "provenance": {
+    "producer": "readonly_vertical_slice.py",
+    "collected_by": "SYSDEV_VALIDATION",
+    "source_ids": [
+      "SRC-GITHUB-MAIN"
+    ]
+  },
+  "limitations": [
+    "Example fixture only."
+  ]
+}

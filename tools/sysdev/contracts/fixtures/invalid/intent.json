@@ -1,0 +1,55 @@
+{
+  "contract_version": "0.1.0",
+  "task_mode": "READ_ONLY",
+  "stage_id": "stage_1",
+  "objective": "Analyze the canonical SYSDEV repository without mutation.",
+  "originating_instruction": {
+    "originator": "GOV-01_USER_INSTRUCTION",
+    "received_at": "2026-12-20T14:00:00Z",
+    "instruction_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+  },
+  "target_domains": [
+    "OHPI-SD-01",
+    "OHPI-SD-03",
+    "OHPI-SD-04",
+    "OHPI-SD-05",
+    "OHPI-SD-07",
+    "OHPI-SD-02",
+    "OHPI-SD-09"
+  ],
+  "scope": {
+    "included": [
+      "repository inventory"
+    ],
+    "excluded": [
+      "repository writes"
+    ]
+  },
+  "constraints": [
+    "No side effects"
+  ],
+  "assumptions": [],
+  "unknowns": [
+    "Host invocation is unverified."
+  ],
+  "expected_outcomes": [
+    "analysis",
+    "plan"
+  ],
+  "source_refs": [
+    "SRC-GITHUB-MAIN"
+  ],
+  "acceptance_criteria": [
+    {
+      "criterion_id": "AC-01",
+      "statement": "Exact SHA captured.",
+      "oracle": "repository_state_unchanged"
+    }
+  ],
+  "stop_conditions": [
+    "Ambiguous source"
+  ],
+  "created_at": "2026-12-20T14:00:00Z",
+  "data_classification": "PUBLIC",
+  "risk_class": "LOW"
+}

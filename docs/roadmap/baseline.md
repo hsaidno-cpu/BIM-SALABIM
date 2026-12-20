@@ -4,9 +4,12 @@
 
 Source: [BIM-SALABIM Master Roadmap, Work Packages & Milestone Gates v0.1](https://app.notion.com/p/42c99868397f81d8bbe0d822aa749d8a).
 
-Roadmap revision: **FBIM-RM-0.1.0-DRAFT**  
-Approval: **SCOPE-SPECIFIC GOV-01 AUTHORIZATION RECORDED 2026-12-18 FOR PBPD/BPPE WORK PACKAGE; ARCHI P0.3/P0.4 DIRECTIONS CAPTURED 2026-12-20; OVERALL ROADMAP DRAFT / NOT FROZEN**  
-Schedule: **not committed**  
+Roadmap revision: **FBIM-RM-0.1.0-DRAFT**
+
+Approval: **SCOPE-SPECIFIC GOV-01 AUTHORIZATION RECORDED 2026-12-18 FOR PBPD/BPPE WORK PACKAGE; ARCHI P0.3/P0.4 DIRECTIONS CAPTURED 2026-12-20; OVERALL ROADMAP DRAFT / NOT FROZEN**
+
+Schedule: **not committed**
+
 Delivery Register: **32 active records; last confirmed read-back was 2026-12-17. Reconcile before using this count as current.**
 
 This file is a traceable snapshot of the proposed phase structure. GOV-01 explicitly authorized the PBPD/BPPE work-package scope on 2026-12-18 and provided the ARCHI P0.3/P0.4 direction on 2026-12-20. Those directions do not freeze the entire roadmap. Product-wide P0 evidence gates and other phase work remain distinct.

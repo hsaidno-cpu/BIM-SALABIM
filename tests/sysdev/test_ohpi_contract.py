@@ -107,12 +107,12 @@ class OHPIPluginContractTests(unittest.TestCase):
         self.assertTrue(any("ohpi-sysdev" in p.lower() for p in codex["interface"]["defaultPrompt"]))
         self.assertIn("OHPI-SYSDEV",agent)
 
-    def test_machine_schema_and_t01_to_t28_definitions_are_present(self):
+    def test_machine_schema_and_t01_to_t34_definitions_are_present(self):
         self.assertEqual(self.map["$schema"],"./domain-contract.schema.json")
         self.assertEqual(self.schema["$schema"],"https://json-schema.org/draft/2020-12/schema")
         ids = set(re.findall(r"(?m)^\| (OHPI-SD-T\d{2}) \|",self.matrix))
-        self.assertEqual(ids,{f"OHPI-SD-T{i:02d}" for i in range(1,29)})
-        self.assertIn("T01–T28 remain NOT_RUN",self.matrix)
+        self.assertEqual(ids,{f"OHPI-SD-T{i:02d}" for i in range(1,35)})
+        self.assertIn("T01–T34 remain NOT_RUN",self.matrix)
 
 
 if __name__ == "__main__":

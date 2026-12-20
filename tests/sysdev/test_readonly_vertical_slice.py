@@ -77,6 +77,19 @@ class ReadOnlyVerticalSliceTests(unittest.TestCase):
         self.assertTrue(all(row["source_evidence_ids"] for row in report["requirements"]))
         self.assertTrue(any(row["manifest_path"] == "requirements-dev.txt" for row in report["analysis"]["dependency_inventory"]))
 
+    def test_report_validator_rejects_unresolved_source_evidence(self):
+        result = subprocess.run(self.command(self.report), capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        validator = ROOT / "tools" / "sysdev" / "validate_contracts.py"
+        valid = subprocess.run([sys.executable, "-B", str(validator), "--report", str(self.report)], capture_output=True, text=True)
+        self.assertEqual(valid.returncode, 0, valid.stdout + valid.stderr)
+        report = json.loads(self.report.read_text(encoding="utf-8"))
+        report["requirements"][0]["source_evidence_ids"] = ["EVD-UNKNOWN"]
+        self.report.write_text(json.dumps(report), encoding="utf-8")
+        invalid = subprocess.run([sys.executable, "-B", str(validator), "--report", str(self.report)], capture_output=True, text=True)
+        self.assertNotEqual(invalid.returncode, 0)
+        self.assertIn("unresolved source evidence IDs", invalid.stdout + invalid.stderr)
+
     def test_output_inside_target_is_rejected(self):
         target = self.repo / "forbidden-report.json"
         result = subprocess.run(self.command(target), capture_output=True, text=True)

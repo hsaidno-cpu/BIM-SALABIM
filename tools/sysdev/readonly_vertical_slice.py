@@ -65,7 +65,7 @@ def snapshot(repo):
     # Validate active configuration first. git() isolates system/global config;
     # --show-scope exposes linked-worktree config.worktree when enabled.
     git(repo,"config","--show-scope","--list")
-    filter_config=git(repo,"config","--show-origin","--show-scope","--regexp-ignore-case","--get-regexp",r"^filter\..*\.(clean|process|smudge)$",allow_failure=True)
+    filter_config=git(repo,"config","--show-origin","--show-scope","--get-regexp",r"^filter\..*\.(clean|process|smudge)$",allow_failure=True)
     if filter_config.strip():
         raise RuntimeError("executable Git clean/process/smudge filters are configured in active repository/worktree scopes; read-only inspection refuses to invoke them")
     worktree_root=Path(git(repo,"rev-parse","--show-toplevel").decode().strip()).resolve()

@@ -13,7 +13,9 @@ def digest(data): return "sha256:"+hashlib.sha256(data).hexdigest()
 
 def git(repo,*args,allow_failure=False):
     env=os.environ.copy()
-    env.update({"GIT_OPTIONAL_LOCKS":"0","GIT_CONFIG_NOSYSTEM":"1","GIT_TERMINAL_PROMPT":"0","GIT_NO_REPLACE_OBJECTS":"1"})
+    env.update({"GIT_OPTIONAL_LOCKS":"0","GIT_CONFIG_NOSYSTEM":"1","GIT_CONFIG_GLOBAL":os.devnull,"GIT_TERMINAL_PROMPT":"0","GIT_NO_REPLACE_OBJECTS":"1"})
+    for key in ("GIT_DIR","GIT_WORK_TREE","GIT_INDEX_FILE","GIT_OBJECT_DIRECTORY","GIT_ALTERNATE_OBJECT_DIRECTORIES","GIT_COMMON_DIR","GIT_CONFIG_PARAMETERS","GIT_CONFIG_COUNT"):
+        env.pop(key,None)
     result=subprocess.run(["git","-C",str(repo),"--no-optional-locks",*args],stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=env,check=False)
     if result.returncode and not allow_failure:
         raise RuntimeError(result.stderr.decode("utf-8","replace").strip())
@@ -25,7 +27,6 @@ def worktree_digest(repo):
         current=Path(current); keep=[]
         for name in sorted(dirs):
             path=current/name
-            if path==repo/".git": continue
             st=path.lstat()
             if stat.S_ISLNK(st.st_mode):
                 records.append({"path":path.relative_to(repo).as_posix(),"kind":"symlink_dir","target":os.readlink(path),"mode":stat.S_IMODE(st.st_mode)})
@@ -53,10 +54,18 @@ def snapshot(repo):
     index_name=git(repo,"rev-parse","--git-path","index").decode().strip()
     index_path=Path(index_name)
     if not index_path.is_absolute(): index_path=(repo/index_path).resolve()
+    git_dir=Path(git(repo,"rev-parse","--absolute-git-dir").decode().strip()).resolve()
+    common_raw=git(repo,"rev-parse","--git-common-dir").decode().strip()
+    common_dir=Path(common_raw)
+    if not common_dir.is_absolute():
+        common_dir=(repo/common_dir).resolve()
+    admin_paths=sorted({git_dir,common_dir},key=lambda item:str(item))
+    admin_rows=[{"path":str(item),"manifest_digest":worktree_digest(item)} for item in admin_paths]
+    admin_digest=digest(json.dumps(admin_rows,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode())
     return {"head_sha":head,"tree_sha":tree,"branch":branch,"status_digest":digest(status),"status_clean":not bool(status),
             "index_entries_digest":digest(index),"refs_digest":digest(refs),
             "index_digest":digest(index_path.read_bytes()) if index_path.is_file() else None,
-            "worktree_manifest_digest":worktree_digest(repo)}
+            "worktree_manifest_digest":worktree_digest(repo),"git_admin_manifest_digest":admin_digest}
 
 def objects_at_head(repo):
     objects={}

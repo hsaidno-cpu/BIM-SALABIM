@@ -57,7 +57,46 @@
       ]
     },
     "revision": {
-      "type": "object"
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "revision_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commit_sha": {
+          "type": "string",
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+        },
+        "tree_sha": {
+          "type": "string",
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+        },
+        "blob_sha": {
+          "type": "string",
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+        },
+        "page_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "last_edited_time": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "etag": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
     },
     "retrieved_at": {
       "type": "string",
@@ -118,5 +157,31 @@
       },
       "uniqueItems": true
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "source_system": {
+            "enum": [
+              "GITHUB",
+              "LOCAL_REPOSITORY"
+            ]
+          }
+        },
+        "required": [
+          "source_system"
+        ]
+      },
+      "then": {
+        "properties": {
+          "revision": {
+            "required": [
+              "commit_sha"
+            ]
+          }
+        }
+      }
+    }
+  ]
 }

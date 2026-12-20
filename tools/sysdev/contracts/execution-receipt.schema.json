@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:bim-salabim:sysdev:0.1.0:execution-receipt",
+  "title": "Execution Receipt v0.1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "receipt_id",
+    "receipt_kind",
+    "target_repository",
+    "operation",
+    "source_revision",
+    "scope_digest",
+    "environment",
+    "started_at",
+    "finished_at",
+    "attempt",
+    "result",
+    "side_effects",
+    "evidence_ids"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": "0.1.0"
+    },
+    "receipt_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "receipt_kind": {
+      "enum": [
+        "READ_ONLY_ANALYSIS",
+        "VALIDATION_RUN",
+        "GOVERNED_EXECUTION",
+        "RECOVERY_RUN"
+      ]
+    },
+    "action_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "authorization_reference_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "target_repository": {
+      "type": "string",
+      "pattern": "^[^/\\s]+/[^/\\s]+$"
+    },
+    "operation": {
+      "enum": [
+        "READ",
+        "ANALYZE",
+        "BUILD",
+        "TEST",
+        "WRITE",
+        "MERGE",
+        "RELEASE",
+        "DEPLOY",
+        "MIGRATE",
+        "RESTORE"
+      ]
+    },
+    "source_revision": {
+      "type": "object"
+    },
+    "scope_digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "environment": {
+      "enum": [
+        "EXPLORATION",
+        "VALIDATION",
+        "PRODUCTION"
+      ]
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "finished_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "result": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "PARTIAL_PASS",
+        "BLOCKED",
+        "NOT_RUN"
+      ]
+    },
+    "side_effects": {
+      "type": "object"
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "stdout_digest": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "stderr_digest": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "executor": {
+      "type": "string",
+      "minLength": 1
+    },
+    "runtime_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "enum": [
+              "BUILD",
+              "TEST",
+              "WRITE",
+              "MERGE",
+              "RELEASE",
+              "DEPLOY",
+              "MIGRATE",
+              "RESTORE"
+            ]
+          }
+        },
+        "required": [
+          "operation"
+        ]
+      },
+      "then": {
+        "required": [
+          "authorization_reference_id"
+        ]
+      }
+    }
+  ]
+}

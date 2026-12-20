@@ -1,0 +1,67 @@
+# SPDX-License-Identifier: Apache-2.0
+"""KM-04 typed contract and OHPI domain acceptance mapping tests."""
+import json
+import unittest
+from pathlib import Path
+from jsonschema import Draft202012Validator,FormatChecker
+
+ROOT=Path(__file__).resolve().parents[2]
+CONTRACTS=ROOT/"tools"/"sysdev"/"contracts"
+OHPI=ROOT/"plugins"/"bim-salabim-sysdev"/"references"/"open-horizon-intelligence"
+NAMES=("intent","source","requirement","work-package","decision","authorization-reference","execution-receipt","evidence","lifecycle-state")
+EXPECTED={f"OHPI-SD-{i:02d}" for i in range(1,13)}
+
+def read(path): return json.loads(path.read_text(encoding="utf-8"))
+
+class KM04ContractTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.index=read(CONTRACTS/"contract-index.json")
+        cls.ownership=read(CONTRACTS/"ownership-map.json")
+        cls.matrix=read(CONTRACTS/"domain-oracle-matrix.json")
+        cls.map=read(OHPI/"domain-map.json")
+    def test_nine_schemas_are_valid_and_indexed(self):
+        self.assertEqual(len(self.index["contracts"]),9)
+        for name in NAMES:
+            schema=read(CONTRACTS/f"{name}.schema.json")
+            Draft202012Validator.check_schema(schema)
+            self.assertIn("contract_version",schema["required"])
+    def test_positive_and_negative_fixtures_cover_every_envelope(self):
+        for name in NAMES:
+            validator=Draft202012Validator(read(CONTRACTS/f"{name}.schema.json"),format_checker=FormatChecker())
+            self.assertEqual(list(validator.iter_errors(read(CONTRACTS/"fixtures"/"valid"/f"{name}.json"))),[],name)
+            self.assertTrue(list(validator.iter_errors(read(CONTRACTS/"fixtures"/"invalid"/f"{name}.json"))),name)
+    def test_domain_oracle_matrix_covers_exactly_twelve_profiles(self):
+        rows={x["domain_id"]:x for x in self.matrix["domains"]}
+        canonical={x["id"]:x for x in self.map["domains"]}
+        self.assertEqual(set(rows),EXPECTED)
+        self.assertEqual(set(canonical),EXPECTED)
+        for did,row in rows.items():
+            self.assertEqual(row["acceptance_oracle"],canonical[did]["oracle"])
+            for field in ("owner_role","lead_skill_family","skill_families","supported_scope","activation_triggers","inputs","outputs","dependencies","permission_boundary","failure_behavior","acceptance_criteria","evidence_requirements"):
+                self.assertTrue(row.get(field),(did,field))
+    def test_stage_sequence_guardrails_are_preserved(self):
+        stages=self.map["sequencing_baseline"]["stages"]
+        self.assertEqual(set(stages[0]["primary_domains"]),{"OHPI-SD-01","OHPI-SD-03","OHPI-SD-04","OHPI-SD-05","OHPI-SD-07"})
+        self.assertEqual(set(stages[0]["guardrail_domains"]),{"OHPI-SD-02","OHPI-SD-09"})
+        self.assertEqual(set(stages[1]["primary_domains"]),{"OHPI-SD-06","OHPI-SD-08","OHPI-SD-11"})
+        self.assertIn("OHPI-SD-10",stages[1]["conditional_domains"])
+        self.assertEqual(set(stages[2]["primary_domains"]),{"OHPI-SD-12"})
+    def test_authority_and_ledger_ownership_are_not_duplicated(self):
+        records={x["contract"]:x for x in self.ownership["record_ownership"]}
+        self.assertEqual(set(records),{"Intent","Source","Requirement","WorkPackage","Decision","AuthorizationReference","ExecutionReceipt","Evidence","LifecycleState"})
+        self.assertIn("HSO when accepted",records["ExecutionReceipt"]["execution_ledger_owner"])
+        self.assertIn("no local",records["ExecutionReceipt"]["execution_ledger_owner"])
+        authorities={x["concern"]:x["owner"] for x in self.ownership["authorities"]}
+        self.assertEqual(authorities["human_approval_authority"],"GOV-01")
+        self.assertEqual(authorities["product_local_routing"],"BSO-00")
+        self.assertEqual(authorities["capability_identity_and_lifecycle_registry"],"HSAR")
+    def test_existing_27_field_input_contract_is_unchanged(self):
+        legacy=read(ROOT/"docs"/"contracts"/"execution-input-contract.json")
+        self.assertEqual(legacy["schema_version"],"1.0.0")
+        self.assertEqual(len(legacy["contracts"]),27)
+    def test_four_lifecycle_axes_remain_orthogonal(self):
+        required=set(read(CONTRACTS/"lifecycle-state.schema.json")["required"])
+        self.assertTrue({"development_maturity","evidence_confidence","authorization_scope","deployment_state"}.issubset(required))
+
+if __name__=="__main__": unittest.main()

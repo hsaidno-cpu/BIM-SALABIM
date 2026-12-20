@@ -1,0 +1,27 @@
+{
+  "contract_version": "0.1.0",
+  "source_id": "SRC-GITHUB-MAIN",
+  "source_system": "GITHUB",
+  "object_type": "repository",
+  "canonical_locator": "https://github.com/hsaidno-cpu/BIM-SALABIM",
+  "authority_class": "CANONICAL",
+  "revision": {
+    "revision_id": "main@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "ref": "main",
+    "commit_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "blob_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "retrieved_at": "2026-12-20T14:00:00Z",
+  "content_digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+  "access_state": "READABLE",
+  "pagination_state": "COMPLETE",
+  "pagination": {
+    "page_count": 1,
+    "has_more": false,
+    "next_cursor": null
+  },
+  "data_classification": "PUBLIC",
+  "rights_status": "CLEARED",
+  "parent_source_ids": [],
+  "limitations": []
+}

@@ -1,0 +1,32 @@
+{
+  "contract_version": "0.1.0",
+  "requirement_id": "REQ-SYSDEV-KM05-001",
+  "statement": "Read-only analysis must not mutate the repository.",
+  "requirement_class": "ACCEPTANCE",
+  "priority": "P0",
+  "domain_ids": [
+    "OHPI-SD-04",
+    "OHPI-SD-02",
+    "OHPI-SD-09"
+  ],
+  "source_ids": [
+    "SRC-GITHUB-MAIN"
+  ],
+  "owner_role": "SYSDEV_VERIFICATION",
+  "rationale": "No-side-effect is mandatory.",
+  "dependencies": [],
+  "invalidation_triggers": [
+    "Source SHA changes"
+  ],
+  "acceptance_criteria": [
+    {
+      "criterion_id": "AC-RO-01",
+      "statement": "Before and after state are identical.",
+      "observable": "State fingerprints match."
+    }
+  ],
+  "oracle": "repository_state_unchanged",
+  "verification_method": "Compare HEAD/tree/status/worktree manifest.",
+  "fixture_refs": [],
+  "lifecycle_state": "READY_FOR_TEST"
+}

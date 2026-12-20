@@ -1,0 +1,70 @@
+{
+  "contract_version": "0.1.0",
+  "work_package_id": "WP-SYS-KM05-001",
+  "intent_id": "INT-SYSDEV-KM04-001",
+  "objective": "Prove instruction-to-plan read-only repository analysis.",
+  "stage_id": "stage_1",
+  "requirement_ids": [
+    "REQ-SYSDEV-KM05-001"
+  ],
+  "domain_ids": [
+    "OHPI-SD-01",
+    "OHPI-SD-03",
+    "OHPI-SD-04",
+    "OHPI-SD-05",
+    "OHPI-SD-07",
+    "OHPI-SD-02",
+    "OHPI-SD-09"
+  ],
+  "skill_families": [
+    "BSO-00",
+    "SRC-01",
+    "ENG-02",
+    "CTR-03",
+    "REQ-04",
+    "SYSDEV-05",
+    "VER-08",
+    "SYN-09"
+  ],
+  "target": {
+    "system": "BIM-SALABIM",
+    "repository": "https://github.com/hsaidno-cpu/BIM-SALABIM",
+    "ref": "main",
+    "base_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "scope": {
+    "included": [
+      "static inspection"
+    ],
+    "excluded": [
+      "writes"
+    ],
+    "scope_digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+  },
+  "dependencies": [],
+  "environment": "EXPLORATION",
+  "permission_profile": "READ_ONLY",
+  "risk_class": "LOW",
+  "deliverables": [
+    "analysis report",
+    "plan"
+  ],
+  "acceptance_criteria": [
+    "exact SHA",
+    "unchanged state"
+  ],
+  "stop_conditions": [
+    "source denied"
+  ],
+  "recovery_plan": {
+    "strategy": "No writes; retry from exact fresh source.",
+    "recovery_owner": "BSO-00",
+    "data_preservation": "Keep evidence and lineage."
+  },
+  "evidence_plan": [
+    "HEAD",
+    "tree",
+    "fingerprint"
+  ],
+  "status": "READY"
+}

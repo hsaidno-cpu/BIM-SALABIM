@@ -1,0 +1,73 @@
+{
+  "contract_version": "0.1.0",
+  "status": "CANDIDATE_PENDING_INDEPENDENT_TECHNICAL_REVIEW",
+  "schema_dialect": "https://json-schema.org/draft/2020-12/schema",
+  "canonical_package": {
+    "name": "bim-salabim-sysdev",
+    "version": "0.2.0"
+  },
+  "contracts": [
+    {
+      "name": "intent",
+      "path": "tools/sysdev/contracts/intent.schema.json",
+      "purpose": "Versioned typed engineering envelope.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "source",
+      "path": "tools/sysdev/contracts/source.schema.json",
+      "purpose": "Versioned typed engineering envelope.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "requirement",
+      "path": "tools/sysdev/contracts/requirement.schema.json",
+      "purpose": "Versioned typed engineering envelope.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "work-package",
+      "path": "tools/sysdev/contracts/work-package.schema.json",
+      "purpose": "Versioned typed engineering envelope.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "decision",
+      "path": "tools/sysdev/contracts/decision.schema.json",
+      "purpose": "Versioned typed engineering envelope.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "authorization-reference",
+      "path": "tools/sysdev/contracts/authorization-reference.schema.json",
+      "purpose": "Versioned typed engineering envelope.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "execution-receipt",
+      "path": "tools/sysdev/contracts/execution-receipt.schema.json",
+      "purpose": "Versioned typed engineering envelope.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "evidence",
+      "path": "tools/sysdev/contracts/evidence.schema.json",
+      "purpose": "Versioned typed engineering envelope.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "lifecycle-state",
+      "path": "tools/sysdev/contracts/lifecycle-state.schema.json",
+      "purpose": "Versioned typed engineering envelope.",
+      "version": "0.1.0"
+    }
+  ],
+  "compatibility_policy": "tools/sysdev/contracts/compatibility-policy.md",
+  "ownership_map": "tools/sysdev/contracts/ownership-map.json",
+  "domain_oracle_matrix": "tools/sysdev/contracts/domain-oracle-matrix.json",
+  "existing_input_contract": {
+    "path": "docs/contracts/execution-input-contract.json",
+    "version": "1.0.0",
+    "record_count": 27
+  }
+}

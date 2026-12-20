@@ -1,0 +1,35 @@
+{
+  "contract_version": "0.1.0",
+  "receipt_id": "RCP-SYSDEV-RO-001",
+  "receipt_kind": "READ_ONLY_ANALYSIS",
+  "action_id": null,
+  "authorization_reference_id": null,
+  "target_repository": "hsaidno-cpu/BIM-SALABIM",
+  "operation": "READ",
+  "source_revision": {
+    "ref": "main",
+    "commit_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "tree_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "scope_digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+  "environment": "EXPLORATION",
+  "started_at": "2026-12-20T14:00:00Z",
+  "finished_at": "2026-12-20T14:00:01Z",
+  "attempt": 1,
+  "result": "PASS",
+  "side_effects": {
+    "attempted": false,
+    "observed": [],
+    "repository_unchanged": true
+  },
+  "evidence_ids": [
+    "EVD-SLICE-001"
+  ],
+  "stdout_digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+  "stderr_digest": null,
+  "executor": "readonly_vertical_slice.py",
+  "runtime_version": "python3",
+  "limitations": [
+    "Host invocation unverified."
+  ]
+}

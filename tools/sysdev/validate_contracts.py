@@ -78,8 +78,18 @@ def validate(report_path=None):
         execution = report.get("execution", {})
         if execution.get("state_before") != execution.get("state_after"):
             errors.append("read-only report before/after repository state differs")
+        evidence_rows = report.get("analysis", {}).get("evidence_pointers", [])
+        evidence_by_id = {row.get("evidence_id"): row for row in evidence_rows if row.get("evidence_id")}
         if not report.get("requirements") or any(not row.get("source_evidence_ids") for row in report["requirements"]):
             errors.append("each requirement must bind to source revision evidence")
+        for requirement in report.get("requirements", []):
+            missing_ids = set(requirement.get("source_evidence_ids", [])) - set(evidence_by_id)
+            if missing_ids:
+                errors.append(f"{requirement.get('requirement_id')}: unresolved source evidence IDs {sorted(missing_ids)}")
+        revision_evidence = evidence_by_id.get("EVD-SOURCE-REVISION")
+        source = report.get("source", {})
+        if not revision_evidence or revision_evidence.get("commit_sha") != source.get("commit_sha") or revision_evidence.get("tree_sha") != source.get("tree_sha"):
+            errors.append("source revision evidence does not bind to the report commit/tree SHA")
         if report.get("analysis", {}).get("analysis_boundary", {}).get("level") != "STRUCTURAL_INVENTORY_ONLY":
             errors.append("read-only runner must disclose its structural-inventory analysis boundary")
     return errors

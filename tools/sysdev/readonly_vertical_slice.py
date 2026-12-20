@@ -67,7 +67,7 @@ def snapshot(repo):
         raise RuntimeError("executable Git filters are configured; read-only inspection refuses to invoke them")
     worktree_root=Path(git(repo,"rev-parse","--show-toplevel").decode().strip()).resolve()
     head=git(repo,"rev-parse","--verify","HEAD").decode().strip()
-    tree=git(repo,"rev-parse","--verify","HEAD^{tree}").decode().strip()
+    tree=git(repo,"rev-parse","--verify",f"{head}^{{tree}}").decode().strip()
     branch=git(repo,"symbolic-ref","--short","-q","HEAD",allow_failure=True).decode().strip() or None
     status=git(repo,"status","--porcelain=v1","--untracked-files=all","-z")
     index=git(repo,"ls-files","--stage","-z")

@@ -34,7 +34,7 @@ def validate(report_path=None):
             errors.append(f"positive fixture {name} rejected")
         if not list(validator.iter_errors(negative)):
             errors.append(f"negative fixture {name} unexpectedly validates")
-    domain_map_schema = read(CONTRACTS / "domain-contract.schema.json")
+    domain_map_schema = read(OHPI / "domain-contract.schema.json")
     Draft202012Validator.check_schema(domain_map_schema)
     domain_map_errors = list(Draft202012Validator(domain_map_schema, format_checker=FormatChecker()).iter_errors(domain_map))
     if domain_map_errors:
@@ -75,6 +75,13 @@ def validate(report_path=None):
             errors.append("read-only report did not prove unchanged repository state")
         if report.get("route",{}).get("host_invocation")!="NOT_VERIFIED":
             errors.append("reference runner must not claim native host invocation")
+        execution = report.get("execution", {})
+        if execution.get("state_before") != execution.get("state_after"):
+            errors.append("read-only report before/after repository state differs")
+        if not report.get("requirements") or any(not row.get("source_evidence_ids") for row in report["requirements"]):
+            errors.append("each requirement must bind to source revision evidence")
+        if report.get("analysis", {}).get("analysis_boundary", {}).get("level") != "STRUCTURAL_INVENTORY_ONLY":
+            errors.append("read-only runner must disclose its structural-inventory analysis boundary")
     return errors
 
 if __name__=="__main__":

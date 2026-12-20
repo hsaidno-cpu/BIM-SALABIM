@@ -8,6 +8,9 @@ This directory contains the Git-backed engineering reference derived from the cu
 | [Roadmap](roadmap/baseline.md) | P0–P7 phases, dependencies, stop gates |
 | [WT-01 workflow](workflows/WT-01.md) | End-to-end project lifecycle |
 | [Architecture](architecture/status-baseline.md) | Status and lineage of proposed architecture workstreams |
+| [ARCHI Technology Stack ADR](adr/ADR-ARCHI-001-TECHNOLOGY-STACK-BENCHMARK-BASELINE.md) | Preferred Rust/shared-core, Slint desktop, React web, persistence and geometry benchmark baseline |
+| [ARCHI Native BIM Domain Model](architecture/bim-domain-model-v0.1.md) | Native semantic model, identity, relationships, units, coordinates, geometry and IFC-loss boundaries |
+| [Native BIM Domain Contracts](contracts/bim-domain/README.md) | Machine-readable project-model schema and semantic validation tests |
 | [Canonical SYSDEV Package Architecture](orchestrator/sysdev-plugin-architecture.md) | Canonical 12-skill / 77-subskill SYSDEV package and identity migration |
 | [SYSDEV Package Identity ADR](adr/ADR-SYSDEV-001-CANONICAL-PACKAGE-IDENTITY.md) | Decision, compatibility, release path and legacy package disposition |
 | [Adaptive Cross-Synch ARCHI ↔ SYSDEV](architecture/adaptive-cross-synch-archi-sysdev.md) | Reciprocal pattern transfers, shared learning contract and recipient-domain validation |

@@ -1,11 +1,14 @@
 # SPDX-License-Identifier: Apache-2.0
 """KM-04 typed contract and OHPI domain acceptance mapping tests."""
 import json
+import sys
 import unittest
 from pathlib import Path
 from jsonschema import Draft202012Validator,FormatChecker
 
 ROOT=Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(ROOT/"tools"/"sysdev"))
+from validate_contracts import validate_authorization_binding
 CONTRACTS=ROOT/"tools"/"sysdev"/"contracts"
 OHPI=ROOT/"plugins"/"bim-salabim-sysdev"/"references"/"open-horizon-intelligence"
 NAMES=("intent","source","requirement","work-package","decision","authorization-reference","execution-receipt","evidence","lifecycle-state")
@@ -116,5 +119,62 @@ class KM04ContractTests(unittest.TestCase):
     def test_four_lifecycle_axes_remain_orthogonal(self):
         required=set(read(CONTRACTS/"lifecycle-state.schema.json")["required"])
         self.assertTrue({"development_maturity","evidence_confidence","authorization_scope","deployment_state"}.issubset(required))
+
+    def test_write_receipt_requires_action_id_and_base_sha(self):
+        schema=read(CONTRACTS/"execution-receipt.schema.json")
+        instance=read(CONTRACTS/"fixtures"/"valid"/"execution-receipt.json")
+        instance["operation"]="WRITE"
+        instance["authorization_reference_id"]="AUTH-SYSDEV-WRITE-001"
+        instance["base_sha"]="a"*64
+        instance["action_id"]=None
+        self.assertTrue(list(Draft202012Validator(schema,format_checker=FormatChecker()).iter_errors(instance)))
+        instance["action_id"]="ACT-SYSDEV-WRITE-001"
+        instance.pop("base_sha")
+        self.assertTrue(list(Draft202012Validator(schema,format_checker=FormatChecker()).iter_errors(instance)))
+        instance["base_sha"]="a"*64
+        self.assertEqual(list(Draft202012Validator(schema,format_checker=FormatChecker()).iter_errors(instance)),[])
+
+    def test_independent_review_requires_identified_reviewer(self):
+        schema=read(CONTRACTS/"evidence.schema.json")
+        evidence=read(CONTRACTS/"fixtures"/"valid"/"evidence.json")
+        evidence["reviewer"]["independence"]="INDEPENDENT"
+        evidence["reviewer"]["identity"]=None
+        self.assertTrue(list(Draft202012Validator(schema,format_checker=FormatChecker()).iter_errors(evidence)))
+
+        evidence["evidence_type"]="INDEPENDENT_REVIEW"
+        evidence["reviewer"]["identity"]="reviewer@example.invalid"
+        evidence["reviewer"]["independence"]="NOT_REVIEWED"
+        self.assertTrue(list(Draft202012Validator(schema,format_checker=FormatChecker()).iter_errors(evidence)))
+
+        evidence["reviewer"]["independence"]="INDEPENDENT"
+        self.assertEqual(list(Draft202012Validator(schema,format_checker=FormatChecker()).iter_errors(evidence)),[])
+
+    def test_cross_envelope_authorization_binding_rejects_tampering(self):
+        pair=read(CONTRACTS/"fixtures"/"valid"/"write-authorization-binding.json")
+        self.assertEqual(validate_authorization_binding(
+            pair["execution_receipt"],pair["authorization_reference"],[pair["ci_evidence"]]
+        ),[])
+
+        mutations=(
+            ("action_id",lambda p:p["execution_receipt"].update(action_id="ACT-OTHER")),
+            ("authorization_reference_id",lambda p:p["execution_receipt"].update(authorization_reference_id="AUTH-OTHER")),
+            ("target_repository",lambda p:p["execution_receipt"].update(target_repository="other/repository")),
+            ("operation",lambda p:p["execution_receipt"].update(operation="BUILD")),
+            ("base_sha",lambda p:p["execution_receipt"].update(base_sha="f"*64)),
+            ("exact_head_sha",lambda p:p["execution_receipt"]["source_revision"].update(commit_sha="f"*64)),
+            ("scope_digest",lambda p:p["execution_receipt"].update(scope_digest="sha256:"+"f"*64)),
+            ("CI_digest",lambda p:p["ci_evidence"].update(digest="sha256:"+"f"*64)),
+            ("CI_result",lambda p:p["ci_evidence"].update(result="FAIL")),
+            ("expired_authorization",lambda p:p["authorization_reference"].update(expires_at="2026-12-21T01:59:59Z")),
+            ("nonce_reuse",lambda p:p["authorization_reference"].update(nonce_state="UNUSED")),
+            ("unapproved_decision",lambda p:p["authorization_reference"].update(decision="REJECTED")),
+        )
+        for label,mutate in mutations:
+            altered=json.loads(json.dumps(pair))
+            mutate(altered)
+            errors=validate_authorization_binding(
+                altered["execution_receipt"],altered["authorization_reference"],[altered["ci_evidence"]]
+            )
+            self.assertTrue(errors,label)
 
 if __name__=="__main__": unittest.main()

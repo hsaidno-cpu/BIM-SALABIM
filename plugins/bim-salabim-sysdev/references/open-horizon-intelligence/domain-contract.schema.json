@@ -3,6 +3,7 @@
   "$id": "./domain-contract.schema.json",
   "title": "OHPI-SYSDEV Domain Map v0.2.0",
   "type": "object",
+  "additionalProperties": false,
   "required": [
     "$schema",
     "version",
@@ -32,6 +33,7 @@
     },
     "canonical_package": {
       "type": "object",
+      "additionalProperties": false,
       "required": [
         "name",
         "version"
@@ -60,6 +62,7 @@
       "maxItems": 12,
       "items": {
         "type": "object",
+        "additionalProperties": false,
         "required": [
           "id",
           "source_domain",
@@ -102,6 +105,7 @@
           "skill_families": {
             "type": "array",
             "minItems": 1,
+            "uniqueItems": true,
             "items": {
               "type": "string",
               "pattern": "^(BSO-00|SRC-01|ENG-02|CTR-03|REQ-04|SYSDEV-05|FLO-06|EXE-07|VER-08|SYN-09|AEDC-01|MREP-07)$"
@@ -149,12 +153,20 @@
               "type": "string",
               "minLength": 1
             }
+          },
+          "preservation_from_stage": {
+            "enum": [
+              "stage_1",
+              "stage_2",
+              "stage_3"
+            ]
           }
         }
       }
     },
     "sequencing_baseline": {
       "type": "object",
+      "additionalProperties": false,
       "required": [
         "adopted_on",
         "stages",
@@ -171,6 +183,7 @@
           "maxItems": 3,
           "items": {
             "type": "object",
+            "additionalProperties": false,
             "required": [
               "id",
               "name",
@@ -181,7 +194,69 @@
               "allowed_activities",
               "prohibited_activities",
               "acceptance_gate"
-            ]
+            ],
+            "properties": {
+              "id": {
+                "enum": [
+                  "stage_1",
+                  "stage_2",
+                  "stage_3"
+                ]
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "primary_domains": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^OHPI-SD-(0[1-9]|1[0-2])$"
+                }
+              },
+              "guardrail_domains": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^OHPI-SD-(0[1-9]|1[0-2])$"
+                },
+                "uniqueItems": true
+              },
+              "conditional_domains": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^OHPI-SD-(0[1-9]|1[0-2])$"
+                },
+                "uniqueItems": true
+              },
+              "objective": {
+                "type": "string",
+                "minLength": 1
+              },
+              "allowed_activities": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "prohibited_activities": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "acceptance_gate": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
           }
         },
         "cross_stage_invariants": {
@@ -196,6 +271,7 @@
     },
     "domain_selection_policy": {
       "type": "object",
+      "additionalProperties": false,
       "required": [
         "selector",
         "rule",
@@ -226,20 +302,91 @@
     },
     "capability_state_axes": {
       "type": "object",
+      "additionalProperties": false,
       "required": [
         "development_maturity",
         "evidence_confidence",
         "authorization_scope",
         "deployment_state"
-      ]
+      ],
+      "properties": {
+        "development_maturity": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "enum": [
+              "HYPOTHESIS",
+              "MODELED",
+              "PROTOTYPE",
+              "IMPLEMENTED",
+              "TESTED"
+            ]
+          }
+        },
+        "evidence_confidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "enum": [
+              "NONE",
+              "SOURCE_SUPPORTED",
+              "TEST_VERIFIED",
+              "INDEPENDENTLY_VERIFIED",
+              "FIELD_VALIDATED"
+            ]
+          }
+        },
+        "authorization_scope": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "enum": [
+              "NONE",
+              "RESEARCH_ONLY",
+              "INTERNAL_TEST",
+              "LIMITED_PILOT",
+              "APPROVED_FOR_SCOPE"
+            ]
+          }
+        },
+        "deployment_state": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "enum": [
+              "ISOLATED",
+              "STAGED",
+              "AVAILABLE",
+              "ACTIVE",
+              "SUSPENDED",
+              "RETIRED"
+            ]
+          }
+        }
+      }
     },
     "environments": {
       "type": "object",
+      "additionalProperties": false,
       "required": [
         "EXPLORATION",
         "VALIDATION",
         "PRODUCTION"
-      ]
+      ],
+      "properties": {
+        "EXPLORATION": {
+          "type": "string",
+          "minLength": 1
+        },
+        "VALIDATION": {
+          "type": "string",
+          "minLength": 1
+        },
+        "PRODUCTION": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
     },
     "roadmap_overlay": {
       "type": "array",
@@ -247,6 +394,7 @@
       "maxItems": 8,
       "items": {
         "type": "object",
+        "additionalProperties": false,
         "required": [
           "phase",
           "roadmap"
@@ -261,8 +409,20 @@
             "minItems": 1,
             "items": {
               "type": "string",
-              "pattern": "^(KM|MS)-\\d{2}$"
+              "pattern": "^(KM|MS)-[0-9]{2}$"
             }
+          },
+          "authority": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sequence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "condition": {
+            "type": "string",
+            "minLength": 1
           }
         }
       }

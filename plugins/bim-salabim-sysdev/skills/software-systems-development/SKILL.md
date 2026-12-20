@@ -22,3 +22,9 @@ Resolve domain, context and exact source/runtime baseline. Model ownership, data
 **SYS:** contract conformance, state/event invariants, fault injection, idempotency/replay/fencing, load/resource, service-level behavior, backup/restore and migration/recovery drills.
 
 A unit test does not prove distributed correctness. A diagram does not prove a live topology. Deployment/production operations require separate authorization.
+
+## OHPI-SYSDEV domain contribution
+
+SYSDEV-05 supplies specialist methods for SD-01 architecture and decomposition; SD-02 state/invariants/concurrency/consistency/recovery; SD-03 APIs/schemas/services/events/protocols; SD-04 runtime/network/configuration/trust context; SD-08 infrastructure topology/capacity/resilience; SD-11 reliability/SLI/SLO/observability/incident recovery; and SD-12 modernization/reconstruction/migration/reuse.
+
+Use each domain's named oracle from domain-map.json; keep SWE and SYS oracles distinct. Stage-I analysis remains read-only. Stage-II claims require exact environment and reproducible evidence. Stage-III transformations require lineage, invariant checks and recovery.

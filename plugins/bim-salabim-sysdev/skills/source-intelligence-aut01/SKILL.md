@@ -18,3 +18,12 @@ Declare scope; traverse recursively; exhaust cursors; inspect material artifacts
 
 ## Output
 Source Manifest, Inventory Run Receipt, explicit coverage/gap report and reconciliation map.
+
+## OHPI-SYSDEV domain contribution
+
+- SD-04: source/provider/environment/configuration identity, trust and data classification.
+- SD-05: direct/transitive dependencies, upstream release, license, provenance and advisories.
+- SD-06: source-to-build/artifact lineage bound to exact revision.
+- SD-12: preserve original sources, transformations, failures, deferred paths and recovery references.
+
+Stage I uses read-only source retrieval. Record authority class, revision, SHA, digest where available, pagination completeness and gaps. Search snippets are not an inventory; never mutate source records.

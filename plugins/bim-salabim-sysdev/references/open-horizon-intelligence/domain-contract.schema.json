@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "./domain-contract.schema.json",
+  "title": "OHPI-SYSDEV Domain Map Contract",
+  "type": "object",
+  "required": [
+    "version",
+    "canonical_package",
+    "routing_owner",
+    "capability_registry_owner",
+    "active_skill_count_change",
+    "domains",
+    "sequencing_baseline",
+    "domain_selection_policy",
+    "capability_state_axes",
+    "environments",
+    "roadmap_overlay"
+  ],
+  "properties": {
+    "version": {
+      "const": "0.2.0"
+    },
+    "canonical_package": {
+      "type": "object",
+      "required": [
+        "name",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "const": "bim-salabim-sysdev"
+        },
+        "version": {
+          "const": "0.2.0"
+        }
+      }
+    },
+    "routing_owner": {
+      "const": "BSO-00"
+    },
+    "capability_registry_owner": {
+      "const": "HSAR"
+    },
+    "active_skill_count_change": {
+      "const": false
+    },
+    "domains": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "source_domain",
+          "stage",
+          "stage_role",
+          "scope",
+          "skill_families",
+          "activation_triggers",
+          "outputs",
+          "acceptance_criteria",
+          "oracle"
+        ]
+      }
+    },
+    "sequencing_baseline": {
+      "type": "object",
+      "required": [
+        "adopted_on",
+        "stages",
+        "cross_stage_invariants"
+      ],
+      "properties": {
+        "stages": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3
+        }
+      }
+    },
+    "domain_selection_policy": {
+      "type": "object",
+      "required": [
+        "selector",
+        "rule",
+        "required_route_output"
+      ],
+      "properties": {
+        "selector": {
+          "const": "BSO-00"
+        }
+      }
+    },
+    "capability_state_axes": {
+      "type": "object",
+      "required": [
+        "development_maturity",
+        "evidence_confidence",
+        "authorization_scope",
+        "deployment_state"
+      ]
+    },
+    "environments": {
+      "type": "object",
+      "required": [
+        "EXPLORATION",
+        "VALIDATION",
+        "PRODUCTION"
+      ]
+    },
+    "roadmap_overlay": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8
+    }
+  }
+}

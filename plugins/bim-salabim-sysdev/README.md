@@ -54,3 +54,22 @@ See `references/package-identity-and-migration.md`.
 The package reuses the existing Notion and GitHub app bindings in `.app.json`; it does not invent MCP endpoints or provision a server.
 
 This is a reasoning/workflow and skill-distribution layer, not a running IDE, execution sandbox, build farm, scheduler, persistent Action Ledger, GOV-01 substitute or production deployment service. Package presence does not prove host invocation, runtime behavior, reliability, verification or acceptance.
+
+## Open-Horizon Intelligence (OHPI-SYSDEV)
+
+OHPI-SYSDEV is now integrated into the canonical plugin as a stage-aware 12-domain reasoning and acceptance profile. BSO-00 uses the domain map to select the minimum domain set and compose existing skill families; domain-specific skill instructions provide the specialist contribution and VER-08/SYN-09 handle verification and lineage. It is not a documentation-only catalogue.
+
+**Adopted development sequence:**
+
+1. **Stage I — Read-only Intelligence:** SD-01/03/04/05/07 primary; SD-02/09 correctness and verification guardrails. Produce source-bound requirements, architecture/dependency analysis and a change plan without repository writes or side effects.
+2. **Stage II — Operational Engineering:** SD-06/08/11; SD-10 when workload cost/resource decisions are material. Prove build/runtime/infrastructure/cost/observability/recovery in named isolated environments.
+3. **Stage III — Continuous Evolution:** SD-12 progressively for modernization, reconstruction, migration, reuse and CVR. Preserve lineage and failure knowledge from Stage I onward.
+
+**Reference contracts:**
+- Architecture adaptation: [OHPI-SYSDEV architecture](references/open-horizon-intelligence/README.md)
+- Stage and runtime-selection contract: [stage-sequencing.md](references/open-horizon-intelligence/stage-sequencing.md)
+- Machine-readable domain/skill/oracle map: [domain-map.json](references/open-horizon-intelligence/domain-map.json)
+- Domain-map JSON Schema: [domain-contract.schema.json](references/open-horizon-intelligence/domain-contract.schema.json)
+- Domain acceptance definitions: [acceptance-matrix.md](references/open-horizon-intelligence/acceptance-matrix.md)
+
+The integration keeps BSO-00 as the sole master router, HSAR as capability registry, and the canonical inventory at 12 active skills / 77 subskills. It adds no domain agents, registry, Action Ledger, scheduler or approval authority. Plugin instructions and contracts are integrated in this branch; host/runtime invocation and operational domain capabilities remain NOT_VERIFIED until exact-environment evidence exists.

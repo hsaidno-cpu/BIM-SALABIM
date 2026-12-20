@@ -65,11 +65,11 @@ class KM04ContractTests(unittest.TestCase):
             ("intent", lambda x: x["scope"].update({"unexpected": "value"})),
             ("source", lambda x: x["revision"].update({"commit_sha": "not-a-sha"})),
             ("requirement", lambda x: x["domain_ids"].__setitem__(0, "OHPI-SD-99")),
-            ("work-package", lambda x: x.update({"environment": "PRODUCTION"})),
+            ("work-package", lambda x: x.update({"environment": "UNDECLARED_ENVIRONMENT"})),
             ("decision", lambda x: (x.update({"human_decision_required": True}), x.update({"authority_boundary": "NONE"}))),
             ("authorization-reference", lambda x: x.update({"authority": "SYSDEV"})),
-            ("execution-receipt", lambda x: (x.update({"operation": "WRITE"}), x.update({"authorization_reference_id": None}))),
-            ("evidence", lambda x: x["reviewer"].update({"independence": "UNREVIEWED"})),
+            ("execution-receipt", lambda x: (x.update({"operation": "WRITE"}), x.update({"authorization_reference_id": ""}))),
+            ("evidence", lambda x: x["reviewer"].update({"independence": "UNDECLARED"})),
             ("lifecycle-state", lambda x: x.update({"deployment_state": "PRODUCTION"})),
         ]
         for name, mutate in cases:
@@ -85,6 +85,32 @@ class KM04ContractTests(unittest.TestCase):
         self.assertEqual(list(Draft202012Validator(schema, format_checker=FormatChecker()).iter_errors(self.map)), [])
         invalid = json.loads(json.dumps(self.map))
         invalid["domains"][0]["unknown_field"] = True
+        self.assertTrue(list(Draft202012Validator(schema).iter_errors(invalid)))
+
+    def test_stage_one_cannot_target_production_or_mutation(self):
+        schema=read(CONTRACTS/"work-package.schema.json")
+        instance=read(CONTRACTS/"fixtures"/"valid"/"work-package.json")
+        instance["environment"]="PRODUCTION"
+        self.assertTrue(list(Draft202012Validator(schema,format_checker=FormatChecker()).iter_errors(instance)))
+        instance=read(CONTRACTS/"fixtures"/"valid"/"work-package.json")
+        instance["permission_profile"]="AUTHORIZED_TRANSFORMATION"
+        self.assertTrue(list(Draft202012Validator(schema,format_checker=FormatChecker()).iter_errors(instance)))
+
+    def test_source_revision_and_evidence_revision_are_sha_bound(self):
+        source_schema=read(CONTRACTS/"source.schema.json")
+        source=read(CONTRACTS/"fixtures"/"valid"/"source.json")
+        source["revision"]["commit_sha"]="not-a-sha"
+        self.assertTrue(list(Draft202012Validator(source_schema,format_checker=FormatChecker()).iter_errors(source)))
+        evidence_schema=read(CONTRACTS/"evidence.schema.json")
+        evidence=read(CONTRACTS/"fixtures"/"valid"/"evidence.json")
+        evidence["source_revision"]["commit_sha"]="not-a-sha"
+        self.assertTrue(list(Draft202012Validator(evidence_schema,format_checker=FormatChecker()).iter_errors(evidence)))
+
+    def test_domain_map_declared_root_fields_are_schema_bound(self):
+        schema=read(OHPI/"domain-contract.schema.json")
+        self.assertEqual(list(Draft202012Validator(schema,format_checker=FormatChecker()).iter_errors(self.map)),[])
+        invalid=json.loads(json.dumps(self.map))
+        invalid["execution_authority"]="SYSDEV"
         self.assertTrue(list(Draft202012Validator(schema).iter_errors(invalid)))
 
     def test_four_lifecycle_axes_remain_orthogonal(self):

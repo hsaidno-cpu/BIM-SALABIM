@@ -54,3 +54,14 @@ See `references/package-identity-and-migration.md`.
 The package reuses the existing Notion and GitHub app bindings in `.app.json`; it does not invent MCP endpoints or provision a server.
 
 This is a reasoning/workflow and skill-distribution layer, not a running IDE, execution sandbox, build farm, scheduler, persistent Action Ledger, GOV-01 substitute or production deployment service. Package presence does not prove host invocation, runtime behavior, reliability, verification or acceptance.
+
+
+## Open-Horizon Intelligence (OHPI-SYSDEV)
+
+SYSDEV now has a proposed 12-domain Open-Horizon intelligence overlay adapted from the BSA Open-Horizon architecture. The overlay reuses the existing skill families, keeps BSO-00 as the only top-level router, and uses HSAR as the capability-registry authority. It adds no active skill family, second registry, scheduler, Action Ledger or approval authority.
+
+- Architecture and domain adaptation: [references/open-horizon-intelligence/README.md](references/open-horizon-intelligence/README.md)
+- Machine-readable 12-domain map: [references/open-horizon-intelligence/domain-map.json](references/open-horizon-intelligence/domain-map.json)
+- Proposed acceptance tests: [references/open-horizon-intelligence/acceptance-matrix.md](references/open-horizon-intelligence/acceptance-matrix.md)
+
+These are architecture/reference artifacts, not proof of 12 implemented or runtime-verified domains. See the acceptance matrix and bind future capability records to their exact contracts, versions, domain oracles and evidence.

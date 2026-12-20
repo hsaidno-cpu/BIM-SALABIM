@@ -34,6 +34,12 @@ def validate(report_path=None):
             errors.append(f"positive fixture {name} rejected")
         if not list(validator.iter_errors(negative)):
             errors.append(f"negative fixture {name} unexpectedly validates")
+    domain_map_schema = read(CONTRACTS / "domain-contract.schema.json")
+    Draft202012Validator.check_schema(domain_map_schema)
+    domain_map_errors = list(Draft202012Validator(domain_map_schema, format_checker=FormatChecker()).iter_errors(domain_map))
+    if domain_map_errors:
+        errors.append("OHPI domain-map schema validation failed: " + domain_map_errors[0].message)
+
     matrix_by_id={row.get("domain_id"):row for row in matrix.get("domains",[])}
     map_by_id={row.get("id"):row for row in domain_map.get("domains",[])}
     if set(matrix_by_id)!=EXPECTED or set(map_by_id)!=EXPECTED or len(matrix.get("domains",[]))!=12:

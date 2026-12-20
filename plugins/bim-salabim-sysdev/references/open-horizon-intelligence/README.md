@@ -1,11 +1,11 @@
 # OHPI-SYSDEV — Open-Horizon 12-Domain Intelligence Adaptation
 
-**Document:** Architecture adaptation specification  
-**Version:** 0.1.0  
-**Status:** Proposed architecture/reference contract; not runtime implementation  
-**Product:** BIM-SALABIM Sysdev  
-**Canonical package:** `bim-salabim-sysdev@0.2.0`  
-**Baseline:** `ebcab4c02c7801c64a11c6994dee612f74d90b10c4563a060ca9f2e1324061a5`  
+**Document:** Architecture adaptation specification
+**Version:** 0.1.0
+**Status:** Proposed architecture/reference contract; not runtime implementation
+**Product:** BIM-SALABIM Sysdev
+**Canonical package:** `bim-salabim-sysdev@0.2.0`
+**Baseline:** `ebcab4c02c7801c64a11c6994dee612f74d90b10c4563a060ca9f2e1324061a5`
 **Source lineage:** BSA Open-Horizon Architecture v0.1.0; BSA 12 Intelligence Domains Comparative Report v1.0.0; Universal Engineering Intelligence Core & Domain Acceptance Contract v0.1.0; Federated Domain Products & Collective Intelligence Architecture v0.1.0.
 
 ## 1. Purpose and decision
@@ -74,63 +74,63 @@ The source domain identity is retained in the first column. The SYSDEV interpret
 ### Domain detail and acceptance ownership
 
 #### OHPI-SD-01 — Software & Systems Architecture Intelligence
-**Covers:** product/system context, bounded contexts, architecture styles, component boundaries, data ownership, interface design, ADR alternatives, architectural fitness, technical debt and evolution strategy.  
-**Outputs:** system context map, component/dependency model, architecture proposal, ADR, NFR map, risk/assumption register.  
+**Covers:** product/system context, bounded contexts, architecture styles, component boundaries, data ownership, interface design, ADR alternatives, architectural fitness, technical debt and evolution strategy.
+**Outputs:** system context map, component/dependency model, architecture proposal, ADR, NFR map, risk/assumption register.
 **Acceptance:** architecture decisions are traceable to requirements; boundaries and ownership are explicit; quality attributes are testable; prohibited coupling and unresolved assumptions are visible.
 
 #### OHPI-SD-02 — Systems Integrity & Correctness Intelligence
-**Covers:** state machines, data integrity, invariants, concurrency, distributed consistency, transactional boundaries, ordering, replay, idempotency, race conditions and fault containment.  
-**Outputs:** invariant catalogue, state/event model, consistency model, failure-mode analysis, data-integrity and recovery conditions.  
+**Covers:** state machines, data integrity, invariants, concurrency, distributed consistency, transactional boundaries, ordering, replay, idempotency, race conditions and fault containment.
+**Outputs:** invariant catalogue, state/event model, consistency model, failure-mode analysis, data-integrity and recovery conditions.
 **Acceptance:** contract/state/property/fuzz tests; concurrency and fault-injection evidence; migration invariants; no silent partial success or duplicate side effects.
 
 #### OHPI-SD-03 — Integration & Interface Intelligence
-**Covers:** API and schema design, event envelopes, service boundaries, database and protocol integration, versioning, compatibility, adapters, pagination, retry and idempotency.  
-**Outputs:** interface contracts, schema fixtures, compatibility matrix, producer/consumer map, adapter contract and handoff requirements.  
+**Covers:** API and schema design, event envelopes, service boundaries, database and protocol integration, versioning, compatibility, adapters, pagination, retry and idempotency.
+**Outputs:** interface contracts, schema fixtures, compatibility matrix, producer/consumer map, adapter contract and handoff requirements.
 **Acceptance:** contract tests, consumer compatibility, negative schema tests, duplicate/replay tests, bounded retry and exact read-back.
 
 #### OHPI-SD-04 — Engineering Environment & Context Intelligence
-**Covers:** operating systems, language/runtime versions, local/desktop/cloud/browser execution, network and storage context, environment configuration, data residency/classification, trust zones and deployment constraints.  
-**Outputs:** environment profile, reproducibility manifest, compatibility statement, trust-boundary map and context limitations.  
+**Covers:** operating systems, language/runtime versions, local/desktop/cloud/browser execution, network and storage context, environment configuration, data residency/classification, trust zones and deployment constraints.
+**Outputs:** environment profile, reproducibility manifest, compatibility statement, trust-boundary map and context limitations.
 **Acceptance:** clean-environment reproduction, version/config pinning, least-privilege checks, network/filesystem boundary tests and explicit unsupported-context reporting.
 
 #### OHPI-SD-05 — Technology, Component & Dependency Intelligence
-**Covers:** language/framework/library/database/model/provider evaluation; dependency health; license and provenance; vulnerability posture; maintenance horizon; performance and resource suitability; substitution and exit cost.  
-**Outputs:** technology decision record, dependency graph, provenance/license record, SBOM input, replacement/compatibility plan and lifecycle assessment.  
+**Covers:** language/framework/library/database/model/provider evaluation; dependency health; license and provenance; vulnerability posture; maintenance horizon; performance and resource suitability; substitution and exit cost.
+**Outputs:** technology decision record, dependency graph, provenance/license record, SBOM input, replacement/compatibility plan and lifecycle assessment.
 **Acceptance:** pinned proof-of-concept, license/security scan, compatibility checks, source/provenance read-back, maintenance-risk disclosure and reproducible comparison.
 
 #### OHPI-SD-06 — Build, Integration & Release Engineering Intelligence
-**Covers:** build graph, compiler/toolchain, CI pipelines, tests, packaging, artifact identity, SBOM, provenance/attestation, signing, release channels, upgrade/deprecation and rollback.  
-**Outputs:** reproducible build definition, pipeline contract, artifact manifest, release record, migration/rollback plan.  
+**Covers:** build graph, compiler/toolchain, CI pipelines, tests, packaging, artifact identity, SBOM, provenance/attestation, signing, release channels, upgrade/deprecation and rollback.
+**Outputs:** reproducible build definition, pipeline contract, artifact manifest, release record, migration/rollback plan.
 **Acceptance:** exact-SHA build and tests, clean-checkout reproduction, artifact digest/provenance, secret scanning, rollback or forward-recovery test and release read-back.
 
 #### OHPI-SD-07 — Engineering Delivery & Change Intelligence
-**Covers:** intent-to-requirement translation, work decomposition, dependency-aware planning, bounded implementation, change impact, PR/review flow, delivery readiness and acceptance evidence.  
-**Outputs:** traceable work packages, change plan, dependency graph, acceptance criteria, change-set summary and handoff record.  
+**Covers:** intent-to-requirement translation, work decomposition, dependency-aware planning, bounded implementation, change impact, PR/review flow, delivery readiness and acceptance evidence.
+**Outputs:** traceable work packages, change plan, dependency graph, acceptance criteria, change-set summary and handoff record.
 **Acceptance:** every work item links to requirements and source; scope is enforced; partial completion is visible; only evidenced work advances status; approval and acceptance remain distinct.
 
 #### OHPI-SD-08 — Platform & Distributed Infrastructure Intelligence
-**Covers:** compute, cloud, container/runtime topology, networks, identity, storage, queues, service discovery, orchestration, infrastructure-as-code, scaling and resilience.  
-**Outputs:** deployment/topology model, infrastructure contract, threat/trust-zone map, capacity/resource budget and recovery topology.  
+**Covers:** compute, cloud, container/runtime topology, networks, identity, storage, queues, service discovery, orchestration, infrastructure-as-code, scaling and resilience.
+**Outputs:** deployment/topology model, infrastructure contract, threat/trust-zone map, capacity/resource budget and recovery topology.
 **Acceptance:** infrastructure/contract conformance, least privilege, load/resource limits, fault isolation, restore/recovery drills and named-environment evidence.
 
 #### OHPI-SD-09 — Modeling, Simulation & Verification Intelligence
-**Covers:** formal/state models, test doubles, simulation, dry-run plans, property/fuzz tests, fault injection, chaos experiments, performance/load models and scenario analysis.  
-**Outputs:** model/fixture set, scenario plan, test oracle, simulation assumptions, result and limitation report.  
+**Covers:** formal/state models, test doubles, simulation, dry-run plans, property/fuzz tests, fault injection, chaos experiments, performance/load models and scenario analysis.
+**Outputs:** model/fixture set, scenario plan, test oracle, simulation assumptions, result and limitation report.
 **Acceptance:** ground truth and oracle are explicit; inputs/toolchain/seed are pinned where relevant; negative cases exist; simulation limits are stated; simulated outcomes are not represented as production field evidence.
 
 #### OHPI-SD-10 — Engineering Economics & Resource Intelligence
-**Covers:** total cost of ownership, cloud/FinOps, compute/storage/network budgets, license/subscription cost, engineering effort, capacity, opportunity cost and value/effort trade-offs.  
-**Outputs:** cost model, assumption register, resource envelope, scenario comparison and value hypothesis.  
+**Covers:** total cost of ownership, cloud/FinOps, compute/storage/network budgets, license/subscription cost, engineering effort, capacity, opportunity cost and value/effort trade-offs.
+**Outputs:** cost model, assumption register, resource envelope, scenario comparison and value hypothesis.
 **Acceptance:** source/date/region/currency and workload basis are recorded; measured versus estimated values are separated; resource budgets are testable; no false precision or unsupported ROI claim.
 
 #### OHPI-SD-11 — Operations, Reliability & Service Intelligence
-**Covers:** logs/metrics/traces, incident diagnosis, SLI/SLO/availability, alerting, capacity, backup/restore, maintenance, service ownership, operational readiness and disaster recovery.  
-**Outputs:** observability contract, runbook, SLO proposal, incident/recovery report and operational risk register.  
+**Covers:** logs/metrics/traces, incident diagnosis, SLI/SLO/availability, alerting, capacity, backup/restore, maintenance, service ownership, operational readiness and disaster recovery.
+**Outputs:** observability contract, runbook, SLO proposal, incident/recovery report and operational risk register.
 **Acceptance:** trace continuity, fault/incident exercise, backup-restore proof, SLO measurement, actionable diagnostic evidence and secret/privacy-safe logging.
 
 #### OHPI-SD-12 — Regenerative Engineering & Evolution Intelligence
-**Covers:** legacy reconstruction, modernization, refactoring, migration, reuse, compatibility shims, deprecation, salvage, rollback/reapply, preservation of failures and CVR.  
-**Outputs:** source/asset lineage, transformation map, migration/recovery plan, successor capability proposal and retained negative-knowledge record.  
+**Covers:** legacy reconstruction, modernization, refactoring, migration, reuse, compatibility shims, deprecation, salvage, rollback/reapply, preservation of failures and CVR.
+**Outputs:** source/asset lineage, transformation map, migration/recovery plan, successor capability proposal and retained negative-knowledge record.
 **Acceptance:** original lineage remains inspectable; transformations are repeatable or have explicit forward recovery; data/behavior invariants are preserved; failed/deferred paths retain reusable evidence; unsafe or unlawful material is not retained in usable form.
 
 ## 4. Skill-family integration map

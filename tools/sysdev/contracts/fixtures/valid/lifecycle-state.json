@@ -1,0 +1,18 @@
+{
+  "contract_version": "0.1.0",
+  "subject_id": "CAP-SYSDEV-READONLY-SLICE",
+  "subject_version": "0.1.0",
+  "stage_id": "stage_1",
+  "development_maturity": "TESTED",
+  "evidence_confidence": "TEST_VERIFIED",
+  "authorization_scope": "RESEARCH_ONLY",
+  "deployment_state": "ISOLATED",
+  "environment": "EXPLORATION",
+  "updated_at": "2026-12-20T14:00:00Z",
+  "evidence_ids": [
+    "EVD-SLICE-001"
+  ],
+  "limitations": [
+    "No host activation or independent acceptance."
+  ]
+}

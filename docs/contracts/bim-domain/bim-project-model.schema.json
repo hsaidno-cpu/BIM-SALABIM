@@ -1,0 +1,977 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/main/docs/contracts/bim-domain/bim-project-model.schema.json",
+  "title": "BIM-SALABIM Native BIM Project Model",
+  "description": "Provider- and kernel-neutral BIM semantic project envelope. IFC is an exchange mapping, not the native domain model.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project",
+    "model_revision",
+    "units",
+    "coordinate_system",
+    "spatial_entities",
+    "element_types",
+    "materials",
+    "property_sets",
+    "elements",
+    "relationships",
+    "geometry_representations",
+    "source_references"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "0.1.0"
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "project_id",
+        "name",
+        "project_revision",
+        "status"
+      ],
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "project_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "status": {
+          "enum": [
+            "DISCOVERY",
+            "DESIGN",
+            "IN_PROGRESS",
+            "ON_HOLD",
+            "ARCHIVED"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "external_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/external_id"
+          }
+        },
+        "extensions": {
+          "type": "object"
+        }
+      }
+    },
+    "model_revision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "revision_id",
+        "revision_number",
+        "parent_revision_id",
+        "schema_version",
+        "created_at",
+        "content_digest"
+      ],
+      "properties": {
+        "revision_id": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "revision_number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "parent_revision_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "schema_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "content_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-fA-F]{64}$"
+        },
+        "change_set_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "author_ref": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "units": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "length",
+        "area",
+        "volume",
+        "angle",
+        "mass"
+      ],
+      "properties": {
+        "length": {
+          "$ref": "#/$defs/unit"
+        },
+        "area": {
+          "$ref": "#/$defs/unit"
+        },
+        "volume": {
+          "$ref": "#/$defs/unit"
+        },
+        "angle": {
+          "$ref": "#/$defs/unit"
+        },
+        "mass": {
+          "$ref": "#/$defs/unit"
+        }
+      }
+    },
+    "coordinate_system": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "coordinate_system_id",
+        "name",
+        "kind",
+        "linear_unit",
+        "axis_order",
+        "origin_m",
+        "transform_to_world"
+      ],
+      "properties": {
+        "coordinate_system_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "kind": {
+          "enum": [
+            "LOCAL",
+            "PROJECTED",
+            "GEOGRAPHIC",
+            "ENGINEERING"
+          ]
+        },
+        "linear_unit": {
+          "const": "m"
+        },
+        "axis_order": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "X",
+              "Y",
+              "Z"
+            ]
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "uniqueItems": true
+        },
+        "origin_m": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "transform_to_world": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 16,
+          "maxItems": 16,
+          "description": "Explicit row-major 4x4 transform. Identity matrix is allowed for a local project frame."
+        },
+        "horizontal_crs": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "vertical_datum": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "precision_tolerance_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "spatial_entities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/spatial_entity"
+      }
+    },
+    "element_types": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/element_type"
+      }
+    },
+    "materials": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/material"
+      }
+    },
+    "property_sets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/property_set"
+      }
+    },
+    "elements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/element"
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/relationship"
+      }
+    },
+    "geometry_representations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/geometry_representation"
+      }
+    },
+    "source_references": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source_reference"
+      }
+    },
+    "validation_records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/validation_record"
+      },
+      "default": []
+    },
+    "extensions": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "unit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "canonical_symbol",
+        "dimension"
+      ],
+      "properties": {
+        "canonical_symbol": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "dimension": {
+          "enum": [
+            "LENGTH",
+            "AREA",
+            "VOLUME",
+            "ANGLE",
+            "MASS"
+          ]
+        },
+        "source_unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "display_unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "external_id": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "system",
+        "value"
+      ],
+      "properties": {
+        "system": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "source_reference_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "provenance_ref": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+      },
+      "uniqueItems": true
+    },
+    "spatial_entity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "entity_kind",
+        "name",
+        "parent_ref",
+        "property_set_refs",
+        "source_reference_refs"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "entity_kind": {
+          "enum": [
+            "SITE",
+            "BUILDING",
+            "STOREY",
+            "SPACE"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "parent_ref": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "property_set_refs": {
+          "$ref": "#/$defs/provenance_ref"
+        },
+        "classification_refs": {
+          "$ref": "#/$defs/provenance_ref"
+        },
+        "source_reference_refs": {
+          "$ref": "#/$defs/provenance_ref"
+        },
+        "external_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/external_id"
+          }
+        },
+        "extensions": {
+          "type": "object"
+        }
+      }
+    },
+    "element_type": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "element_class",
+        "property_set_refs",
+        "material_refs",
+        "source_reference_refs"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "element_class": {
+          "enum": [
+            "WALL",
+            "DOOR",
+            "WINDOW",
+            "SLAB",
+            "ROOF",
+            "STAIR",
+            "COLUMN",
+            "BEAM",
+            "EQUIPMENT",
+            "FOUNDATION",
+            "GENERIC"
+          ]
+        },
+        "property_set_refs": {
+          "$ref": "#/$defs/provenance_ref"
+        },
+        "material_refs": {
+          "$ref": "#/$defs/provenance_ref"
+        },
+        "source_reference_refs": {
+          "$ref": "#/$defs/provenance_ref"
+        },
+        "external_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/external_id"
+          }
+        },
+        "extensions": {
+          "type": "object"
+        }
+      }
+    },
+    "material": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "property_set_refs",
+        "source_reference_refs"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "property_set_refs": {
+          "$ref": "#/$defs/provenance_ref"
+        },
+        "source_reference_refs": {
+          "$ref": "#/$defs/provenance_ref"
+        },
+        "external_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/external_id"
+          }
+        },
+        "extensions": {
+          "type": "object"
+        }
+      }
+    },
+    "property_set": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "properties",
+        "source_reference_refs"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "properties": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/property"
+          },
+          "minItems": 1
+        },
+        "source_reference_refs": {
+          "$ref": "#/$defs/provenance_ref"
+        },
+        "extensions": {
+          "type": "object"
+        }
+      }
+    },
+    "property": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "value_type",
+        "value",
+        "mapping_status"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "value_type": {
+          "enum": [
+            "STRING",
+            "INTEGER",
+            "NUMBER",
+            "BOOLEAN",
+            "LENGTH",
+            "AREA",
+            "VOLUME",
+            "ANGLE",
+            "IDENTIFIER",
+            "DATE",
+            "JSON",
+            "UNKNOWN"
+          ]
+        },
+        "value": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "object"
+            },
+            {
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "mapping_status": {
+          "enum": [
+            "EXACT",
+            "MAPPED",
+            "APPROXIMATED",
+            "UNSUPPORTED"
+          ]
+        },
+        "source_property_name": {
+          "type": "string"
+        },
+        "source_reference_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "extensions": {
+          "type": "object"
+        }
+      }
+    },
+    "element": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "element_class",
+        "type_ref",
+        "spatial_container_ref",
+        "material_refs",
+        "property_set_refs",
+        "geometry_ref",
+        "source_reference_refs"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "element_class": {
+          "enum": [
+            "WALL",
+            "DOOR",
+            "WINDOW",
+            "SLAB",
+            "ROOF",
+            "STAIR",
+            "COLUMN",
+            "BEAM",
+            "EQUIPMENT",
+            "FOUNDATION",
+            "GENERIC"
+          ]
+        },
+        "type_ref": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "spatial_container_ref": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "material_refs": {
+          "$ref": "#/$defs/provenance_ref"
+        },
+        "property_set_refs": {
+          "$ref": "#/$defs/provenance_ref"
+        },
+        "geometry_ref": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_reference_refs": {
+          "$ref": "#/$defs/provenance_ref"
+        },
+        "external_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/external_id"
+          }
+        },
+        "lifecycle_status": {
+          "enum": [
+            "ACTIVE",
+            "DEMOLISHED",
+            "RETIRED",
+            "PROPOSED"
+          ],
+          "default": "ACTIVE"
+        },
+        "extensions": {
+          "type": "object"
+        }
+      }
+    },
+    "relationship": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "relationship_type",
+        "source_ref",
+        "target_ref"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "relationship_type": {
+          "enum": [
+            "SPATIAL_CONTAINS",
+            "AGGREGATES",
+            "DEFINES_TYPE",
+            "ASSIGNED_MATERIAL",
+            "HAS_PROPERTY_SET",
+            "BOUNDS_SPACE",
+            "HOSTED_BY",
+            "CONNECTS_TO",
+            "VOIDS",
+            "FILLS",
+            "REFERENCES"
+          ]
+        },
+        "source_ref": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "target_ref": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "attributes": {
+          "type": "object"
+        },
+        "source_reference_refs": {
+          "$ref": "#/$defs/provenance_ref"
+        },
+        "extensions": {
+          "type": "object"
+        }
+      }
+    },
+    "geometry_representation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "representation_kind",
+        "source_definition_ref",
+        "geometry_adapter",
+        "adapter_version",
+        "precision_tolerance_m"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "representation_kind": {
+          "enum": [
+            "PARAMETRIC",
+            "CURVE",
+            "SURFACE",
+            "BREP",
+            "TESSELLATION",
+            "BOUNDING_BOX"
+          ]
+        },
+        "source_definition_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "geometry_adapter": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "adapter_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "precision_tolerance_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "payload_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "payload_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-fA-F]{64}$"
+        },
+        "derived_from_ref": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tessellation_level": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "extensions": {
+          "type": "object"
+        }
+      }
+    },
+    "source_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "source_kind",
+        "source_id",
+        "source_revision",
+        "mapping_status"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "source_kind": {
+          "enum": [
+            "USER_PROVIDED",
+            "NATIVE",
+            "IFC",
+            "EXTERNAL_FILE",
+            "DERIVED",
+            "STANDARD",
+            "OTHER"
+          ]
+        },
+        "source_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "source_revision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "locator": {
+          "type": "string"
+        },
+        "content_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-fA-F]{64}$"
+        },
+        "license_ref": {
+          "type": "string"
+        },
+        "mapping_status": {
+          "enum": [
+            "EXACT",
+            "MAPPED",
+            "APPROXIMATED",
+            "UNSUPPORTED"
+          ]
+        },
+        "original_units": {
+          "type": "object"
+        },
+        "extensions": {
+          "type": "object"
+        }
+      }
+    },
+    "validation_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "model_revision_id",
+        "rule_id",
+        "status",
+        "checked_at"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "model_revision_id": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "rule_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "CONDITIONAL",
+            "NOT_RUN",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "checked_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "evidence_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-fA-F]{64}$"
+        },
+        "reviewer_ref": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

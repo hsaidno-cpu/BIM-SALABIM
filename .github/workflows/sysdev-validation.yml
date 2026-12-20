@@ -1,0 +1,88 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Sysdev Package Validation
+
+on:
+  pull_request:
+    paths:
+      - "plugins/bim-salabim-sysdev/**"
+      - "plugins/bim-salabim-sysdev-orchestrator/**"
+      - "docs/sysdev/**"
+      - "docs/adr/ADR-SYSDEV-001-CANONICAL-PACKAGE-IDENTITY.md"
+      - "docs/orchestrator/sysdev-plugin-architecture.md"
+      - "tools/sysdev/**"
+      - "tests/sysdev/**"
+      - "tests/orchestrator/test_sysdev_plugin_package.py"
+      - ".github/workflows/sysdev-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sysdev-validation-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate canonical Sysdev package and migration
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout exact source revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+      - name: Prepare exact-run evidence directory
+        env:
+          RUNNER_TEMP: ${{ runner.temp }}
+        run: mkdir -p "$RUNNER_TEMP/sysdev-evidence"
+      - name: Install pinned JSON Schema validator
+        run: python3 -m pip install --disable-pip-version-check -r tools/sysdev/requirements-contracts.txt
+      - name: Validate canonical package identity, active skills and legacy migration
+        run: python3 tools/sysdev/validate_package.py
+      - name: Validate KM-04 typed contracts and OHPI domain acceptance matrix
+        env:
+          RUNNER_TEMP: ${{ runner.temp }}
+        run: |
+          set -o pipefail
+          python3 tools/sysdev/validate_contracts.py 2>&1 | tee "$RUNNER_TEMP/sysdev-evidence/km04-contract-validation.log"
+      - name: Execute KM-05 reference-routed read-only vertical slice
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          RUNNER_TEMP: ${{ runner.temp }}
+        run: |
+          python3 -B tools/sysdev/readonly_vertical_slice.py \
+            --repo . \
+            --repository-id "$GITHUB_REPOSITORY" \
+            --instruction "Analyze the canonical SYSDEV package, exact revision, architecture, interfaces and dependencies, then prepare a bounded plan without repository mutation." \
+            --requirement "Capture exact source revision, tracked tree, manifests, dependency declarations and evidence pointers." \
+            --requirement "Route Stage-I domains SD-01/03/04/05/07 with SD-02/09 guardrails and map them to existing skills/oracles." \
+            --requirement "Produce requirements, work package, acceptance criteria and evidence plan without writes or target builds/tests." \
+            --output "$RUNNER_TEMP/sysdev-evidence/sysdev-readonly-slice.json"
+      - name: Validate KM-05 read-only run report
+        env:
+          RUNNER_TEMP: ${{ runner.temp }}
+        run: |
+          set -o pipefail
+          python3 tools/sysdev/validate_contracts.py --report "$RUNNER_TEMP/sysdev-evidence/sysdev-readonly-slice.json" 2>&1 | tee "$RUNNER_TEMP/sysdev-evidence/km05-report-validation.log"
+      - name: Run Sysdev contract and read-only regression tests
+        env:
+          RUNNER_TEMP: ${{ runner.temp }}
+        run: |
+          set -o pipefail
+          python3 -m unittest discover -s tests/sysdev -p "test_*.py" -v 2>&1 | tee "$RUNNER_TEMP/sysdev-evidence/sysdev-regression-tests.log"
+      - name: Run SYSDEV package migration tests
+        env:
+          RUNNER_TEMP: ${{ runner.temp }}
+        run: |
+          set -o pipefail
+          python3 -m unittest discover -s tests/orchestrator -p "test_sysdev_plugin_package.py" -v 2>&1 | tee "$RUNNER_TEMP/sysdev-evidence/package-migration-tests.log"
+      - name: Upload exact-SHA SYSDEV evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: sysdev-km04-km05-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/sysdev-evidence/
+          if-no-files-found: warn
+          retention-days: 30

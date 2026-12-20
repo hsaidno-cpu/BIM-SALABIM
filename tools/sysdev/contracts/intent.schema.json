@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:bim-salabim:sysdev:0.1.0:engineering-intent",
+  "title": "Engineering Intent v0.1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "intent_id",
+    "task_mode",
+    "stage_id",
+    "objective",
+    "originating_instruction",
+    "target_domains",
+    "scope",
+    "constraints",
+    "expected_outcomes",
+    "acceptance_criteria",
+    "stop_conditions",
+    "created_at"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": "0.1.0"
+    },
+    "intent_id": {
+      "type": "string",
+      "pattern": "^INT-[A-Z0-9-]{4,80}$"
+    },
+    "task_mode": {
+      "enum": [
+        "READ_ONLY",
+        "PREPARE_ONLY",
+        "BOUNDED_EXECUTION",
+        "EVOLUTION"
+      ]
+    },
+    "stage_id": {
+      "enum": [
+        "stage_1",
+        "stage_2",
+        "stage_3"
+      ]
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 12
+    },
+    "originating_instruction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "originator",
+        "received_at",
+        "instruction_digest"
+      ],
+      "properties": {
+        "originator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "received_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "instruction_digest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        }
+      }
+    },
+    "target_domains": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^OHPI-SD-(0[1-9]|1[0-2])$"
+      },
+      "uniqueItems": true
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "included",
+        "excluded"
+      ],
+      "properties": {
+        "included": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "excluded": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "expected_outcomes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object"
+      }
+    },
+    "stop_conditions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "data_classification": {
+      "enum": [
+        "PUBLIC",
+        "INTERNAL",
+        "CONFIDENTIAL",
+        "RESTRICTED",
+        "UNKNOWN"
+      ]
+    },
+    "risk_class": {
+      "enum": [
+        "LOW",
+        "MODERATE",
+        "HIGH",
+        "CRITICAL",
+        "UNKNOWN"
+      ]
+    }
+  }
+}

@@ -1,0 +1,254 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bim-salabim.dev/schemas/sysdev/decision-request-0.1.0.json",
+  "title": "AEDC Decision Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_mode",
+    "operation",
+    "target_repository",
+    "target_resolved",
+    "scope_resolved",
+    "within_instruction_scope",
+    "operation_explicitly_included",
+    "material_branch",
+    "irreversible",
+    "preconditions_passed",
+    "conditional_gate",
+    "evaluated_at"
+  ],
+  "properties": {
+    "task_mode": {
+      "type": "string",
+      "enum": [
+        "EXPLAIN",
+        "DISCOVER",
+        "ANALYZE",
+        "AUDIT",
+        "DESIGN",
+        "PROPOSE",
+        "PREPARE",
+        "IMPLEMENT",
+        "FIX",
+        "BUILD",
+        "TEST",
+        "VERIFY",
+        "OPERATE",
+        "MERGE",
+        "RELEASE",
+        "DEPLOY",
+        "CREDENTIAL_CHANGE",
+        "PERMISSION_CHANGE",
+        "RULESET_CHANGE",
+        "AUTONOMY_CHANGE"
+      ]
+    },
+    "operation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_repository": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_resolved": {
+      "type": "boolean"
+    },
+    "scope_resolved": {
+      "type": "boolean"
+    },
+    "within_instruction_scope": {
+      "type": "boolean"
+    },
+    "operation_explicitly_included": {
+      "type": "boolean"
+    },
+    "material_branch": {
+      "type": "boolean"
+    },
+    "irreversible": {
+      "type": "boolean"
+    },
+    "preconditions_passed": {
+      "type": "boolean"
+    },
+    "evaluated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "conditional_gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required",
+        "passed"
+      ],
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "passed": {
+          "type": "boolean"
+        },
+        "evidence_ref": {
+          "type": "string"
+        }
+      }
+    },
+    "authorization_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action_id",
+        "originating_instruction_digest",
+        "authority",
+        "target_repository",
+        "operation",
+        "base_sha",
+        "expected_head_sha",
+        "scope_digest",
+        "ci_evidence_digest",
+        "expires_at",
+        "nonce",
+        "nonce_state"
+      ],
+      "properties": {
+        "action_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "originating_instruction_digest": {
+          "type": "string",
+          "minLength": 1
+        },
+        "authority": {
+          "const": "GOV-01"
+        },
+        "target_repository": {
+          "type": "string",
+          "minLength": 1
+        },
+        "operation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "base_sha": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expected_head_sha": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope_digest": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ci_evidence_digest": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "nonce": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nonce_state": {
+          "enum": [
+            "UNUSED",
+            "USED",
+            "EXPIRED",
+            "REVOKED"
+          ]
+        }
+      }
+    },
+    "expected_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action_id",
+        "originating_instruction_digest",
+        "authority",
+        "target_repository",
+        "operation",
+        "base_sha",
+        "expected_head_sha",
+        "scope_digest",
+        "ci_evidence_digest"
+      ],
+      "properties": {
+        "action_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "originating_instruction_digest": {
+          "type": "string",
+          "minLength": 1
+        },
+        "authority": {
+          "const": "GOV-01"
+        },
+        "target_repository": {
+          "type": "string",
+          "minLength": 1
+        },
+        "operation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "base_sha": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expected_head_sha": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope_digest": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ci_evidence_digest": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "task_mode": {
+            "enum": [
+              "IMPLEMENT",
+              "FIX",
+              "BUILD",
+              "TEST",
+              "VERIFY",
+              "OPERATE",
+              "MERGE",
+              "RELEASE",
+              "DEPLOY",
+              "CREDENTIAL_CHANGE",
+              "PERMISSION_CHANGE",
+              "RULESET_CHANGE",
+              "AUTONOMY_CHANGE"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "authorization_binding",
+          "expected_binding"
+        ]
+      }
+    }
+  ]
+}

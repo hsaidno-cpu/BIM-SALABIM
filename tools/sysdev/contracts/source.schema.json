@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:bim-salabim:sysdev:0.1.0:engineering-source",
+  "title": "Engineering Source v0.1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "source_id",
+    "source_system",
+    "object_type",
+    "canonical_locator",
+    "authority_class",
+    "revision",
+    "retrieved_at",
+    "access_state",
+    "pagination_state",
+    "data_classification",
+    "limitations"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": "0.1.0"
+    },
+    "source_id": {
+      "type": "string",
+      "pattern": "^SRC-[A-Z0-9-]{3,80}$"
+    },
+    "source_system": {
+      "enum": [
+        "GITHUB",
+        "NOTION",
+        "HSO",
+        "HSAR",
+        "USER",
+        "OFFICIAL_ISSUER",
+        "EXTERNAL_PROVIDER",
+        "LOCAL_REPOSITORY",
+        "OTHER"
+      ]
+    },
+    "object_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "canonical_locator": {
+      "type": "string",
+      "format": "uri-reference"
+    },
+    "authority_class": {
+      "enum": [
+        "CANONICAL",
+        "SNAPSHOT",
+        "REFERENCE",
+        "UNKNOWN",
+        "CONFLICTED"
+      ]
+    },
+    "revision": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "revision_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commit_sha": {
+          "type": "string",
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+        },
+        "tree_sha": {
+          "type": "string",
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+        },
+        "blob_sha": {
+          "type": "string",
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+        },
+        "page_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "last_edited_time": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "etag": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "retrieved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "content_digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "access_state": {
+      "enum": [
+        "READABLE",
+        "PARTIAL",
+        "DENIED",
+        "UNAVAILABLE",
+        "NOT_ATTEMPTED"
+      ]
+    },
+    "pagination_state": {
+      "enum": [
+        "COMPLETE",
+        "INCOMPLETE",
+        "NOT_PAGINATED",
+        "UNKNOWN"
+      ]
+    },
+    "pagination": {
+      "type": "object"
+    },
+    "data_classification": {
+      "enum": [
+        "PUBLIC",
+        "INTERNAL",
+        "CONFIDENTIAL",
+        "RESTRICTED",
+        "UNKNOWN"
+      ]
+    },
+    "rights_status": {
+      "enum": [
+        "CLEARED",
+        "RESTRICTED",
+        "UNKNOWN",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "parent_source_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "source_system": {
+            "enum": [
+              "GITHUB",
+              "LOCAL_REPOSITORY"
+            ]
+          }
+        },
+        "required": [
+          "source_system"
+        ]
+      },
+      "then": {
+        "properties": {
+          "revision": {
+            "required": [
+              "commit_sha"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

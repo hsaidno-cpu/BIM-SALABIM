@@ -1,0 +1,123 @@
+{
+  "contract_version": "0.1.0",
+  "status": "CANDIDATE_PENDING_INDEPENDENT_TECHNICAL_REVIEW",
+  "authorities": [
+    {
+      "concern": "product_strategy_and_architecture_decisions",
+      "owner": "Notion",
+      "authority_class": "CANONICAL",
+      "write_boundary": "Decision records only; not source code or execution ledger."
+    },
+    {
+      "concern": "roadmap_work_item_status_and_human_approval_records",
+      "owner": "Notion",
+      "authority_class": "CANONICAL",
+      "write_boundary": "Update only with qualifying evidence and applicable human decision."
+    },
+    {
+      "concern": "source_code_schemas_tests_workflows_and_git_revisions",
+      "owner": "GitHub",
+      "authority_class": "CANONICAL",
+      "write_boundary": "Reviewed branches/commits; exact SHA and CI receipts mandatory."
+    },
+    {
+      "concern": "capability_identity_and_lifecycle_registry",
+      "owner": "HSAR",
+      "authority_class": "CANONICAL",
+      "availability": "Use accepted external HSAR contract; this matrix is not a registry."
+    },
+    {
+      "concern": "ecosystem_action_ledger_and_execution_authority",
+      "owner": "HSO",
+      "authority_class": "CANONICAL",
+      "availability": "Use accepted HSO contract when available; runtime integration not claimed."
+    },
+    {
+      "concern": "human_approval_authority",
+      "owner": "GOV-01",
+      "authority_class": "CANONICAL"
+    },
+    {
+      "concern": "product_local_routing",
+      "owner": "BSO-00",
+      "authority_class": "CANONICAL"
+    },
+    {
+      "concern": "external_standards_laws_licenses_upstream",
+      "owner": "Original issuer or upstream",
+      "authority_class": "CANONICAL"
+    }
+  ],
+  "record_ownership": [
+    {
+      "contract": "Intent",
+      "canonical_owner": "Notion/user instruction source",
+      "index_owner": "Notion",
+      "implementation_reference": "GitHub",
+      "execution_ledger_owner": "NONE"
+    },
+    {
+      "contract": "Source",
+      "canonical_owner": "Original source system",
+      "index_owner": "Notion/HSAR as applicable",
+      "implementation_reference": "GitHub",
+      "execution_ledger_owner": "NONE"
+    },
+    {
+      "contract": "Requirement",
+      "canonical_owner": "Notion product requirement/work item",
+      "index_owner": "Notion",
+      "implementation_reference": "GitHub",
+      "execution_ledger_owner": "NONE"
+    },
+    {
+      "contract": "WorkPackage",
+      "canonical_owner": "Notion work package/roadmap item",
+      "index_owner": "Notion",
+      "implementation_reference": "GitHub PR/commit links",
+      "execution_ledger_owner": "HSO when accepted; no local replacement"
+    },
+    {
+      "contract": "Decision",
+      "canonical_owner": "Notion decision record plus actual approving authority",
+      "index_owner": "Notion",
+      "implementation_reference": "GitHub ADR where technical",
+      "execution_ledger_owner": "NONE"
+    },
+    {
+      "contract": "AuthorizationReference",
+      "canonical_owner": "GOV-01 decision referenced by HSO accepted contract",
+      "index_owner": "Notion evidence index",
+      "implementation_reference": "GitHub references only",
+      "execution_ledger_owner": "HSO when accepted; no local approval token"
+    },
+    {
+      "contract": "ExecutionReceipt",
+      "canonical_owner": "HSO Action Ledger when accepted; executor emits immutable receipt artifact",
+      "index_owner": "Notion evidence index",
+      "implementation_reference": "GitHub run/receipt artifacts",
+      "execution_ledger_owner": "HSO when accepted; no local global ledger"
+    },
+    {
+      "contract": "Evidence",
+      "canonical_owner": "Original evidence producer (GitHub CI/tool/source)",
+      "index_owner": "Notion",
+      "implementation_reference": "GitHub",
+      "execution_ledger_owner": "NONE"
+    },
+    {
+      "contract": "LifecycleState",
+      "canonical_owner": "HSAR for capability state; Notion for roadmap/work item state",
+      "index_owner": "Notion",
+      "implementation_reference": "GitHub",
+      "execution_ledger_owner": "NONE"
+    }
+  ],
+  "status_axis_rule": "Development maturity, evidence confidence, authorization scope and deployment state are independent.",
+  "legacy_input_contract": {
+    "path": "docs/contracts/execution-input-contract.json",
+    "schema_version": "1.0.0",
+    "records": 27,
+    "relationship": "Reuse without replacement or fork; new typed envelopes do not replace the canonical 27-field contract."
+  }
+}

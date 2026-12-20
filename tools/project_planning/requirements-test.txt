@@ -1,0 +1,2 @@
+# CI-only JSON Schema validator; not a BIM-SALABIM runtime dependency.
+jsonschema==4.26.0

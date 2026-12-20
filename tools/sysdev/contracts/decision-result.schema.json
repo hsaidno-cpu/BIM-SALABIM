@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bim-salabim.dev/schemas/sysdev/decision-result-0.1.0.json",
+  "title": "AEDC Decision Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "decision",
+    "reason_code",
+    "human_decision_required",
+    "can_continue_safe_work",
+    "detail",
+    "action_id"
+  ],
+  "properties": {
+    "decision": {
+      "type": "string",
+      "enum": [
+        "READ_ONLY",
+        "PREPARE_ONLY",
+        "EXECUTE_WITHIN_SCOPE",
+        "HOLD",
+        "ESCALATE"
+      ]
+    },
+    "reason_code": {
+      "type": "string",
+      "minLength": 1
+    },
+    "human_decision_required": {
+      "type": "boolean"
+    },
+    "can_continue_safe_work": {
+      "type": "boolean"
+    },
+    "detail": {
+      "type": "string"
+    },
+    "action_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

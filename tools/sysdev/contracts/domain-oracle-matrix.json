@@ -1,0 +1,813 @@
+{
+  "contract_version": "0.1.0",
+  "status": "CANDIDATE_PENDING_INDEPENDENT_TECHNICAL_REVIEW",
+  "canonical_package": {
+    "name": "bim-salabim-sysdev",
+    "version": "0.2.0"
+  },
+  "router": "BSO-00",
+  "registry": "HSAR",
+  "cross_stage_guardrails": [
+    "OHPI-SD-02",
+    "OHPI-SD-09"
+  ],
+  "domains": [
+    {
+      "domain_id": "OHPI-SD-01",
+      "stage": "stage_1",
+      "stage_role": "primary",
+      "owner_role": "SYSDEV_ARCHITECTURE_ENGINEERING",
+      "lead_skill_family": "SYSDEV-05",
+      "skill_families": [
+        "ENG-02",
+        "REQ-04",
+        "SYSDEV-05",
+        "CTR-03",
+        "VER-08"
+      ],
+      "supported_scope": [
+        "system_context",
+        "architecture_decomposition",
+        "ADR",
+        "quality_attributes",
+        "modularity",
+        "architecture_evolution"
+      ],
+      "activation_triggers": [
+        "architecture",
+        "decomposition",
+        "ADR",
+        "quality attributes"
+      ],
+      "inputs": [
+        "Intent",
+        "Source",
+        "Requirement",
+        "WorkPackage",
+        "Evidence"
+      ],
+      "outputs": [
+        "context map",
+        "component/dependency model",
+        "architecture decision",
+        "NFR/risk register"
+      ],
+      "dependencies": [
+        "OHPI-SD-07",
+        "OHPI-SD-04"
+      ],
+      "permission_boundary": "READ_ONLY: no repository writes, dependency installation, branch/commit/PR, remote setting, secret, deployment or state-changing external call.",
+      "failure_behavior": "HOLD on source/access ambiguity, incomplete inventory, missing oracle or state drift; preserve unknowns and evidence pointers.",
+      "acceptance_oracle": "architecture_traceability_and_fitness",
+      "acceptance_criteria": [
+        "trace to requirements/sources",
+        "explicit ownership/boundaries",
+        "measurable quality attributes",
+        "disclosed assumptions"
+      ],
+      "evidence_requirements": [
+        "exact source revision/SHA and domain-map version",
+        "input contract IDs and digests",
+        "oracle and fixture version",
+        "environment/toolchain and parameters",
+        "observable result plus raw-output locator/digest",
+        "limitations and NOT_RUN disposition",
+        "independent reviewer and independence classification when gate requires it"
+      ]
+    },
+    {
+      "domain_id": "OHPI-SD-02",
+      "stage": "stage_1",
+      "stage_role": "guardrail",
+      "owner_role": "SYSDEV_CORRECTNESS_ENGINEERING",
+      "lead_skill_family": "SYSDEV-05",
+      "skill_families": [
+        "SYSDEV-05",
+        "CTR-03",
+        "EXE-07",
+        "VER-08"
+      ],
+      "supported_scope": [
+        "state_machines",
+        "invariants",
+        "data_integrity",
+        "concurrency",
+        "consistency",
+        "fault_containment",
+        "recovery_safety"
+      ],
+      "activation_triggers": [
+        "state",
+        "invariants",
+        "concurrency",
+        "consistency",
+        "fault/recovery"
+      ],
+      "inputs": [
+        "Source",
+        "Requirement",
+        "Decision",
+        "WorkPackage",
+        "ExecutionReceipt",
+        "Evidence"
+      ],
+      "outputs": [
+        "invariant catalogue",
+        "state/event model",
+        "failure/recovery conditions"
+      ],
+      "dependencies": [
+        "OHPI-SD-03",
+        "OHPI-SD-09"
+      ],
+      "permission_boundary": "READ_ONLY: no repository writes, dependency installation, branch/commit/PR, remote setting, secret, deployment or state-changing external call.",
+      "failure_behavior": "HOLD on source/access ambiguity, incomplete inventory, missing oracle or state drift; preserve unknowns and evidence pointers.",
+      "acceptance_oracle": "state_contract_property_concurrency_fault_and_recovery_tests",
+      "acceptance_criteria": [
+        "invalid transitions detected",
+        "duplicate/replay effects tested",
+        "concurrency/partial failure explicit",
+        "safe recovery"
+      ],
+      "evidence_requirements": [
+        "exact source revision/SHA and domain-map version",
+        "input contract IDs and digests",
+        "oracle and fixture version",
+        "environment/toolchain and parameters",
+        "observable result plus raw-output locator/digest",
+        "limitations and NOT_RUN disposition",
+        "independent reviewer and independence classification when gate requires it"
+      ]
+    },
+    {
+      "domain_id": "OHPI-SD-03",
+      "stage": "stage_1",
+      "stage_role": "primary",
+      "owner_role": "INTERFACE_CONTRACT_ENGINEERING",
+      "lead_skill_family": "CTR-03",
+      "skill_families": [
+        "CTR-03",
+        "ENG-02",
+        "SYSDEV-05",
+        "EXE-07",
+        "VER-08"
+      ],
+      "supported_scope": [
+        "API",
+        "schema",
+        "events",
+        "protocols",
+        "service_boundaries",
+        "versioning",
+        "adapters",
+        "idempotency"
+      ],
+      "activation_triggers": [
+        "API",
+        "schema",
+        "events",
+        "protocols",
+        "compatibility",
+        "idempotency"
+      ],
+      "inputs": [
+        "Source",
+        "Requirement",
+        "WorkPackage",
+        "Decision",
+        "Evidence"
+      ],
+      "outputs": [
+        "interface contract",
+        "schema fixtures",
+        "producer/consumer map",
+        "compatibility matrix"
+      ],
+      "dependencies": [
+        "OHPI-SD-01",
+        "OHPI-SD-02"
+      ],
+      "permission_boundary": "READ_ONLY: no repository writes, dependency installation, branch/commit/PR, remote setting, secret, deployment or state-changing external call.",
+      "failure_behavior": "HOLD on source/access ambiguity, incomplete inventory, missing oracle or state drift; preserve unknowns and evidence pointers.",
+      "acceptance_oracle": "producer_consumer_contract_and_compatibility_tests",
+      "acceptance_criteria": [
+        "consumer/provider compatibility",
+        "negative schema tests",
+        "retry/pagination/idempotency explicit",
+        "interface owner traceable"
+      ],
+      "evidence_requirements": [
+        "exact source revision/SHA and domain-map version",
+        "input contract IDs and digests",
+        "oracle and fixture version",
+        "environment/toolchain and parameters",
+        "observable result plus raw-output locator/digest",
+        "limitations and NOT_RUN disposition",
+        "independent reviewer and independence classification when gate requires it"
+      ]
+    },
+    {
+      "domain_id": "OHPI-SD-04",
+      "stage": "stage_1",
+      "stage_role": "primary",
+      "owner_role": "SOURCE_AND_ENVIRONMENT_INTELLIGENCE",
+      "lead_skill_family": "SRC-01",
+      "skill_families": [
+        "SRC-01",
+        "ENG-02",
+        "SYSDEV-05",
+        "EXE-07",
+        "VER-08"
+      ],
+      "supported_scope": [
+        "OS_runtime",
+        "local_cloud_context",
+        "network",
+        "configuration",
+        "data_classification",
+        "trust_zones",
+        "deployment_constraints"
+      ],
+      "activation_triggers": [
+        "OS/runtime",
+        "environment",
+        "network",
+        "configuration",
+        "trust zone"
+      ],
+      "inputs": [
+        "Intent",
+        "Source",
+        "WorkPackage",
+        "Evidence"
+      ],
+      "outputs": [
+        "environment profile",
+        "reproducibility manifest",
+        "trust boundary map"
+      ],
+      "dependencies": [
+        "OHPI-SD-05"
+      ],
+      "permission_boundary": "READ_ONLY: no repository writes, dependency installation, branch/commit/PR, remote setting, secret, deployment or state-changing external call.",
+      "failure_behavior": "HOLD on source/access ambiguity, incomplete inventory, missing oracle or state drift; preserve unknowns and evidence pointers.",
+      "acceptance_oracle": "environment_reproducibility_and_boundary_tests",
+      "acceptance_criteria": [
+        "environment identified",
+        "unsupported assumptions disclosed",
+        "least privilege and boundary explicit",
+        "Stage I no mutation"
+      ],
+      "evidence_requirements": [
+        "exact source revision/SHA and domain-map version",
+        "input contract IDs and digests",
+        "oracle and fixture version",
+        "environment/toolchain and parameters",
+        "observable result plus raw-output locator/digest",
+        "limitations and NOT_RUN disposition",
+        "independent reviewer and independence classification when gate requires it"
+      ]
+    },
+    {
+      "domain_id": "OHPI-SD-05",
+      "stage": "stage_1",
+      "stage_role": "primary",
+      "owner_role": "TECHNOLOGY_AND_REUSE_ENGINEERING",
+      "lead_skill_family": "FLO-06",
+      "skill_families": [
+        "SRC-01",
+        "FLO-06",
+        "ENG-02",
+        "SYSDEV-05",
+        "VER-08"
+      ],
+      "supported_scope": [
+        "languages_frameworks_libraries",
+        "databases_models_providers",
+        "dependency_health",
+        "license_provenance",
+        "security",
+        "maintenance_horizon",
+        "substitution"
+      ],
+      "activation_triggers": [
+        "language/framework/library",
+        "database/model/provider",
+        "dependency",
+        "license/provenance"
+      ],
+      "inputs": [
+        "Source",
+        "Requirement",
+        "Decision",
+        "WorkPackage",
+        "Evidence"
+      ],
+      "outputs": [
+        "dependency graph",
+        "technology ADR",
+        "license/provenance record",
+        "substitution plan"
+      ],
+      "dependencies": [
+        "OHPI-SD-04",
+        "OHPI-SD-09"
+      ],
+      "permission_boundary": "READ_ONLY: no repository writes, dependency installation, branch/commit/PR, remote setting, secret, deployment or state-changing external call.",
+      "failure_behavior": "HOLD on source/access ambiguity, incomplete inventory, missing oracle or state drift; preserve unknowns and evidence pointers.",
+      "acceptance_oracle": "pinned_poc_license_security_compatibility_and_provenance_checks",
+      "acceptance_criteria": [
+        "direct/transitive dependencies identified",
+        "license/security/maintenance evidence",
+        "workload-based comparison",
+        "unknowns not invented"
+      ],
+      "evidence_requirements": [
+        "exact source revision/SHA and domain-map version",
+        "input contract IDs and digests",
+        "oracle and fixture version",
+        "environment/toolchain and parameters",
+        "observable result plus raw-output locator/digest",
+        "limitations and NOT_RUN disposition",
+        "independent reviewer and independence classification when gate requires it"
+      ]
+    },
+    {
+      "domain_id": "OHPI-SD-06",
+      "stage": "stage_2",
+      "stage_role": "primary",
+      "owner_role": "BUILD_AND_RELEASE_ENGINEERING",
+      "lead_skill_family": "ENG-02",
+      "skill_families": [
+        "ENG-02",
+        "EXE-07",
+        "VER-08",
+        "SYN-09",
+        "SRC-01"
+      ],
+      "supported_scope": [
+        "build_graph",
+        "toolchain",
+        "CI",
+        "packaging",
+        "SBOM",
+        "provenance",
+        "signing",
+        "release",
+        "upgrade",
+        "rollback"
+      ],
+      "activation_triggers": [
+        "build",
+        "CI",
+        "toolchain",
+        "packaging",
+        "SBOM",
+        "release",
+        "rollback"
+      ],
+      "inputs": [
+        "Source",
+        "WorkPackage",
+        "Decision",
+        "AuthorizationReference",
+        "ExecutionReceipt",
+        "Evidence"
+      ],
+      "outputs": [
+        "reproducible build",
+        "artifact manifest",
+        "release record",
+        "rollback plan"
+      ],
+      "dependencies": [
+        "OHPI-SD-03",
+        "OHPI-SD-08",
+        "OHPI-SD-09"
+      ],
+      "permission_boundary": "VALIDATION only by default: named isolated environment, exact target/SHA, bounded allowlist/resource ceilings and explicit authorization for mutation; no inferred production scope.",
+      "failure_behavior": "BLOCKED/HOLD on unmet dependency, unavailable isolation, exceeded scope/budget, failed oracle, stale authorization or missing recovery; preserve sanitized failure and receipt.",
+      "acceptance_oracle": "exact_sha_reproducible_build_supply_chain_and_release_recovery",
+      "acceptance_criteria": [
+        "exact-SHA build",
+        "artifact digest/provenance readback",
+        "clean-checkout reproduction",
+        "controlled upgrade/rollback test"
+      ],
+      "evidence_requirements": [
+        "exact source revision/SHA and domain-map version",
+        "input contract IDs and digests",
+        "oracle and fixture version",
+        "environment/toolchain and parameters",
+        "observable result plus raw-output locator/digest",
+        "limitations and NOT_RUN disposition",
+        "independent reviewer and independence classification when gate requires it"
+      ]
+    },
+    {
+      "domain_id": "OHPI-SD-07",
+      "stage": "stage_1",
+      "stage_role": "primary",
+      "owner_role": "REQUIREMENT_AND_DELIVERY_ENGINEERING",
+      "lead_skill_family": "REQ-04",
+      "skill_families": [
+        "BSO-00",
+        "REQ-04",
+        "AEDC-01",
+        "EXE-07",
+        "SYN-09"
+      ],
+      "supported_scope": [
+        "requirements",
+        "work_packages",
+        "dependency_planning",
+        "bounded_change",
+        "change_impact",
+        "review",
+        "delivery_readiness"
+      ],
+      "activation_triggers": [
+        "intent",
+        "requirements",
+        "work package",
+        "dependency plan",
+        "change impact",
+        "acceptance"
+      ],
+      "inputs": [
+        "Intent",
+        "Source",
+        "Requirement",
+        "WorkPackage",
+        "Decision",
+        "Evidence"
+      ],
+      "outputs": [
+        "traceable requirements",
+        "dependency-aware plan",
+        "impact/risk report",
+        "acceptance/evidence plan"
+      ],
+      "dependencies": [
+        "OHPI-SD-01"
+      ],
+      "permission_boundary": "READ_ONLY: no repository writes, dependency installation, branch/commit/PR, remote setting, secret, deployment or state-changing external call.",
+      "failure_behavior": "HOLD on source/access ambiguity, incomplete inventory, missing oracle or state drift; preserve unknowns and evidence pointers.",
+      "acceptance_oracle": "requirement_source_scope_work_and_acceptance_traceability",
+      "acceptance_criteria": [
+        "each item traces to source/intent",
+        "scope/dependencies/stop conditions explicit",
+        "analysis separate from authorization",
+        "measurable acceptance"
+      ],
+      "evidence_requirements": [
+        "exact source revision/SHA and domain-map version",
+        "input contract IDs and digests",
+        "oracle and fixture version",
+        "environment/toolchain and parameters",
+        "observable result plus raw-output locator/digest",
+        "limitations and NOT_RUN disposition",
+        "independent reviewer and independence classification when gate requires it"
+      ]
+    },
+    {
+      "domain_id": "OHPI-SD-08",
+      "stage": "stage_2",
+      "stage_role": "primary",
+      "owner_role": "PLATFORM_AND_INFRASTRUCTURE_ENGINEERING",
+      "lead_skill_family": "SYSDEV-05",
+      "skill_families": [
+        "SYSDEV-05",
+        "ENG-02",
+        "EXE-07",
+        "VER-08"
+      ],
+      "supported_scope": [
+        "compute",
+        "cloud",
+        "containers",
+        "storage",
+        "network",
+        "orchestration",
+        "IaC",
+        "capacity",
+        "resilience"
+      ],
+      "activation_triggers": [
+        "cloud/platform",
+        "compute/storage/network",
+        "containers",
+        "orchestration",
+        "IaC",
+        "capacity"
+      ],
+      "inputs": [
+        "Source",
+        "WorkPackage",
+        "Decision",
+        "AuthorizationReference",
+        "ExecutionReceipt",
+        "Evidence"
+      ],
+      "outputs": [
+        "topology model",
+        "infrastructure contract",
+        "resource envelope",
+        "recovery topology"
+      ],
+      "dependencies": [
+        "OHPI-SD-04",
+        "OHPI-SD-06",
+        "OHPI-SD-02"
+      ],
+      "permission_boundary": "VALIDATION only by default: named isolated environment, exact target/SHA, bounded allowlist/resource ceilings and explicit authorization for mutation; no inferred production scope.",
+      "failure_behavior": "BLOCKED/HOLD on unmet dependency, unavailable isolation, exceeded scope/budget, failed oracle, stale authorization or missing recovery; preserve sanitized failure and receipt.",
+      "acceptance_oracle": "infrastructure_conformance_least_privilege_load_and_recovery_tests",
+      "acceptance_criteria": [
+        "environment/trust zones named",
+        "permission/resource ceilings",
+        "fault/recovery evidence",
+        "bounded infra changes"
+      ],
+      "evidence_requirements": [
+        "exact source revision/SHA and domain-map version",
+        "input contract IDs and digests",
+        "oracle and fixture version",
+        "environment/toolchain and parameters",
+        "observable result plus raw-output locator/digest",
+        "limitations and NOT_RUN disposition",
+        "independent reviewer and independence classification when gate requires it"
+      ]
+    },
+    {
+      "domain_id": "OHPI-SD-09",
+      "stage": "stage_1",
+      "stage_role": "guardrail",
+      "owner_role": "VERIFICATION_AND_SIMULATION_ENGINEERING",
+      "lead_skill_family": "VER-08",
+      "skill_families": [
+        "VER-08",
+        "SYSDEV-05",
+        "EXE-07",
+        "ENG-02"
+      ],
+      "supported_scope": [
+        "formal_models",
+        "dry_runs",
+        "test_scenarios",
+        "model_checking",
+        "fault_injection",
+        "chaos",
+        "performance_load",
+        "scenario_analysis"
+      ],
+      "activation_triggers": [
+        "test oracle",
+        "formal/state model",
+        "dry run",
+        "simulation",
+        "property/fuzz",
+        "fault injection"
+      ],
+      "inputs": [
+        "Requirement",
+        "WorkPackage",
+        "Decision",
+        "ExecutionReceipt",
+        "Evidence"
+      ],
+      "outputs": [
+        "oracle/fixture set",
+        "scenario plan",
+        "model assumptions/limits",
+        "verification or NOT_RUN report"
+      ],
+      "dependencies": [
+        "OHPI-SD-02",
+        "OHPI-SD-03"
+      ],
+      "permission_boundary": "READ_ONLY: no repository writes, dependency installation, branch/commit/PR, remote setting, secret, deployment or state-changing external call.",
+      "failure_behavior": "HOLD on source/access ambiguity, incomplete inventory, missing oracle or state drift; preserve unknowns and evidence pointers.",
+      "acceptance_oracle": "ground_truth_fixture_oracle_and_simulation_limit_validation",
+      "acceptance_criteria": [
+        "ground truth/toolchain/fixtures explicit",
+        "negative/boundary cases",
+        "simulation not field proof",
+        "NOT_RUN disclosed"
+      ],
+      "evidence_requirements": [
+        "exact source revision/SHA and domain-map version",
+        "input contract IDs and digests",
+        "oracle and fixture version",
+        "environment/toolchain and parameters",
+        "observable result plus raw-output locator/digest",
+        "limitations and NOT_RUN disposition",
+        "independent reviewer and independence classification when gate requires it"
+      ]
+    },
+    {
+      "domain_id": "OHPI-SD-10",
+      "stage": "stage_2",
+      "stage_role": "conditional",
+      "owner_role": "ENGINEERING_ECONOMICS",
+      "lead_skill_family": "REQ-04",
+      "skill_families": [
+        "REQ-04",
+        "FLO-06",
+        "SYSDEV-05",
+        "AEDC-01"
+      ],
+      "supported_scope": [
+        "TCO",
+        "FinOps",
+        "license_cost",
+        "cloud_compute_storage_cost",
+        "capacity_budgets",
+        "effort_tradeoffs",
+        "value_efficiency"
+      ],
+      "activation_triggers": [
+        "TCO",
+        "FinOps",
+        "license cost",
+        "resource budget",
+        "capacity trade-off"
+      ],
+      "inputs": [
+        "Intent",
+        "Requirement",
+        "Decision",
+        "WorkPackage",
+        "Evidence"
+      ],
+      "outputs": [
+        "cost model",
+        "source/assumption register",
+        "resource budget",
+        "scenario comparison"
+      ],
+      "dependencies": [
+        "OHPI-SD-05",
+        "OHPI-SD-08",
+        "OHPI-SD-11"
+      ],
+      "permission_boundary": "VALIDATION only by default: named isolated environment, exact target/SHA, bounded allowlist/resource ceilings and explicit authorization for mutation; no inferred production scope.",
+      "failure_behavior": "BLOCKED/HOLD on unmet dependency, unavailable isolation, exceeded scope/budget, failed oracle, stale authorization or missing recovery; preserve sanitized failure and receipt.",
+      "acceptance_oracle": "source_dated_cost_basis_and_measured_resource_budget",
+      "acceptance_criteria": [
+        "currency/date/region/workload/source recorded",
+        "measured vs estimated separated",
+        "uncertainty disclosed",
+        "resource limits measurable"
+      ],
+      "evidence_requirements": [
+        "exact source revision/SHA and domain-map version",
+        "input contract IDs and digests",
+        "oracle and fixture version",
+        "environment/toolchain and parameters",
+        "observable result plus raw-output locator/digest",
+        "limitations and NOT_RUN disposition",
+        "independent reviewer and independence classification when gate requires it"
+      ]
+    },
+    {
+      "domain_id": "OHPI-SD-11",
+      "stage": "stage_2",
+      "stage_role": "primary",
+      "owner_role": "RELIABILITY_AND_OPERATIONS_ENGINEERING",
+      "lead_skill_family": "SYSDEV-05",
+      "skill_families": [
+        "SYSDEV-05",
+        "VER-08",
+        "SYN-09",
+        "EXE-07"
+      ],
+      "supported_scope": [
+        "observability",
+        "SLI_SLO",
+        "incidents",
+        "maintenance",
+        "service_lifecycle",
+        "capacity",
+        "backup_restore",
+        "disaster_recovery"
+      ],
+      "activation_triggers": [
+        "runtime operations",
+        "logs/metrics/traces",
+        "SLO",
+        "incident",
+        "backup/restore",
+        "DR"
+      ],
+      "inputs": [
+        "Source",
+        "WorkPackage",
+        "Decision",
+        "ExecutionReceipt",
+        "Evidence"
+      ],
+      "outputs": [
+        "observability contract",
+        "runbook/SLO",
+        "incident/recovery report",
+        "operational risks"
+      ],
+      "dependencies": [
+        "OHPI-SD-08",
+        "OHPI-SD-09"
+      ],
+      "permission_boundary": "VALIDATION only by default: named isolated environment, exact target/SHA, bounded allowlist/resource ceilings and explicit authorization for mutation; no inferred production scope.",
+      "failure_behavior": "BLOCKED/HOLD on unmet dependency, unavailable isolation, exceeded scope/budget, failed oracle, stale authorization or missing recovery; preserve sanitized failure and receipt.",
+      "acceptance_oracle": "traceable_operational_test_incident_SLO_and_restore_evidence",
+      "acceptance_criteria": [
+        "telemetry binds to revision/environment",
+        "SLO has workload/threshold/window",
+        "recovery exercised",
+        "privacy-safe logs"
+      ],
+      "evidence_requirements": [
+        "exact source revision/SHA and domain-map version",
+        "input contract IDs and digests",
+        "oracle and fixture version",
+        "environment/toolchain and parameters",
+        "observable result plus raw-output locator/digest",
+        "limitations and NOT_RUN disposition",
+        "independent reviewer and independence classification when gate requires it"
+      ]
+    },
+    {
+      "domain_id": "OHPI-SD-12",
+      "stage": "stage_3",
+      "stage_role": "progressive",
+      "owner_role": "REGENERATIVE_ENGINEERING",
+      "lead_skill_family": "SYN-09",
+      "skill_families": [
+        "SYN-09",
+        "FLO-06",
+        "SYSDEV-05",
+        "REQ-04",
+        "VER-08"
+      ],
+      "supported_scope": [
+        "legacy_reconstruction",
+        "modernization",
+        "refactoring",
+        "migration",
+        "reuse",
+        "deprecation",
+        "recovery",
+        "CVR",
+        "failure_knowledge_preservation"
+      ],
+      "activation_triggers": [
+        "modernization",
+        "reconstruction",
+        "refactoring",
+        "migration",
+        "reuse",
+        "deprecation",
+        "CVR"
+      ],
+      "inputs": [
+        "Source",
+        "Requirement",
+        "Decision",
+        "WorkPackage",
+        "ExecutionReceipt",
+        "Evidence"
+      ],
+      "outputs": [
+        "source lineage",
+        "transformation map",
+        "migration/recovery plan",
+        "CVR/failure knowledge record"
+      ],
+      "dependencies": [
+        "OHPI-SD-02",
+        "OHPI-SD-05",
+        "OHPI-SD-09",
+        "OHPI-SD-11"
+      ],
+      "permission_boundary": "EVOLUTION: lineage-preserving proposal by default; destructive/irreversible transformation needs separately bound authorization and recipient-domain acceptance.",
+      "failure_behavior": "BLOCKED/HOLD on unmet dependency, unavailable isolation, exceeded scope/budget, failed oracle, stale authorization or missing recovery; preserve sanitized failure and receipt.",
+      "acceptance_oracle": "lineage_preservation_transformation_reproducibility_and_recovery",
+      "acceptance_criteria": [
+        "before/after traceable",
+        "invariants/digests recorded",
+        "repeatable or forward-recoverable",
+        "safe negative knowledge retained",
+        "unsafe raw material excluded"
+      ],
+      "evidence_requirements": [
+        "exact source revision/SHA and domain-map version",
+        "input contract IDs and digests",
+        "oracle and fixture version",
+        "environment/toolchain and parameters",
+        "observable result plus raw-output locator/digest",
+        "limitations and NOT_RUN disposition",
+        "independent reviewer and independence classification when gate requires it"
+      ]
+    }
+  ]
+}

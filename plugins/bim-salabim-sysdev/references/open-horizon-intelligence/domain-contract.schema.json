@@ -18,7 +18,10 @@
     "capability_state_axes",
     "environments",
     "roadmap_overlay",
-    "cross_cutting"
+    "cross_cutting",
+    "title",
+    "product",
+    "execution_authority"
   ],
   "properties": {
     "$schema": {
@@ -428,7 +431,43 @@
       }
     },
     "cross_cutting": {
-      "type": "object"
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "AIE",
+        "ECO",
+        "MREP-07",
+        "BSO-00"
+      ],
+      "properties": {
+        "AIE": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ECO": {
+          "type": "string",
+          "minLength": 1
+        },
+        "MREP-07": {
+          "type": "string",
+          "minLength": 1
+        },
+        "BSO-00": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "product": {
+      "type": "string",
+      "minLength": 1
+    },
+    "execution_authority": {
+      "const": "existing_GOV-01_HSO_boundaries"
     }
   }
 }

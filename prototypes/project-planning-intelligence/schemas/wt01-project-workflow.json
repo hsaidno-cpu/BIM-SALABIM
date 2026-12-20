@@ -1,0 +1,27 @@
+{
+  "template_id": "WT-01",
+  "template_version": "0.1.0",
+  "authority_state": "USER_PROVIDED_NORTH_STAR / FIELD_VALIDATION_PENDING",
+  "stages": [
+    {"id":"S00","name":"Brief, brainstorming and discovery","depends_on":[],"outputs":["Project brief","Requirement register","Option log","Design questions"]},
+    {"id":"S01","name":"Research, site and design basis","depends_on":["S00"],"outputs":["Site/context package","Design-basis register","Applicability matrix draft"]},
+    {"id":"S02","name":"Sketching and concept exploration","depends_on":["S01"],"outputs":["Sketches","Diagrams","Massing","Concept options"]},
+    {"id":"S03","name":"Space planning and simple modeling","depends_on":["S02"],"outputs":["Space program","Grids","Levels","Zones","Conceptual model"]},
+    {"id":"S04","name":"Detailed architectural modeling","depends_on":["S03"],"outputs":["Detailed architectural model","Views","Schedules"]},
+    {"id":"S05","name":"Structural engineering and civil works","depends_on":["S04"],"outputs":["Structural/civil models","Calculations or reports where in scope"]},
+    {"id":"S06","name":"MEP systems","depends_on":["S04"],"outputs":["MEP models","Diagrams","Equipment schedules"]},
+    {"id":"S07","name":"Interior and exterior development","depends_on":["S04"],"outputs":["Interior/exterior models","Finishes","Landscape schedules"]},
+    {"id":"S08","name":"Federated model and interdisciplinary coordination","depends_on":["S05","S06","S07"],"outputs":["Federated model","Clash/clearance reports","Issue packages"]},
+    {"id":"S09","name":"Construction drawings and documentation","depends_on":["S08"],"outputs":["Plans","Elevations","Sections","Details","Sheets"]},
+    {"id":"S10","name":"Quantity takeoff, BOQ and cost","depends_on":["S04","S09"],"outputs":["Quantity schedules","BOQ/RAB","Cost analysis"]},
+    {"id":"S11","name":"Standards, specification and quality assurance","depends_on":["S01","S04","S08","S09","S10"],"outputs":["Applicability matrix","Check reports","Deviations","QA record"]},
+    {"id":"S12","name":"Package generation and delivery","depends_on":["S09","S10","S11"],"outputs":["Delivery package","Manifest"]},
+    {"id":"S13","name":"Revision, as-built and handover","depends_on":["S12"],"outputs":["Change-impact report","As-built set","Asset/handover register"]}
+  ],
+  "rules": [
+    "Stages are candidate scope until confirmed for a specific project.",
+    "Missing discipline sources remain NO_SOURCE_PROVIDED; do not invent them.",
+    "A material change creates a new project/plan revision and invalidates dependent outputs.",
+    "The stage map is a workflow template, not a committed schedule."
+  ]
+}

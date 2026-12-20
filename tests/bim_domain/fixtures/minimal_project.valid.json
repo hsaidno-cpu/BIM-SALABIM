@@ -1,0 +1,214 @@
+{
+  "schema_version": "0.1.0",
+  "project": {
+    "project_id": "550e8400-e29b-41d4-a716-446655440000",
+    "name": "Minimal Residential Project",
+    "project_revision": 1,
+    "status": "DESIGN",
+    "external_ids": []
+  },
+  "model_revision": {
+    "revision_id": "550e8400-e29b-41d4-a716-446655440001",
+    "revision_number": 1,
+    "parent_revision_id": null,
+    "schema_version": "0.1.0",
+    "created_at": "2026-12-20T00:00:00Z",
+    "content_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "units": {
+    "length": {
+      "canonical_symbol": "m",
+      "dimension": "LENGTH",
+      "source_unit": "mm",
+      "display_unit": "mm"
+    },
+    "area": {
+      "canonical_symbol": "m2",
+      "dimension": "AREA",
+      "source_unit": "m2",
+      "display_unit": "m2"
+    },
+    "volume": {
+      "canonical_symbol": "m3",
+      "dimension": "VOLUME",
+      "source_unit": "m3",
+      "display_unit": "m3"
+    },
+    "angle": {
+      "canonical_symbol": "rad",
+      "dimension": "ANGLE",
+      "source_unit": "deg",
+      "display_unit": "deg"
+    },
+    "mass": {
+      "canonical_symbol": "kg",
+      "dimension": "MASS",
+      "source_unit": "kg",
+      "display_unit": "kg"
+    }
+  },
+  "coordinate_system": {
+    "coordinate_system_id": "LOCAL-1",
+    "name": "Project Local Coordinates",
+    "kind": "LOCAL",
+    "linear_unit": "m",
+    "axis_order": [
+      "X",
+      "Y",
+      "Z"
+    ],
+    "origin_m": [
+      0,
+      0,
+      0
+    ],
+    "transform_to_world": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "horizontal_crs": null,
+    "vertical_datum": null,
+    "precision_tolerance_m": 0.001
+  },
+  "spatial_entities": [
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440002",
+      "entity_kind": "SITE",
+      "name": "Site 01",
+      "parent_ref": null,
+      "property_set_refs": [],
+      "classification_refs": [],
+      "source_reference_refs": []
+    },
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440003",
+      "entity_kind": "BUILDING",
+      "name": "Building A",
+      "parent_ref": "550e8400-e29b-41d4-a716-446655440002",
+      "property_set_refs": [],
+      "classification_refs": [],
+      "source_reference_refs": []
+    },
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440004",
+      "entity_kind": "STOREY",
+      "name": "Ground Floor",
+      "parent_ref": "550e8400-e29b-41d4-a716-446655440003",
+      "property_set_refs": [],
+      "classification_refs": [],
+      "source_reference_refs": []
+    },
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440005",
+      "entity_kind": "SPACE",
+      "name": "Living Room",
+      "parent_ref": "550e8400-e29b-41d4-a716-446655440004",
+      "property_set_refs": [],
+      "classification_refs": [],
+      "source_reference_refs": []
+    }
+  ],
+  "element_types": [
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440006",
+      "name": "External Wall 150mm",
+      "element_class": "WALL",
+      "property_set_refs": [],
+      "material_refs": [],
+      "source_reference_refs": []
+    }
+  ],
+  "materials": [
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440007",
+      "name": "Concrete Block",
+      "property_set_refs": [],
+      "source_reference_refs": []
+    }
+  ],
+  "property_sets": [
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440008",
+      "name": "Pset_WallCommon",
+      "properties": [
+        {
+          "name": "IsExternal",
+          "value_type": "BOOLEAN",
+          "value": true,
+          "mapping_status": "EXACT"
+        },
+        {
+          "name": "ThermalTransmittance",
+          "value_type": "NUMBER",
+          "value": 0.45,
+          "unit": "W/(m2.K)",
+          "mapping_status": "MAPPED"
+        }
+      ],
+      "source_reference_refs": []
+    }
+  ],
+  "elements": [
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440009",
+      "name": "Wall 01",
+      "element_class": "WALL",
+      "type_ref": "550e8400-e29b-41d4-a716-446655440006",
+      "spatial_container_ref": "550e8400-e29b-41d4-a716-446655440004",
+      "material_refs": [
+        "550e8400-e29b-41d4-a716-446655440007"
+      ],
+      "property_set_refs": [
+        "550e8400-e29b-41d4-a716-446655440008"
+      ],
+      "geometry_ref": "550e8400-e29b-41d4-a716-446655440010",
+      "source_reference_refs": [],
+      "external_ids": [
+        {
+          "system": "IFC",
+          "value": "3p0m9$2fH0wA4rTQm9X1Ab"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440011",
+      "relationship_type": "SPATIAL_CONTAINS",
+      "source_ref": "550e8400-e29b-41d4-a716-446655440004",
+      "target_ref": "550e8400-e29b-41d4-a716-446655440009"
+    },
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440012",
+      "relationship_type": "DEFINES_TYPE",
+      "source_ref": "550e8400-e29b-41d4-a716-446655440009",
+      "target_ref": "550e8400-e29b-41d4-a716-446655440006"
+    }
+  ],
+  "geometry_representations": [
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440010",
+      "representation_kind": "PARAMETRIC",
+      "source_definition_ref": "wall-definition:01",
+      "geometry_adapter": "archi-native-primitives",
+      "adapter_version": "0.1.0",
+      "precision_tolerance_m": 0.001
+    }
+  ],
+  "source_references": [],
+  "validation_records": []
+}

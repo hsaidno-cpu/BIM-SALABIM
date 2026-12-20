@@ -57,7 +57,27 @@
       ]
     },
     "revision": {
-      "type": "object"
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["revision_id", "ref", "commit_sha"],
+      "properties": {
+        "revision_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commit_sha": {
+          "type": "string",
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+        },
+        "blob_sha": {
+          "type": "string",
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+        }
+      }
     },
     "retrieved_at": {
       "type": "string",

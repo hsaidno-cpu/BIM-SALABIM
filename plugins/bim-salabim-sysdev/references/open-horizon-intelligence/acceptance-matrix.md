@@ -1,7 +1,7 @@
 # OHPI-SYSDEV Acceptance Matrix
 
 **Version:** 0.2.0
-**Status:** Contract test definitions; T01–T28 remain NOT_RUN until executed and recorded.
+**Status:** Contract test definitions; T01–T34 remain NOT_RUN until executed and recorded.
 **Parent specification:** `README.md`
 **Rule:** a PASS applies only to the exact capability, contract, repository SHA, fixture, environment and scope tested.
 

@@ -22,7 +22,9 @@ This directory contains the Git-backed engineering reference derived from the cu
 | [ARCHI Native BIM Domain Model](architecture/bim-domain-model-v0.1.md) | Native semantic model, identity, relationships, units, coordinates, geometry and IFC-loss boundaries |
 | [Native BIM Domain Contracts](contracts/bim-domain/README.md) | Machine-readable project-model schema and semantic validation tests |
 | [UMMA geometry architecture](architecture/universal-modeling-mode-architecture-v0.1.md) | Nine-mode modeling architecture, precision, provider contracts, adaptive selection and future mode adoption |
-| [UMMA machine-readable geometry contracts](contracts/geometry/README.md) | Geometry mode/provider manifests, initial mode registry and conformance tests |
+| [UMMA machine-readable geometry contracts](contracts/geometry/README.md) | Mode/provider manifests, provider candidate assessment, registry/resolver reference prototype and tests |
+| [UMMA FLOSS provider evaluation](research/umma-floss-provider-evaluation-v0.1.md) | Preliminary FLOSS licence, precision, scope and adoption assessment for geometry providers |
+| [UMMA geometry runtime reference prototype](../prototypes/geometry-mode-runtime/README.md) | Registry, fail-closed resolver and BIM identity/representation lineage reference implementation |
 | [Canonical SYSDEV Package Architecture](orchestrator/sysdev-plugin-architecture.md) | Canonical SYSDEV package and identity migration |
 | [SYSDEV Package Identity ADR](adr/ADR-SYSDEV-001-CANONICAL-PACKAGE-IDENTITY.md) | Decision, compatibility, release path and legacy package disposition |
 | [Adaptive Cross-Synch ARCHI ↔ SYSDEV](architecture/adaptive-cross-synch-archi-sysdev.md) | Reciprocal pattern transfers, shared learning contract and recipient-domain validation |

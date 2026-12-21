@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import re
 from typing import Any, Mapping
 
 from .registry import ModeRegistry
@@ -13,6 +14,8 @@ _EVIDENCE = (
     "schema_validation", "positive_fixtures", "negative_fixtures",
     "precision_benchmark", "performance_benchmark", "independent_review", "host_invocation",
 )
+_SHA256 = re.compile(r"^sha256:[0-9a-fA-F]{64}$")
+_COMMIT = re.compile(r"^(?:[0-9a-fA-F]{40}|[0-9a-fA-F]{64})$")
 _PREDICATE = {
     "FLOATING_POINT": {"FLOATING_POINT", "INTERVAL_BOUNDED", "FILTERED_EXACT", "EXACT"},
     "INTERVAL_BOUNDED": {"INTERVAL_BOUNDED", "FILTERED_EXACT", "EXACT"},
@@ -92,7 +95,9 @@ def _provider_reasons(mode: Mapping[str, Any], provider: Mapping[str, Any], requ
     for key in ("locator", "revision", "digest"):
         if not source.get(key):
             reasons.append(f"SOURCE_{key.upper()}_MISSING")
-    if source.get("digest") and not str(source["digest"]).startswith("sha256:"):
+    if source.get("revision") and not _COMMIT.fullmatch(str(source["revision"])):
+        reasons.append("SOURCE_REVISION_NOT_IMMUTABLE_COMMIT")
+    if source.get("digest") and not _SHA256.fullmatch(str(source["digest"])):
         reasons.append("SOURCE_DIGEST_NOT_SHA256")
     if runtime.get("execution_ready") is not True or provider.get("execution_enabled") is not True:
         reasons.append("EXECUTION_NOT_ENABLED_OR_READY")

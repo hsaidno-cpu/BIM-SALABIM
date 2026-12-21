@@ -1,0 +1,435 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/main/docs/contracts/geometry/geometry-provider-manifest.schema.json",
+  "title": "BSA UMMA Geometry Provider Manifest",
+  "description": "Versioned adapter/provider contract. Registration does not imply execution readiness, license clearance or accepted capability.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifest_version",
+    "provider_id",
+    "provider_version",
+    "api_compatibility",
+    "supported_mode_ids",
+    "source",
+    "license",
+    "runtime",
+    "capabilities",
+    "precision_contract",
+    "resource_profile",
+    "evidence",
+    "lifecycle_status",
+    "execution_enabled"
+  ],
+  "properties": {
+    "manifest_version": {
+      "const": "1.0.0"
+    },
+    "provider_id": {
+      "type": "string",
+      "pattern": "^provider\\.[a-z0-9_.-]+$"
+    },
+    "provider_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?$"
+    },
+    "api_compatibility": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "supported_mode_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^bsa\\.mode\\.[a-z0-9_]+$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "locator",
+        "revision",
+        "digest"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "EXAMPLE_ONLY",
+            "UPSTREAM_REPOSITORY",
+            "VENDORED_SOURCE",
+            "REMOTE_SERVICE"
+          ]
+        },
+        "locator": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 2048
+        },
+        "revision": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 256
+        },
+        "digest": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(sha256:[0-9a-fA-F]{64})?$"
+        }
+      }
+    },
+    "license": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "review_status",
+        "identifier",
+        "scope"
+      ],
+      "properties": {
+        "review_status": {
+          "enum": [
+            "NOT_REVIEWED",
+            "REVIEWED_COMPATIBLE",
+            "REVIEWED_RESTRICTED",
+            "UNKNOWN"
+          ]
+        },
+        "identifier": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 256
+        },
+        "scope": {
+          "enum": [
+            "LIBRARY",
+            "PACKAGE",
+            "SERVICE",
+            "EXAMPLE_ONLY",
+            "UNKNOWN"
+          ]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "execution",
+        "platforms",
+        "isolation",
+        "execution_ready"
+      ],
+      "properties": {
+        "execution": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "NATIVE_WORKER",
+              "WASM_COMPONENT",
+              "REMOTE_SERVICE"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "platforms": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "isolation": {
+          "enum": [
+            "SANDBOXED",
+            "PROCESS_ISOLATED",
+            "CONTAINER_ISOLATED",
+            "REMOTE_BOUNDARY",
+            "NOT_DECLARED"
+          ]
+        },
+        "execution_ready": {
+          "type": "boolean"
+        }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operations",
+        "input_definition_kinds",
+        "output_representation_kinds"
+      ],
+      "properties": {
+        "operations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "input_definition_kinds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "output_representation_kinds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "unsupported_scope": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "precision_contract": {
+      "$ref": "#/$defs/precision_contract"
+    },
+    "resource_profile": {
+      "$ref": "#/$defs/resource_profile"
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_validation",
+        "positive_fixtures",
+        "negative_fixtures",
+        "precision_benchmark",
+        "performance_benchmark",
+        "independent_review",
+        "host_invocation"
+      ],
+      "properties": {
+        "schema_validation": {
+          "enum": [
+            "NOT_RUN",
+            "PASS",
+            "FAIL"
+          ]
+        },
+        "positive_fixtures": {
+          "enum": [
+            "NOT_RUN",
+            "PASS",
+            "FAIL"
+          ]
+        },
+        "negative_fixtures": {
+          "enum": [
+            "NOT_RUN",
+            "PASS",
+            "FAIL"
+          ]
+        },
+        "precision_benchmark": {
+          "enum": [
+            "NOT_RUN",
+            "PASS",
+            "FAIL"
+          ]
+        },
+        "performance_benchmark": {
+          "enum": [
+            "NOT_RUN",
+            "PASS",
+            "FAIL"
+          ]
+        },
+        "independent_review": {
+          "enum": [
+            "NOT_RUN",
+            "PASS",
+            "FAIL"
+          ]
+        },
+        "host_invocation": {
+          "enum": [
+            "NOT_RUN",
+            "PASS",
+            "FAIL"
+          ]
+        }
+      }
+    },
+    "lifecycle_status": {
+      "enum": [
+        "PROPOSED",
+        "DISCOVERED",
+        "ANALYZED",
+        "IMPLEMENTED",
+        "TESTED",
+        "VERIFIED",
+        "HOST_VERIFIED",
+        "ACCEPTED",
+        "DEFERRED"
+      ]
+    },
+    "execution_enabled": {
+      "type": "boolean"
+    },
+    "extensions": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "precision_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "coordinate_storage",
+        "predicate_precision",
+        "construction_precision",
+        "fractional_digits_preservation_target",
+        "preserve_source_decimal_lexeme",
+        "rounding_policy",
+        "tolerance_policy",
+        "approximation_error_bound_required"
+      ],
+      "properties": {
+        "coordinate_storage": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "DECIMAL_STRING",
+              "FIXED_POINT_INTEGER",
+              "ARBITRARY_INTEGER",
+              "RATIONAL",
+              "BINARY64",
+              "INTERVAL",
+              "EXACT_NUMBER"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "predicate_precision": {
+          "enum": [
+            "FLOATING_POINT",
+            "FILTERED_EXACT",
+            "EXACT",
+            "INTERVAL_BOUNDED",
+            "UNKNOWN"
+          ]
+        },
+        "construction_precision": {
+          "enum": [
+            "FLOATING_POINT",
+            "FILTERED_EXACT",
+            "EXACT",
+            "RATIONAL_EXACT",
+            "ALGEBRAIC_EXACT",
+            "APPROXIMATED",
+            "UNKNOWN"
+          ]
+        },
+        "fractional_digits_preservation_target": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 10000
+        },
+        "preserve_source_decimal_lexeme": {
+          "const": true
+        },
+        "rounding_policy": {
+          "const": "EXPLICIT_ONLY"
+        },
+        "tolerance_policy": {
+          "enum": [
+            "PER_OPERATION",
+            "PER_GEOMETRY_CLASS",
+            "PROVIDER_DEFAULT_DECLARED"
+          ]
+        },
+        "approximation_error_bound_required": {
+          "const": true
+        },
+        "max_significant_digits": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000
+        }
+      }
+    },
+    "resource_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cpu_profile",
+        "memory_profile",
+        "gpu_profile",
+        "resource_measurement_state"
+      ],
+      "properties": {
+        "cpu_profile": {
+          "enum": [
+            "LOW",
+            "MEDIUM",
+            "HIGH",
+            "PROVIDER_DECLARED",
+            "UNKNOWN"
+          ]
+        },
+        "memory_profile": {
+          "enum": [
+            "LOW",
+            "MEDIUM",
+            "HIGH",
+            "SPARSE_OPTIMIZED",
+            "PROVIDER_DECLARED",
+            "UNKNOWN"
+          ]
+        },
+        "gpu_profile": {
+          "enum": [
+            "NOT_REQUIRED",
+            "OPTIONAL",
+            "RECOMMENDED",
+            "REQUIRED",
+            "UNKNOWN"
+          ]
+        },
+        "resource_measurement_state": {
+          "enum": [
+            "NOT_MEASURED",
+            "ESTIMATED",
+            "BENCHMARKED"
+          ]
+        },
+        "peak_ram_mb": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

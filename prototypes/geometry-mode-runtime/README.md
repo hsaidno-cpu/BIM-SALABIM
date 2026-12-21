@@ -1,7 +1,7 @@
 # UMMA Geometry Mode Runtime — Reference Prototype
 
-**Version:** 0.1.0  
-**Maturity:** executable reference prototype; not a production BSA runtime.  
+**Version:** 0.1.0
+**Maturity:** executable reference prototype; not a production BSA runtime.
 **Dependencies:** Python 3.11+ standard library only.
 
 This isolated package implements:

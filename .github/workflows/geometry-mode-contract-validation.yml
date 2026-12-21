@@ -6,7 +6,10 @@ on:
     paths:
       - "docs/architecture/universal-modeling-mode-architecture-v0.1.md"
       - "docs/contracts/geometry/**"
+      - "docs/research/umma-floss-provider-evaluation-v0.1.md"
+      - "prototypes/geometry-mode-runtime/**"
       - "tests/geometry/**"
+      - "tests/geometry_runtime/**"
       - ".github/workflows/geometry-mode-contract-validation.yml"
       - "tools/project_planning/requirements-test.txt"
   workflow_dispatch:
@@ -20,9 +23,9 @@ concurrency:
 
 jobs:
   validate:
-    name: Validate UMMA mode/provider contracts
+    name: Validate UMMA contracts and reference runtime
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - name: Checkout exact triggering source revision
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -40,3 +43,8 @@ jobs:
 
       - name: Validate UMMA contracts and catalog
         run: python -m unittest discover -s tests/geometry -p "test_*.py" -v
+
+      - name: Validate registry, resolver and BIM representation lineage
+        env:
+          PYTHONPATH: prototypes/geometry-mode-runtime/src
+        run: python -m unittest discover -s tests/geometry_runtime -p "test_*.py" -v

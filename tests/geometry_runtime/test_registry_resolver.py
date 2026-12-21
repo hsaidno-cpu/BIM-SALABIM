@@ -123,7 +123,7 @@ class RegistryTests(unittest.TestCase):
             )
 
     def test_default_pointer_must_match_exactly_one_recommended_mode(self):
-        mode = make_mode()
+        mode = make_mode(binding="UNSELECTED")
         with self.assertRaisesRegex(RegistryError, "Default pointer"):
             ModeRegistry.from_documents({"modes": [mode], "recommended_project_default_mode_id": HYBRID})
 
@@ -132,8 +132,9 @@ class RegistryTests(unittest.TestCase):
         with self.assertRaisesRegex(RegistryError, "unknown provider"):
             ModeRegistry.from_documents({"modes": [mode], "recommended_project_default_mode_id": MODE})
         provider = make_provider(modes=[HYBRID])
+        empty_mode = make_mode(binding="UNSELECTED")
         with self.assertRaisesRegex(RegistryError, "unknown modes"):
-            ModeRegistry.from_documents({"modes": [make_mode()], "recommended_project_default_mode_id": MODE}, [provider])
+            ModeRegistry.from_documents({"modes": [empty_mode], "recommended_project_default_mode_id": MODE}, [provider])
 
 
 class ResolverTests(unittest.TestCase):

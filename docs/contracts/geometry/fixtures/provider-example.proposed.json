@@ -1,0 +1,76 @@
+{
+  "manifest_version": "1.0.0",
+  "provider_id": "provider.example.unimplemented",
+  "provider_version": "0.0.0",
+  "api_compatibility": "1.x",
+  "supported_mode_ids": [
+    "bsa.mode.frep"
+  ],
+  "source": {
+    "kind": "EXAMPLE_ONLY",
+    "locator": null,
+    "revision": null,
+    "digest": null
+  },
+  "license": {
+    "review_status": "NOT_REVIEWED",
+    "identifier": null,
+    "scope": "EXAMPLE_ONLY",
+    "notes": "Schema fixture only. Not an upstream library, not installable and not executable."
+  },
+  "runtime": {
+    "execution": [
+      "NATIVE_WORKER"
+    ],
+    "platforms": [],
+    "isolation": "NOT_DECLARED",
+    "execution_ready": false
+  },
+  "capabilities": {
+    "operations": [
+      "evaluate_field",
+      "derive_representation"
+    ],
+    "input_definition_kinds": [
+      "FUNCTIONAL_EXPRESSION"
+    ],
+    "output_representation_kinds": [
+      "IMPLICIT_FIELD",
+      "TESSELLATION"
+    ],
+    "unsupported_scope": [
+      "Production modeling",
+      "Unverified precision-sensitive construction"
+    ]
+  },
+  "precision_contract": {
+    "coordinate_storage": [
+      "DECIMAL_STRING",
+      "RATIONAL"
+    ],
+    "predicate_precision": "UNKNOWN",
+    "construction_precision": "UNKNOWN",
+    "fractional_digits_preservation_target": 12,
+    "preserve_source_decimal_lexeme": true,
+    "rounding_policy": "EXPLICIT_ONLY",
+    "tolerance_policy": "PER_OPERATION",
+    "approximation_error_bound_required": true
+  },
+  "resource_profile": {
+    "cpu_profile": "UNKNOWN",
+    "memory_profile": "UNKNOWN",
+    "gpu_profile": "UNKNOWN",
+    "resource_measurement_state": "NOT_MEASURED"
+  },
+  "evidence": {
+    "schema_validation": "NOT_RUN",
+    "positive_fixtures": "NOT_RUN",
+    "negative_fixtures": "NOT_RUN",
+    "precision_benchmark": "NOT_RUN",
+    "performance_benchmark": "NOT_RUN",
+    "independent_review": "NOT_RUN",
+    "host_invocation": "NOT_RUN"
+  },
+  "lifecycle_status": "PROPOSED",
+  "execution_enabled": false
+}

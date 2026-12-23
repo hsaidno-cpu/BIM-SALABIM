@@ -158,9 +158,7 @@
             ]
           }
         },
-        "required": [
-          "operation"
-        ]
+        "required": ["operation"]
       },
       "then": {
         "properties": {
@@ -172,6 +170,7 @@
         "required": [
           "authorization_reference_id"
         ]
+        "required": ["authorization_reference_id"]
       }
     }
   ]

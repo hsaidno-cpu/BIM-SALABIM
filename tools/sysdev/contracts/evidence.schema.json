@@ -127,6 +127,10 @@
             "string",
             "null"
           ]
+      "required": ["identity", "role", "independence"],
+      "properties": {
+        "identity": {
+          "type": ["string", "null"]
         },
         "role": {
           "type": "string",
@@ -139,6 +143,7 @@
             "NOT_REVIEWED",
             "REVIEWED"
           ]
+          "enum": ["INDEPENDENT", "SELF_REVIEW", "NOT_REVIEWED", "CONFLICTED"]
         }
       }
     },

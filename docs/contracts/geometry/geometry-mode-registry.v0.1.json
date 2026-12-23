@@ -1,0 +1,540 @@
+{
+  "schema_version": "0.1.0",
+  "registry_id": "bsa.umma.mode-registry",
+  "status": "PROPOSED",
+  "recommended_project_default_mode_id": "bsa.mode.hybrid_adaptive",
+  "provider_bindings": [],
+  "modes": [
+    {
+      "manifest_version": "1.0.0",
+      "mode_id": "bsa.mode.cad",
+      "display_name": "CAD",
+      "mode_version": "0.1.0",
+      "mode_class": "AUTHORING_WORKBENCH",
+      "purpose": "Sketching, constraints, dimensions, drafting and technical drawing",
+      "definition_kinds": [
+        "SKETCH"
+      ],
+      "derived_representation_kinds": [
+        "PARAMETRIC",
+        "CURVE",
+        "SURFACE",
+        "TESSELLATION",
+        "BOUNDING_BOX"
+      ],
+      "capabilities": {
+        "operations": [
+          "sketch",
+          "dimension",
+          "constrain",
+          "draft",
+          "annotate"
+        ],
+        "authoring": true,
+        "composable": true,
+        "incremental_evaluation": true
+      },
+      "precision_contract": {
+        "coordinate_storage": [
+          "DECIMAL_STRING",
+          "FIXED_POINT_INTEGER",
+          "ARBITRARY_INTEGER",
+          "RATIONAL",
+          "BINARY64"
+        ],
+        "predicate_precision": "UNKNOWN",
+        "construction_precision": "UNKNOWN",
+        "fractional_digits_preservation_target": 12,
+        "preserve_source_decimal_lexeme": true,
+        "rounding_policy": "EXPLICIT_ONLY",
+        "tolerance_policy": "PER_OPERATION",
+        "approximation_error_bound_required": true,
+        "notes": "Mode-level target only. Provider-specific exactness and numeric range must be declared and tested."
+      },
+      "resource_profile": {
+        "cpu_profile": "LOW",
+        "memory_profile": "LOW",
+        "gpu_profile": "NOT_REQUIRED",
+        "resource_measurement_state": "NOT_MEASURED"
+      },
+      "provider_binding": {
+        "status": "UNSELECTED",
+        "provider_ids": []
+      },
+      "lifecycle_status": "PROPOSED",
+      "recommended_project_default": false
+    },
+    {
+      "manifest_version": "1.0.0",
+      "mode_id": "bsa.mode.solid",
+      "display_name": "Solid",
+      "mode_version": "0.1.0",
+      "mode_class": "EXPLICIT_GEOMETRY",
+      "purpose": "Explicit solid and topological modeling including B-rep and Boolean operations",
+      "definition_kinds": [
+        "BREP"
+      ],
+      "derived_representation_kinds": [
+        "BREP",
+        "CURVE",
+        "SURFACE",
+        "TESSELLATION",
+        "BOUNDING_BOX"
+      ],
+      "capabilities": {
+        "operations": [
+          "extrude",
+          "revolve",
+          "sweep",
+          "loft",
+          "boolean_union",
+          "boolean_difference",
+          "validate_topology"
+        ],
+        "authoring": true,
+        "composable": true,
+        "incremental_evaluation": false
+      },
+      "precision_contract": {
+        "coordinate_storage": [
+          "DECIMAL_STRING",
+          "FIXED_POINT_INTEGER",
+          "ARBITRARY_INTEGER",
+          "RATIONAL",
+          "BINARY64"
+        ],
+        "predicate_precision": "UNKNOWN",
+        "construction_precision": "UNKNOWN",
+        "fractional_digits_preservation_target": 12,
+        "preserve_source_decimal_lexeme": true,
+        "rounding_policy": "EXPLICIT_ONLY",
+        "tolerance_policy": "PER_OPERATION",
+        "approximation_error_bound_required": true,
+        "notes": "Mode-level target only. Provider-specific exactness and numeric range must be declared and tested."
+      },
+      "resource_profile": {
+        "cpu_profile": "HIGH",
+        "memory_profile": "HIGH",
+        "gpu_profile": "OPTIONAL",
+        "resource_measurement_state": "NOT_MEASURED"
+      },
+      "provider_binding": {
+        "status": "UNSELECTED",
+        "provider_ids": []
+      },
+      "lifecycle_status": "PROPOSED",
+      "recommended_project_default": false
+    },
+    {
+      "manifest_version": "1.0.0",
+      "mode_id": "bsa.mode.mesh",
+      "display_name": "Mesh",
+      "mode_version": "0.1.0",
+      "mode_class": "EXPLICIT_GEOMETRY",
+      "purpose": "Polygonal editing, tessellated representation, LOD and display",
+      "definition_kinds": [
+        "MESH"
+      ],
+      "derived_representation_kinds": [
+        "TESSELLATION",
+        "BOUNDING_BOX"
+      ],
+      "capabilities": {
+        "operations": [
+          "vertex_edit",
+          "remesh",
+          "decimate",
+          "subdivide",
+          "derive_lod",
+          "instance"
+        ],
+        "authoring": true,
+        "composable": true,
+        "incremental_evaluation": true
+      },
+      "precision_contract": {
+        "coordinate_storage": [
+          "DECIMAL_STRING",
+          "FIXED_POINT_INTEGER",
+          "ARBITRARY_INTEGER",
+          "RATIONAL",
+          "BINARY64"
+        ],
+        "predicate_precision": "UNKNOWN",
+        "construction_precision": "UNKNOWN",
+        "fractional_digits_preservation_target": 12,
+        "preserve_source_decimal_lexeme": true,
+        "rounding_policy": "EXPLICIT_ONLY",
+        "tolerance_policy": "PER_OPERATION",
+        "approximation_error_bound_required": true,
+        "notes": "Mode-level target only. Provider-specific exactness and numeric range must be declared and tested."
+      },
+      "resource_profile": {
+        "cpu_profile": "MEDIUM",
+        "memory_profile": "MEDIUM",
+        "gpu_profile": "OPTIONAL",
+        "resource_measurement_state": "NOT_MEASURED"
+      },
+      "provider_binding": {
+        "status": "UNSELECTED",
+        "provider_ids": []
+      },
+      "lifecycle_status": "PROPOSED",
+      "recommended_project_default": false
+    },
+    {
+      "manifest_version": "1.0.0",
+      "mode_id": "bsa.mode.frep",
+      "display_name": "F-Rep",
+      "mode_version": "0.1.0",
+      "mode_class": "FUNCTIONAL_GEOMETRY",
+      "purpose": "Functional mathematical expressions and compositional geometry",
+      "definition_kinds": [
+        "FUNCTIONAL_EXPRESSION"
+      ],
+      "derived_representation_kinds": [
+        "IMPLICIT_FIELD",
+        "TESSELLATION",
+        "BOUNDING_BOX"
+      ],
+      "capabilities": {
+        "operations": [
+          "compose_function",
+          "transform",
+          "blend",
+          "evaluate_field",
+          "extract_surface"
+        ],
+        "authoring": true,
+        "composable": true,
+        "incremental_evaluation": true
+      },
+      "precision_contract": {
+        "coordinate_storage": [
+          "DECIMAL_STRING",
+          "FIXED_POINT_INTEGER",
+          "ARBITRARY_INTEGER",
+          "RATIONAL",
+          "BINARY64"
+        ],
+        "predicate_precision": "UNKNOWN",
+        "construction_precision": "UNKNOWN",
+        "fractional_digits_preservation_target": 12,
+        "preserve_source_decimal_lexeme": true,
+        "rounding_policy": "EXPLICIT_ONLY",
+        "tolerance_policy": "PER_OPERATION",
+        "approximation_error_bound_required": true,
+        "notes": "Mode-level target only. Provider-specific exactness and numeric range must be declared and tested."
+      },
+      "resource_profile": {
+        "cpu_profile": "MEDIUM",
+        "memory_profile": "MEDIUM",
+        "gpu_profile": "OPTIONAL",
+        "resource_measurement_state": "NOT_MEASURED"
+      },
+      "provider_binding": {
+        "status": "UNSELECTED",
+        "provider_ids": []
+      },
+      "lifecycle_status": "PROPOSED",
+      "recommended_project_default": false
+    },
+    {
+      "manifest_version": "1.0.0",
+      "mode_id": "bsa.mode.dpgg",
+      "display_name": "DPGG",
+      "mode_version": "0.1.0",
+      "mode_class": "CONSTRUCTION_GRAPH",
+      "purpose": "Declarative parametric definitions, constraints, dependency propagation and incremental evaluation",
+      "definition_kinds": [
+        "PARAMETRIC_FEATURE_GRAPH"
+      ],
+      "derived_representation_kinds": [
+        "PARAMETRIC",
+        "BREP",
+        "SURFACE",
+        "TESSELLATION",
+        "BOUNDING_BOX"
+      ],
+      "capabilities": {
+        "operations": [
+          "define_node",
+          "solve_constraints",
+          "invalidate_dependencies",
+          "incremental_evaluate",
+          "derive_representation"
+        ],
+        "authoring": true,
+        "composable": true,
+        "incremental_evaluation": true
+      },
+      "precision_contract": {
+        "coordinate_storage": [
+          "DECIMAL_STRING",
+          "FIXED_POINT_INTEGER",
+          "ARBITRARY_INTEGER",
+          "RATIONAL",
+          "BINARY64"
+        ],
+        "predicate_precision": "UNKNOWN",
+        "construction_precision": "UNKNOWN",
+        "fractional_digits_preservation_target": 12,
+        "preserve_source_decimal_lexeme": true,
+        "rounding_policy": "EXPLICIT_ONLY",
+        "tolerance_policy": "PER_OPERATION",
+        "approximation_error_bound_required": true,
+        "notes": "Mode-level target only. Provider-specific exactness and numeric range must be declared and tested."
+      },
+      "resource_profile": {
+        "cpu_profile": "LOW",
+        "memory_profile": "LOW",
+        "gpu_profile": "NOT_REQUIRED",
+        "resource_measurement_state": "NOT_MEASURED"
+      },
+      "provider_binding": {
+        "status": "UNSELECTED",
+        "provider_ids": []
+      },
+      "lifecycle_status": "PROPOSED",
+      "recommended_project_default": false
+    },
+    {
+      "manifest_version": "1.0.0",
+      "mode_id": "bsa.mode.im_sdf",
+      "display_name": "IM/SDF",
+      "mode_version": "0.1.0",
+      "mode_class": "IMPLICIT_GEOMETRY",
+      "purpose": "Implicit surfaces and signed-distance/implicit fields with explicit sampling/error bounds",
+      "definition_kinds": [
+        "IMPLICIT_FIELD"
+      ],
+      "derived_representation_kinds": [
+        "IMPLICIT_FIELD",
+        "TESSELLATION",
+        "BOUNDING_BOX"
+      ],
+      "capabilities": {
+        "operations": [
+          "evaluate_field",
+          "implicit_union",
+          "implicit_difference",
+          "sample_field",
+          "extract_surface"
+        ],
+        "authoring": true,
+        "composable": true,
+        "incremental_evaluation": true
+      },
+      "precision_contract": {
+        "coordinate_storage": [
+          "DECIMAL_STRING",
+          "FIXED_POINT_INTEGER",
+          "ARBITRARY_INTEGER",
+          "RATIONAL",
+          "BINARY64"
+        ],
+        "predicate_precision": "UNKNOWN",
+        "construction_precision": "UNKNOWN",
+        "fractional_digits_preservation_target": 12,
+        "preserve_source_decimal_lexeme": true,
+        "rounding_policy": "EXPLICIT_ONLY",
+        "tolerance_policy": "PER_OPERATION",
+        "approximation_error_bound_required": true,
+        "notes": "Mode-level target only. Provider-specific exactness and numeric range must be declared and tested."
+      },
+      "resource_profile": {
+        "cpu_profile": "MEDIUM",
+        "memory_profile": "MEDIUM",
+        "gpu_profile": "OPTIONAL",
+        "resource_measurement_state": "NOT_MEASURED"
+      },
+      "provider_binding": {
+        "status": "UNSELECTED",
+        "provider_ids": []
+      },
+      "lifecycle_status": "PROPOSED",
+      "recommended_project_default": false
+    },
+    {
+      "manifest_version": "1.0.0",
+      "mode_id": "bsa.mode.shvm",
+      "display_name": "SHVM",
+      "mode_version": "0.1.0",
+      "mode_class": "VOLUMETRIC_GEOMETRY",
+      "purpose": "Sparse hierarchical volume and level-set processing; voxel resolution remains explicit",
+      "definition_kinds": [
+        "SPARSE_VOLUME"
+      ],
+      "derived_representation_kinds": [
+        "SPARSE_VOLUME",
+        "TESSELLATION",
+        "BOUNDING_BOX"
+      ],
+      "capabilities": {
+        "operations": [
+          "sparse_store",
+          "level_set",
+          "volumetric_boolean",
+          "filter_volume",
+          "extract_surface"
+        ],
+        "authoring": true,
+        "composable": true,
+        "incremental_evaluation": true
+      },
+      "precision_contract": {
+        "coordinate_storage": [
+          "DECIMAL_STRING",
+          "FIXED_POINT_INTEGER",
+          "ARBITRARY_INTEGER",
+          "RATIONAL",
+          "BINARY64"
+        ],
+        "predicate_precision": "UNKNOWN",
+        "construction_precision": "UNKNOWN",
+        "fractional_digits_preservation_target": 12,
+        "preserve_source_decimal_lexeme": true,
+        "rounding_policy": "EXPLICIT_ONLY",
+        "tolerance_policy": "PER_OPERATION",
+        "approximation_error_bound_required": true,
+        "notes": "Mode-level target only. Provider-specific exactness and numeric range must be declared and tested."
+      },
+      "resource_profile": {
+        "cpu_profile": "MEDIUM",
+        "memory_profile": "SPARSE_OPTIMIZED",
+        "gpu_profile": "OPTIONAL",
+        "resource_measurement_state": "NOT_MEASURED"
+      },
+      "provider_binding": {
+        "status": "UNSELECTED",
+        "provider_ids": []
+      },
+      "lifecycle_status": "PROPOSED",
+      "recommended_project_default": false
+    },
+    {
+      "manifest_version": "1.0.0",
+      "mode_id": "bsa.mode.csg",
+      "display_name": "CSG",
+      "mode_version": "0.1.0",
+      "mode_class": "CONSTRUCTIVE_GEOMETRY",
+      "purpose": "Primitive and Boolean construction trees/DAGs",
+      "definition_kinds": [
+        "CSG_DAG"
+      ],
+      "derived_representation_kinds": [
+        "CSG_GRAPH",
+        "BREP",
+        "TESSELLATION",
+        "BOUNDING_BOX"
+      ],
+      "capabilities": {
+        "operations": [
+          "primitive",
+          "union",
+          "difference",
+          "intersection",
+          "transform",
+          "evaluate_csg"
+        ],
+        "authoring": true,
+        "composable": true,
+        "incremental_evaluation": true
+      },
+      "precision_contract": {
+        "coordinate_storage": [
+          "DECIMAL_STRING",
+          "FIXED_POINT_INTEGER",
+          "ARBITRARY_INTEGER",
+          "RATIONAL",
+          "BINARY64"
+        ],
+        "predicate_precision": "UNKNOWN",
+        "construction_precision": "UNKNOWN",
+        "fractional_digits_preservation_target": 12,
+        "preserve_source_decimal_lexeme": true,
+        "rounding_policy": "EXPLICIT_ONLY",
+        "tolerance_policy": "PER_OPERATION",
+        "approximation_error_bound_required": true,
+        "notes": "Mode-level target only. Provider-specific exactness and numeric range must be declared and tested."
+      },
+      "resource_profile": {
+        "cpu_profile": "LOW",
+        "memory_profile": "LOW",
+        "gpu_profile": "NOT_REQUIRED",
+        "resource_measurement_state": "NOT_MEASURED"
+      },
+      "provider_binding": {
+        "status": "UNSELECTED",
+        "provider_ids": []
+      },
+      "lifecycle_status": "PROPOSED",
+      "recommended_project_default": false
+    },
+    {
+      "manifest_version": "1.0.0",
+      "mode_id": "bsa.mode.hybrid_adaptive",
+      "display_name": "Hybrid/Adaptive",
+      "mode_version": "0.1.0",
+      "mode_class": "MULTI_REPRESENTATION",
+      "purpose": "Transparent selection and composition of compatible modes/providers per object and operation",
+      "definition_kinds": [
+        "COMPOSITE_GRAPH"
+      ],
+      "derived_representation_kinds": [
+        "PARAMETRIC",
+        "BREP",
+        "CURVE",
+        "SURFACE",
+        "TESSELLATION",
+        "FUNCTIONAL_EXPRESSION",
+        "IMPLICIT_FIELD",
+        "SPARSE_VOLUME",
+        "CSG_GRAPH",
+        "BOUNDING_BOX"
+      ],
+      "capabilities": {
+        "operations": [
+          "resolve_provider",
+          "compose_modes",
+          "compare_capabilities",
+          "precision_match",
+          "resource_match",
+          "derive_representation"
+        ],
+        "authoring": true,
+        "composable": true,
+        "incremental_evaluation": true
+      },
+      "precision_contract": {
+        "coordinate_storage": [
+          "DECIMAL_STRING",
+          "FIXED_POINT_INTEGER",
+          "ARBITRARY_INTEGER",
+          "RATIONAL",
+          "BINARY64"
+        ],
+        "predicate_precision": "UNKNOWN",
+        "construction_precision": "UNKNOWN",
+        "fractional_digits_preservation_target": 12,
+        "preserve_source_decimal_lexeme": true,
+        "rounding_policy": "EXPLICIT_ONLY",
+        "tolerance_policy": "PER_OPERATION",
+        "approximation_error_bound_required": true,
+        "notes": "Mode-level target only. Provider-specific exactness and numeric range must be declared and tested."
+      },
+      "resource_profile": {
+        "cpu_profile": "PROVIDER_DECLARED",
+        "memory_profile": "PROVIDER_DECLARED",
+        "gpu_profile": "OPTIONAL",
+        "resource_measurement_state": "NOT_MEASURED"
+      },
+      "provider_binding": {
+        "status": "UNSELECTED",
+        "provider_ids": []
+      },
+      "lifecycle_status": "PROPOSED",
+      "recommended_project_default": true
+    }
+  ]
+}

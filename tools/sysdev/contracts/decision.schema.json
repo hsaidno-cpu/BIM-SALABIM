@@ -133,6 +133,14 @@
           "authority_boundary"
         ]
             "enum": ["GOV-01", "DOMAIN_REVIEWER", "INDEPENDENT_REVIEW", "HSO_ACCEPTED_CONTRACT"]
+      },
+      "then": {
+        "required": [
+          "authority_boundary"
+        ],
+        "properties": {
+          "authority_boundary": {
+            "const": "GOV-01"
           }
         }
       }

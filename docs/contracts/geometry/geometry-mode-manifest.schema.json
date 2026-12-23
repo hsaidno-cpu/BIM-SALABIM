@@ -1,0 +1,309 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/main/docs/contracts/geometry/geometry-mode-manifest.schema.json",
+  "title": "BSA UMMA Geometry Mode Manifest",
+  "description": "Versioned user-facing geometry mode contract. A mode describes a workbench, construction family or representation family; it does not prove that a runtime provider is installed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifest_version",
+    "mode_id",
+    "display_name",
+    "mode_version",
+    "mode_class",
+    "purpose",
+    "definition_kinds",
+    "derived_representation_kinds",
+    "capabilities",
+    "precision_contract",
+    "resource_profile",
+    "provider_binding",
+    "lifecycle_status",
+    "recommended_project_default"
+  ],
+  "properties": {
+    "manifest_version": {
+      "const": "1.0.0"
+    },
+    "mode_id": {
+      "type": "string",
+      "pattern": "^bsa\\.mode\\.[a-z0-9_]+$"
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "mode_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?$"
+    },
+    "mode_class": {
+      "enum": [
+        "AUTHORING_WORKBENCH",
+        "EXPLICIT_GEOMETRY",
+        "FUNCTIONAL_GEOMETRY",
+        "CONSTRUCTION_GRAPH",
+        "IMPLICIT_GEOMETRY",
+        "VOLUMETRIC_GEOMETRY",
+        "CONSTRUCTIVE_GEOMETRY",
+        "MULTI_REPRESENTATION"
+      ]
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "definition_kinds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "derived_representation_kinds": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "PARAMETRIC",
+          "CURVE",
+          "SURFACE",
+          "BREP",
+          "TESSELLATION",
+          "BOUNDING_BOX",
+          "FUNCTIONAL_EXPRESSION",
+          "IMPLICIT_FIELD",
+          "SPARSE_VOLUME",
+          "CSG_GRAPH"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operations",
+        "authoring",
+        "composable",
+        "incremental_evaluation"
+      ],
+      "properties": {
+        "operations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "uniqueItems": true
+        },
+        "authoring": {
+          "type": "boolean"
+        },
+        "composable": {
+          "type": "boolean"
+        },
+        "incremental_evaluation": {
+          "type": "boolean"
+        },
+        "requires_global_context": {
+          "type": "boolean"
+        }
+      }
+    },
+    "precision_contract": {
+      "$ref": "#/$defs/precision_contract"
+    },
+    "resource_profile": {
+      "$ref": "#/$defs/resource_profile"
+    },
+    "provider_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "provider_ids"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "UNSELECTED",
+            "CANDIDATES_ONLY",
+            "BOUND_NOT_VERIFIED",
+            "VERIFIED",
+            "HOST_VERIFIED"
+          ]
+        },
+        "provider_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^provider\\.[a-z0-9_.-]+$"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "lifecycle_status": {
+      "enum": [
+        "PROPOSED",
+        "DISCOVERED",
+        "ANALYZED",
+        "IMPLEMENTED",
+        "TESTED",
+        "VERIFIED",
+        "HOST_VERIFIED",
+        "ACCEPTED",
+        "DEFERRED"
+      ]
+    },
+    "recommended_project_default": {
+      "type": "boolean"
+    },
+    "extensions": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "precision_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "coordinate_storage",
+        "predicate_precision",
+        "construction_precision",
+        "fractional_digits_preservation_target",
+        "preserve_source_decimal_lexeme",
+        "rounding_policy",
+        "tolerance_policy",
+        "approximation_error_bound_required"
+      ],
+      "properties": {
+        "coordinate_storage": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "DECIMAL_STRING",
+              "FIXED_POINT_INTEGER",
+              "ARBITRARY_INTEGER",
+              "RATIONAL",
+              "BINARY64",
+              "INTERVAL",
+              "EXACT_NUMBER"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "predicate_precision": {
+          "enum": [
+            "FLOATING_POINT",
+            "FILTERED_EXACT",
+            "EXACT",
+            "INTERVAL_BOUNDED",
+            "UNKNOWN"
+          ]
+        },
+        "construction_precision": {
+          "enum": [
+            "FLOATING_POINT",
+            "FILTERED_EXACT",
+            "EXACT",
+            "RATIONAL_EXACT",
+            "ALGEBRAIC_EXACT",
+            "APPROXIMATED",
+            "UNKNOWN"
+          ]
+        },
+        "fractional_digits_preservation_target": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 10000
+        },
+        "preserve_source_decimal_lexeme": {
+          "const": true
+        },
+        "rounding_policy": {
+          "const": "EXPLICIT_ONLY"
+        },
+        "tolerance_policy": {
+          "enum": [
+            "PER_OPERATION",
+            "PER_GEOMETRY_CLASS",
+            "PROVIDER_DEFAULT_DECLARED"
+          ]
+        },
+        "approximation_error_bound_required": {
+          "const": true
+        },
+        "max_significant_digits": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      }
+    },
+    "resource_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cpu_profile",
+        "memory_profile",
+        "gpu_profile",
+        "resource_measurement_state"
+      ],
+      "properties": {
+        "cpu_profile": {
+          "enum": [
+            "LOW",
+            "MEDIUM",
+            "HIGH",
+            "PROVIDER_DECLARED",
+            "UNKNOWN"
+          ]
+        },
+        "memory_profile": {
+          "enum": [
+            "LOW",
+            "MEDIUM",
+            "HIGH",
+            "SPARSE_OPTIMIZED",
+            "PROVIDER_DECLARED",
+            "UNKNOWN"
+          ]
+        },
+        "gpu_profile": {
+          "enum": [
+            "NOT_REQUIRED",
+            "OPTIONAL",
+            "RECOMMENDED",
+            "REQUIRED",
+            "UNKNOWN"
+          ]
+        },
+        "resource_measurement_state": {
+          "enum": [
+            "NOT_MEASURED",
+            "ESTIMATED",
+            "BENCHMARKED"
+          ]
+        },
+        "peak_ram_mb": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      }
+    }
+  }
+}

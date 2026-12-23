@@ -2,6 +2,7 @@
 """Validate typed SYSDEV contracts, valid/invalid fixtures and OHPI mapping."""
 import argparse
 import json
+from datetime import datetime
 from pathlib import Path
 from jsonschema import Draft202012Validator, FormatChecker
 
@@ -13,6 +14,78 @@ EXPECTED={f"OHPI-SD-{i:02d}" for i in range(1,13)}
 
 def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
+
+WRITE_OPERATIONS={"BUILD","TEST","WRITE","MERGE","RELEASE","DEPLOY","MIGRATE","RESTORE"}
+
+def validate_authorization_binding(receipt, authorization, evidence_records):
+    """Check the receipt against its GOV-01 authorization and exact CI evidence."""
+    errors=[]
+    if receipt.get("operation") not in WRITE_OPERATIONS:
+        errors.append("authorization binding is only valid for governed/write-like operations")
+    for receipt_key, authorization_key in (
+        ("action_id","action_id"),
+        ("authorization_reference_id","authorization_reference_id"),
+        ("target_repository","target_repository"),
+        ("operation","operation"),
+        ("base_sha","base_sha"),
+        ("scope_digest","scope_digest"),
+    ):
+        if not isinstance(receipt.get(receipt_key),str) or not receipt.get(receipt_key):
+            errors.append(f"execution receipt missing nonempty {receipt_key}")
+        elif receipt.get(receipt_key)!=authorization.get(authorization_key):
+            errors.append(f"execution receipt {receipt_key} does not match GOV-01 authorization")
+    expected_head=authorization.get("expected_head_sha")
+    if receipt.get("source_revision",{}).get("commit_sha")!=expected_head:
+        errors.append("execution receipt source commit does not match authorized exact head SHA")
+    if authorization.get("authority")!="GOV-01":
+        errors.append("authorization authority must be GOV-01")
+    if authorization.get("decision")!="APPROVED":
+        errors.append("authorization decision must be APPROVED")
+    if authorization.get("nonce_state")!="CONSUMED":
+        errors.append("write-like execution receipt requires a consumed single-use authorization nonce")
+
+    def parse_time(record,key,label):
+        value=record.get(key)
+        if not isinstance(value,str):
+            errors.append(f"{label} missing {key}")
+            return None
+        try:
+            parsed=datetime.fromisoformat(value.replace("Z","+00:00"))
+        except ValueError:
+            errors.append(f"{label} has invalid {key}")
+            return None
+        if parsed.tzinfo is None:
+            errors.append(f"{label} {key} must include a timezone")
+            return None
+        return parsed
+
+    issued=parse_time(authorization,"issued_at","authorization")
+    expires=parse_time(authorization,"expires_at","authorization")
+    started=parse_time(receipt,"started_at","execution receipt")
+    finished=parse_time(receipt,"finished_at","execution receipt")
+    if issued and expires and expires<=issued:
+        errors.append("authorization expiry must be later than issue time")
+    if issued and started and started<issued:
+        errors.append("execution began before authorization was issued")
+    if expires and started and started>expires:
+        errors.append("execution began after authorization expired")
+    if started and finished and finished<started:
+        errors.append("execution finished before it started")
+
+    receipt_evidence_ids=set(receipt.get("evidence_ids",[]))
+    expected_ci_digest=authorization.get("ci_evidence_digest")
+    matching_ci=[
+        item for item in evidence_records
+        if item.get("evidence_id") in receipt_evidence_ids
+        and item.get("evidence_type")=="CI_RUN"
+        and item.get("digest")==expected_ci_digest
+        and item.get("result")=="PASS"
+        and item.get("source_revision",{}).get("commit_sha")==expected_head
+    ]
+    if not matching_ci:
+        errors.append("receipt must reference PASS CI evidence matching authorization digest and exact head SHA")
+    return errors
+
 
 def validate(report_path=None):
     errors=[]
@@ -64,6 +137,21 @@ def validate(report_path=None):
     legacy=read(ROOT/"docs"/"contracts"/"execution-input-contract.json")
     if legacy.get("schema_version")!="1.0.0" or len(legacy.get("contracts",[]))!=27:
         errors.append("existing 27-field execution input contract must remain v1.0.0")
+    binding_fixture=read(CONTRACTS/"fixtures"/"valid"/"write-authorization-binding.json")
+    authorization=binding_fixture["authorization_reference"]
+    receipt=binding_fixture["execution_receipt"]
+    ci_evidence=binding_fixture["ci_evidence"]
+    for name,instance in (
+        ("authorization-reference",authorization),
+        ("execution-receipt",receipt),
+        ("evidence",ci_evidence),
+    ):
+        schema=read(CONTRACTS/f"{name}.schema.json")
+        issues=list(Draft202012Validator(schema,format_checker=FormatChecker()).iter_errors(instance))
+        if issues:
+            errors.append(f"write authorization binding fixture {name} invalid: "+issues[0].message)
+    errors.extend(validate_authorization_binding(receipt,authorization,[ci_evidence]))
+
     if report_path:
         report=read(Path(report_path))
         report_schema=read(CONTRACTS/"readonly-slice-run.schema.json")
@@ -75,6 +163,23 @@ def validate(report_path=None):
             errors.append("read-only report did not prove unchanged repository state")
         if report.get("route",{}).get("host_invocation")!="NOT_VERIFIED":
             errors.append("reference runner must not claim native host invocation")
+        execution = report.get("execution", {})
+        if execution.get("state_before") != execution.get("state_after"):
+            errors.append("read-only report before/after repository state differs")
+        evidence_rows = report.get("analysis", {}).get("evidence_pointers", [])
+        evidence_by_id = {row.get("evidence_id"): row for row in evidence_rows if row.get("evidence_id")}
+        if not report.get("requirements") or any(not row.get("source_evidence_ids") for row in report["requirements"]):
+            errors.append("each requirement must bind to source revision evidence")
+        for requirement in report.get("requirements", []):
+            missing_ids = set(requirement.get("source_evidence_ids", [])) - set(evidence_by_id)
+            if missing_ids:
+                errors.append(f"{requirement.get('requirement_id')}: unresolved source evidence IDs {sorted(missing_ids)}")
+        revision_evidence = evidence_by_id.get("EVD-SOURCE-REVISION")
+        source = report.get("source", {})
+        if not revision_evidence or revision_evidence.get("commit_sha") != source.get("commit_sha") or revision_evidence.get("tree_sha") != source.get("tree_sha"):
+            errors.append("source revision evidence does not bind to the report commit/tree SHA")
+        if report.get("analysis", {}).get("analysis_boundary", {}).get("level") != "STRUCTURAL_INVENTORY_ONLY":
+            errors.append("read-only runner must disclose its structural-inventory analysis boundary")
     return errors
 
 if __name__=="__main__":
@@ -89,4 +194,4 @@ if __name__=="__main__":
     if errors:
         for error in errors: print("FAIL:",error)
         raise SystemExit(1)
-    print("PASS: nine typed contracts, valid/invalid fixtures, twelve OHPI oracle profiles, authority boundaries and legacy 27-field compatibility.")
+    print("PASS: nine typed contracts, valid/invalid fixtures, GOV-01 cross-envelope Action ID/base/head/scope/CI/expiry/nonce binding, twelve OHPI oracle profiles and authority boundaries.")

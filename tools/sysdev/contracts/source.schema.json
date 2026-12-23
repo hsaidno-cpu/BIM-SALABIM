@@ -84,9 +84,29 @@
           "pattern": "^sha256:[a-f0-9]{64}$|^[a-f0-9]{40}$|^[a-f0-9]{64}$"
           "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
         },
+        "tree_sha": {
+          "type": "string",
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+        },
         "blob_sha": {
           "type": "string",
           "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+        },
+        "page_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "last_edited_time": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "etag": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
         }
       }
     },
@@ -149,5 +169,31 @@
       },
       "uniqueItems": true
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "source_system": {
+            "enum": [
+              "GITHUB",
+              "LOCAL_REPOSITORY"
+            ]
+          }
+        },
+        "required": [
+          "source_system"
+        ]
+      },
+      "then": {
+        "properties": {
+          "revision": {
+            "required": [
+              "commit_sha"
+            ]
+          }
+        }
+      }
+    }
+  ]
 }

@@ -67,7 +67,35 @@
       ]
     },
     "source_revision": {
-      "type": "object"
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "commit_sha"
+      ],
+      "properties": {
+        "ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "branch": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "commit_sha": {
+          "type": "string",
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+        },
+        "tree_sha": {
+          "type": "string",
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+        },
+        "package_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
     },
     "scope_digest": {
       "type": "string",
@@ -139,6 +167,10 @@
         "type": "string"
       },
       "uniqueItems": true
+    },
+    "base_sha": {
+      "type": "string",
+      "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
     }
   },
   "allOf": [
@@ -171,6 +203,24 @@
           "authorization_reference_id"
         ]
         "required": ["authorization_reference_id"]
+          "authorization_reference_id",
+          "action_id",
+          "base_sha"
+        ],
+        "properties": {
+          "authorization_reference_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "action_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "base_sha": {
+            "type": "string",
+            "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+          }
+        }
       }
     }
   ]

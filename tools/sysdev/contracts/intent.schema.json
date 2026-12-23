@@ -47,7 +47,27 @@
       "minLength": 12
     },
     "originating_instruction": {
-      "type": "object"
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "originator",
+        "received_at",
+        "instruction_digest"
+      ],
+      "properties": {
+        "originator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "received_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "instruction_digest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        }
+      }
     },
     "target_domains": {
       "type": "array",

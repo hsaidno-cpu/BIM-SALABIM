@@ -58,7 +58,33 @@
       "format": "uri-reference"
     },
     "source_revision": {
-      "type": "object"
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "commit_sha"
+      ],
+      "properties": {
+        "repository": {
+          "type": "string",
+          "pattern": "^[^/\\s]+/[^/\\s]+$"
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commit_sha": {
+          "type": "string",
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+        },
+        "tree_sha": {
+          "type": "string",
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+        },
+        "package_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
     },
     "oracle": {
       "type": "string",
@@ -144,6 +170,10 @@
             "REVIEWED"
           ]
           "enum": ["INDEPENDENT", "SELF_REVIEW", "NOT_REVIEWED", "CONFLICTED"]
+            "NOT_INDEPENDENT",
+            "NOT_REVIEWED",
+            "NOT_APPLICABLE"
+          ]
         }
       }
     },
@@ -157,5 +187,76 @@
       },
       "uniqueItems": true
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "reviewer": {
+            "properties": {
+              "independence": {
+                "const": "INDEPENDENT"
+              }
+            },
+            "required": [
+              "independence"
+            ]
+          }
+        },
+        "required": [
+          "reviewer"
+        ]
+      },
+      "then": {
+        "properties": {
+          "reviewer": {
+            "required": [
+              "identity"
+            ],
+            "properties": {
+              "identity": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "evidence_type": {
+            "const": "INDEPENDENT_REVIEW"
+          }
+        },
+        "required": [
+          "evidence_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "reviewer"
+        ],
+        "properties": {
+          "reviewer": {
+            "required": [
+              "identity",
+              "role",
+              "independence"
+            ],
+            "properties": {
+              "identity": {
+                "type": "string",
+                "minLength": 1
+              },
+              "independence": {
+                "const": "INDEPENDENT"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }

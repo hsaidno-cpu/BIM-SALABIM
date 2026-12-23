@@ -23,6 +23,7 @@ The Notion architecture collection contains proposals, accepted directions, cont
 | Project Brief & Planning Intelligence (PBPD/BPPE/SRCI/P2B-E) | GOV-01-directed architecture and contract increment; reference-kernel implementation in progress | Logical schemas, deterministic schedule/resource/cost kernels, a WT-01 candidate WBS compiler, SQLite reference persistence and downstream change-impact tracing are present; no production DB, AI brief parser/runtime, schedule optimizer, market-price adapter or BIM engine is selected or verified |
 | USIE — Universal Standards Intelligence Engine | Lifecycle and architecture proposal | No released Standards Pack or verified standards rule execution |
 | Autopilot Runtime Pilot | Reported controlled local-only synthetic pilot | Not a BIM authoring app, production deployment, or connected Notion/GitHub adapter |
+| PBPI — Project Brief & Planning Intelligence System v0.1 | GOV-01-directed executable reference prototype; product baseline not accepted | Deterministic planning, local SQLite reference persistence and BIM-IR gateway contract are tested; no production AIIL or BIM authoring runtime |
 
 ## 3. P0.3 preferred technology benchmark baseline
 
@@ -60,6 +61,7 @@ The following remain intentionally unselected or unverified:
 - production PBPD storage/database, natural-language planning runtime, schedule optimizer, market-price adapter and BIM authoring adapter;
 - distributed-compute engine and worker topology.
 
+The PBPI prototype uses Python standard library and SQLite only as an isolated, executable reference. This is not a production technology selection. Production adoption still depends on the P0.2 hardware/fixture baseline, P0.3 equal-condition source/license evaluation, P0.4 BIM/domain contract, P0.5 standards source/rights work and the relevant ADR/GOV-01 decision.
 Technology adoption requires source/provenance and license evidence, exact versions, transitive dependency/SBOM review, benchmark evidence, ADR review and the applicable GOV-01 disposition.
 
 ## 6. Non-negotiable architecture constraints
@@ -71,6 +73,9 @@ Technology adoption requires source/provenance and license evidence, exact versi
 - Standards content and third-party assets are subject to source provenance and rights review.
 - Optional HSMART/HSO integration must remain an adapter boundary, not a core application prerequisite.
 - No proposed layer may create a second master governance or orchestration authority.
+- AIIL interprets and proposes; deterministic BIM/engineering engines compute and validate; no AI direct write to authoritative model files.
+- Planning outputs bind to project/brief/plan/model revisions and remain provisional until project-level review and baseline acceptance.
+- Missing durations, resource capacities, rates, standards sources, project scope or model adapters remain unknown or blocked; they are not fabricated.
 - Desktop and web share BIM semantics; UI frameworks and persistence adapters remain platform-specific.
 - Heavy geometry must load progressively and only when demanded by the workflow.
 
@@ -88,4 +93,5 @@ The target design adds an evidence-bound Shared Intelligence & Evolution Layer o
 
 Canonical architecture: [Federated Domain Products & Collective Intelligence](federated-domain-products-and-collective-intelligence.md).
 
+No proposal in this table becomes an implementation decision by being copied into GitHub. An accepted decision requires a reviewed ADR, linked source evidence, impact analysis, and the required GOV-01 disposition. The GOV-01 instruction of 18 December 2026 authorizes the bounded PBPI reference-prototype work package only; it does not approve the complete product roadmap, freeze the production stack, or promote P0/P1 delivery records.
 **Status boundary:** direction and documentation are recorded; implementation of Archi, Sysdev, the Shared Intelligence Layer, cross-product retrieval/dispatch, and a production knowledge repository is NOT IMPLEMENTED / NOT RUNTIME-VERIFIED. The draft JSON Schemas and their CI tests validate contract shape only. The ARCHI P0.3 preference is a benchmark direction and must not be described as production stack adoption.

@@ -1,0 +1,9 @@
+[project]
+name = "bsa-umma-geometry-mode-runtime-reference"
+version = "0.1.0"
+description = "Reference implementation of UMMA mode registry, fail-closed resolver and BIM geometry lineage guards"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.unittest]
+start-directory = "tests"

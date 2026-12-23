@@ -1,0 +1,9 @@
+[project]
+name = "bim-salabim-project-planning-intelligence-prototype"
+version = "0.1.0"
+description = "Dependency-free reference prototype for BIM-SALABIM PBPD/BPPE contracts"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.unittest]
+start-directory = "tests"

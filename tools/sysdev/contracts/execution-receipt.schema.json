@@ -167,6 +167,9 @@
             "minLength": 1
           }
         },
+        "required": [
+          "authorization_reference_id"
+        ]
         "required": ["authorization_reference_id"]
       }
     }

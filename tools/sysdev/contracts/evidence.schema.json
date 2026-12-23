@@ -116,6 +116,17 @@
     "reviewer": {
       "type": "object",
       "additionalProperties": false,
+      "required": [
+        "identity",
+        "role",
+        "independence"
+      ],
+      "properties": {
+        "identity": {
+          "type": [
+            "string",
+            "null"
+          ]
       "required": ["identity", "role", "independence"],
       "properties": {
         "identity": {
@@ -126,6 +137,12 @@
           "minLength": 1
         },
         "independence": {
+          "enum": [
+            "INDEPENDENT",
+            "ROLE_CONFLICT_CHECKED",
+            "NOT_REVIEWED",
+            "REVIEWED"
+          ]
           "enum": ["INDEPENDENT", "SELF_REVIEW", "NOT_REVIEWED", "CONFLICTED"]
         }
       }

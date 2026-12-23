@@ -113,11 +113,25 @@
             "const": true
           }
         },
+        "required": [
+          "human_decision_required"
+        ]
         "required": ["human_decision_required"]
       },
       "then": {
         "properties": {
           "authority_boundary": {
+            "enum": [
+              "GOV-01",
+              "DOMAIN_REVIEWER",
+              "INDEPENDENT_REVIEW",
+              "HSO_ACCEPTED_CONTRACT"
+            ]
+          }
+        },
+        "required": [
+          "authority_boundary"
+        ]
             "enum": ["GOV-01", "DOMAIN_REVIEWER", "INDEPENDENT_REVIEW", "HSO_ACCEPTED_CONTRACT"]
           }
         }

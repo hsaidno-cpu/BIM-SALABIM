@@ -62,9 +62,20 @@ def worktree_digest(repo):
     return digest(payload)
 
 def snapshot(repo):
-    filter_config=git(repo,"config","--local","--get-regexp",r"^filter\..*\.(clean|process|smudge)$",allow_failure=True)
-    if filter_config.strip():
-        raise RuntimeError("executable Git filters are configured; read-only inspection refuses to invoke them")
+    # Read every active config scope. git() isolates system/global config;
+    # --show-scope includes config.worktree for linked worktrees.
+    active_config=git(repo,"config","--null","--show-origin","--show-scope","--list")
+    config_fields=active_config.split(b"\0")
+    if not config_fields or config_fields[-1]!=b"" or (len(config_fields)-1)%3:
+        raise RuntimeError("active Git configuration could not be parsed safely; read-only inspection fails closed")
+    filter_entries=[]
+    for index in range(0,len(config_fields)-1,3):
+        scope,origin,key_value=config_fields[index:index+3]
+        key=key_value.partition(b"\n")[0].decode("utf-8","replace").lower()
+        if key.startswith("filter.") and key.rsplit(".",1)[-1] in {"clean","process","smudge"}:
+            filter_entries.append(f"{scope.decode('utf-8','replace')}:{origin.decode('utf-8','replace')}:{key}")
+    if filter_entries:
+        raise RuntimeError("executable Git clean/process/smudge filters are configured in active repository/worktree scopes; read-only inspection refuses to invoke them: "+"; ".join(filter_entries))
     worktree_root=Path(git(repo,"rev-parse","--show-toplevel").decode().strip()).resolve()
     head=git(repo,"rev-parse","--verify","HEAD").decode().strip()
     tree=git(repo,"rev-parse","--verify",f"{head}^{{tree}}").decode().strip()

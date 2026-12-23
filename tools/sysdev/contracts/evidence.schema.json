@@ -178,5 +178,76 @@
       },
       "uniqueItems": true
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "reviewer": {
+            "properties": {
+              "independence": {
+                "const": "INDEPENDENT"
+              }
+            },
+            "required": [
+              "independence"
+            ]
+          }
+        },
+        "required": [
+          "reviewer"
+        ]
+      },
+      "then": {
+        "properties": {
+          "reviewer": {
+            "required": [
+              "identity"
+            ],
+            "properties": {
+              "identity": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "evidence_type": {
+            "const": "INDEPENDENT_REVIEW"
+          }
+        },
+        "required": [
+          "evidence_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "reviewer"
+        ],
+        "properties": {
+          "reviewer": {
+            "required": [
+              "identity",
+              "role",
+              "independence"
+            ],
+            "properties": {
+              "identity": {
+                "type": "string",
+                "minLength": 1
+              },
+              "independence": {
+                "const": "INDEPENDENT"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }

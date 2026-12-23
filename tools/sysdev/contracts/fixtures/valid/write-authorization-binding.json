@@ -1,0 +1,110 @@
+{
+  "authorization_reference": {
+    "contract_version": "0.1.0",
+    "authorization_reference_id": "AUTH-SYSDEV-WRITE-001",
+    "action_id": "ACT-SYSDEV-WRITE-001",
+    "authority": "GOV-01",
+    "decision": "APPROVED",
+    "originating_instruction_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "target_repository": "hsaidno-cpu/BIM-SALABIM",
+    "operation": "WRITE",
+    "base_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "expected_head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "scope_digest": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "allowed_paths": [
+      "tools/sysdev/contracts/"
+    ],
+    "excluded_paths": [
+      ".github/workflows/",
+      "secrets/"
+    ],
+    "ci_evidence_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "issued_at": "2026-12-21T01:00:00Z",
+    "expires_at": "2026-12-21T03:00:00Z",
+    "nonce": "GOV01-NONCE-20261221-0001",
+    "nonce_state": "CONSUMED",
+    "approval_locator": "notion://governance/approval/GOV-01-001",
+    "limitations": [
+      "Fixture for contract validation only."
+    ]
+  },
+  "execution_receipt": {
+    "contract_version": "0.1.0",
+    "receipt_id": "RCP-SYSDEV-WRITE-001",
+    "receipt_kind": "GOVERNED_EXECUTION",
+    "action_id": "ACT-SYSDEV-WRITE-001",
+    "authorization_reference_id": "AUTH-SYSDEV-WRITE-001",
+    "target_repository": "hsaidno-cpu/BIM-SALABIM",
+    "operation": "WRITE",
+    "source_revision": {
+      "ref": "refs/heads/fix/sysdev-remediation-km04-km05-20261221",
+      "branch": "fix/sysdev-remediation-km04-km05-20261221",
+      "commit_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "tree_sha": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    "base_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "scope_digest": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "environment": "VALIDATION",
+    "started_at": "2026-12-21T02:00:00Z",
+    "finished_at": "2026-12-21T02:01:00Z",
+    "attempt": 1,
+    "result": "PASS",
+    "side_effects": {
+      "attempted": true,
+      "observed": [
+        "scoped repository content write"
+      ],
+      "repository_unchanged": false
+    },
+    "evidence_ids": [
+      "EVD-CI-001",
+      "EVD-EXEC-001"
+    ],
+    "stdout_digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "stderr_digest": null,
+    "executor": "governed-test-executor",
+    "runtime_version": "python3",
+    "limitations": [
+      "Fixture for cross-envelope contract validation only."
+    ]
+  },
+  "ci_evidence": {
+    "contract_version": "0.1.0",
+    "evidence_id": "EVD-CI-001",
+    "evidence_type": "CI_RUN",
+    "domain_ids": [
+      "OHPI-SD-01"
+    ],
+    "subject_ref": "https://github.com/hsaidno-cpu/BIM-SALABIM/actions/runs/00000000000",
+    "source_revision": {
+      "repository": "hsaidno-cpu/BIM-SALABIM",
+      "ref": "refs/heads/fix/sysdev-remediation-km04-km05-20261221",
+      "commit_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "tree_sha": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    "oracle": "required CI validation suite",
+    "environment": "VALIDATION",
+    "observed_at": "2026-12-21T00:55:00Z",
+    "result": "PASS",
+    "digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "run_id": "CI-SYSDEV-WRITE-FIXTURE-001",
+    "toolchain": [
+      "GitHub Actions",
+      "Python"
+    ],
+    "reviewer": {
+      "identity": null,
+      "role": "CI automation",
+      "independence": "NOT_APPLICABLE"
+    },
+    "provenance": {
+      "producer": "GitHub Actions",
+      "source_ids": [
+        "SRC-GITHUB-EXACT-HEAD"
+      ]
+    },
+    "limitations": [
+      "Synthetic fixture; not a real CI run."
+    ]
+  }
+}

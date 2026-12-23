@@ -88,8 +88,7 @@
     "environment": {
       "enum": [
         "EXPLORATION",
-        "VALIDATION",
-        "PRODUCTION"
+        "VALIDATION"
       ]
     },
     "permission_profile": {

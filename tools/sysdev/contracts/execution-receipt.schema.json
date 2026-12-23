@@ -158,14 +158,16 @@
             ]
           }
         },
-        "required": [
-          "operation"
-        ]
+        "required": ["operation"]
       },
       "then": {
-        "required": [
-          "authorization_reference_id"
-        ]
+        "properties": {
+          "authorization_reference_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": ["authorization_reference_id"]
       }
     }
   ]

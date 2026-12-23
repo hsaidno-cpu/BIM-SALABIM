@@ -89,6 +89,10 @@
         "included": {
           "type": "array",
           "minItems": 1,
+      "required": ["included", "excluded"],
+      "properties": {
+        "included": {
+          "type": "array",
           "items": {
             "type": "string",
             "minLength": 1
@@ -97,6 +101,7 @@
         },
         "excluded": {
           "type": "array",
+          "minItems": 1,
           "items": {
             "type": "string",
             "minLength": 1

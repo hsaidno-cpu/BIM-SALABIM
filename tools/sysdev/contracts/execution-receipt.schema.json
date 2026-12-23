@@ -190,12 +190,19 @@
             ]
           }
         },
-        "required": [
-          "operation"
-        ]
+        "required": ["operation"]
       },
       "then": {
+        "properties": {
+          "authorization_reference_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
         "required": [
+          "authorization_reference_id"
+        ]
+        "required": ["authorization_reference_id"]
           "authorization_reference_id",
           "action_id",
           "base_sha"

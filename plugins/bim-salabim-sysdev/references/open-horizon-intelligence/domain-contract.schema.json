@@ -6,11 +6,14 @@
   "additionalProperties": false,
   "required": [
     "$schema",
+    "title",
     "version",
     "status",
+    "product",
     "canonical_package",
     "routing_owner",
     "capability_registry_owner",
+    "execution_authority",
     "active_skill_count_change",
     "domains",
     "sequencing_baseline",
@@ -27,12 +30,18 @@
     "$schema": {
       "const": "./domain-contract.schema.json"
     },
+    "title": {
+      "const": "OHPI-SYSDEV Domain Map"
+    },
     "version": {
       "const": "0.2.0"
     },
     "status": {
       "type": "string",
       "minLength": 1
+    },
+    "product": {
+      "const": "BIM-SALABIM Sysdev"
     },
     "canonical_package": {
       "type": "object",
@@ -55,6 +64,9 @@
     },
     "capability_registry_owner": {
       "const": "HSAR"
+    },
+    "execution_authority": {
+      "const": "existing_GOV-01_HSO_boundaries"
     },
     "active_skill_count_change": {
       "const": false

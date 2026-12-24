@@ -25,10 +25,28 @@ class KM04ContractTests(unittest.TestCase):
         cls.map=read(OHPI/"domain-map.json")
     def test_nine_schemas_are_valid_and_indexed(self):
         self.assertEqual(len(self.index["contracts"]),9)
+        indexed={entry["name"]:entry["version"] for entry in self.index["contracts"]}
         for name in NAMES:
             schema=read(CONTRACTS/f"{name}.schema.json")
             Draft202012Validator.check_schema(schema)
             self.assertIn("contract_version",schema["required"])
+            self.assertEqual(indexed[name],schema["properties"]["contract_version"]["const"])
+
+    def test_contract_versions_and_compatibility_policy_are_synchronized(self):
+        self.assertEqual(self.index["contract_version"],"0.2.0")
+        policy=(CONTRACTS/"compatibility-policy.md").read_text(encoding="utf-8")
+        self.assertIn("Policy v"+self.index["contract_version"],policy.splitlines()[0])
+        self.assertIn("typed envelope 0.1.0 → 0.2.0",policy)
+        for name in NAMES:
+            version=self.index["contracts"][[x["name"] for x in self.index["contracts"]].index(name)]["version"]
+            schema=read(CONTRACTS/f"{name}.schema.json")
+            self.assertEqual(schema["properties"]["contract_version"]["const"],version)
+            for fixture_kind in ("valid","invalid"):
+                fixture=read(CONTRACTS/"fixtures"/fixture_kind/f"{name}.json")
+                self.assertEqual(fixture["contract_version"],version)
+        legacy=read(ROOT/"docs"/"contracts"/"execution-input-contract.json")
+        self.assertEqual(legacy["schema_version"],"1.0.0")
+        self.assertEqual(len(legacy["contracts"]),27)
     def test_positive_and_negative_fixtures_cover_every_envelope(self):
         for name in NAMES:
             validator=Draft202012Validator(read(CONTRACTS/f"{name}.schema.json"),format_checker=FormatChecker())

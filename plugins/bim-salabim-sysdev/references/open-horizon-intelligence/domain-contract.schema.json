@@ -21,17 +21,15 @@
     "capability_state_axes",
     "environments",
     "roadmap_overlay",
-    "cross_cutting",
-    "title",
-    "product",
-    "execution_authority"
+    "cross_cutting"
   ],
   "properties": {
     "$schema": {
       "const": "./domain-contract.schema.json"
     },
     "title": {
-      "const": "OHPI-SYSDEV Domain Map"
+      "type": "string",
+      "minLength": 1
     },
     "version": {
       "const": "0.2.0"
@@ -41,7 +39,8 @@
       "minLength": 1
     },
     "product": {
-      "const": "BIM-SALABIM Sysdev"
+      "type": "string",
+      "minLength": 1
     },
     "canonical_package": {
       "type": "object",
@@ -469,17 +468,6 @@
           "minLength": 1
         }
       }
-    },
-    "title": {
-      "type": "string",
-      "minLength": 1
-    },
-    "product": {
-      "type": "string",
-      "minLength": 1
-    },
-    "execution_authority": {
-      "const": "existing_GOV-01_HSO_boundaries"
     }
   }
 }

@@ -177,4 +177,39 @@ class KM04ContractTests(unittest.TestCase):
             )
             self.assertTrue(errors,label)
 
+
+    def test_expiry_boundary_is_exclusive(self):
+        pair=read(CONTRACTS/"fixtures"/"valid"/"write-authorization-binding.json")
+        pair["authorization_reference"]["expires_at"]=pair["execution_receipt"]["started_at"]
+        errors=validate_authorization_binding(
+            pair["execution_receipt"],pair["authorization_reference"],[pair["ci_evidence"]]
+        )
+        self.assertTrue(any("at or after authorization expiry" in error for error in errors))
+
+    def test_migrate_and_migration_are_cross_envelope_compatible(self):
+        authorization_schema=read(CONTRACTS/"authorization-reference.schema.json")
+        receipt_schema=read(CONTRACTS/"execution-receipt.schema.json")
+        for operation in ("MIGRATE","MIGRATION"):
+            pair=read(CONTRACTS/"fixtures"/"valid"/"write-authorization-binding.json")
+            pair["authorization_reference"]["operation"]=operation
+            pair["execution_receipt"]["operation"]=operation
+            self.assertEqual(
+                list(Draft202012Validator(authorization_schema,format_checker=FormatChecker()).iter_errors(pair["authorization_reference"])),
+                [],operation
+            )
+            self.assertEqual(
+                list(Draft202012Validator(receipt_schema,format_checker=FormatChecker()).iter_errors(pair["execution_receipt"])),
+                [],operation
+            )
+            self.assertEqual(
+                validate_authorization_binding(pair["execution_receipt"],pair["authorization_reference"],[pair["ci_evidence"]]),
+                [],operation
+            )
+
+    def test_empty_included_intent_scope_is_rejected(self):
+        schema=read(CONTRACTS/"intent.schema.json")
+        instance=read(CONTRACTS/"fixtures"/"valid"/"intent.json")
+        instance["scope"]["included"]=[]
+        self.assertTrue(list(Draft202012Validator(schema,format_checker=FormatChecker()).iter_errors(instance)))
+
 if __name__=="__main__": unittest.main()

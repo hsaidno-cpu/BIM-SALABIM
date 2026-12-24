@@ -16,6 +16,11 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 WRITE_OPERATIONS={"BUILD","TEST","WRITE","MERGE","RELEASE","DEPLOY","MIGRATE","MIGRATION","RESTORE"}
+OPERATION_ALIASES={"MIGRATION":"MIGRATE"}
+
+def normalize_operation(value):
+    """Normalize legacy operation aliases before cross-envelope comparison."""
+    return OPERATION_ALIASES.get(value,value)
 
 def validate_authorization_binding(receipt, authorization, evidence_records):
     """Check the receipt against its GOV-01 authorization and exact CI evidence."""
@@ -32,6 +37,9 @@ def validate_authorization_binding(receipt, authorization, evidence_records):
     ):
         if not isinstance(receipt.get(receipt_key),str) or not receipt.get(receipt_key):
             errors.append(f"execution receipt missing nonempty {receipt_key}")
+        elif receipt_key=="operation":
+            if normalize_operation(receipt.get(receipt_key))!=normalize_operation(authorization.get(authorization_key)):
+                errors.append("execution receipt operation does not match GOV-01 authorization")
         elif receipt.get(receipt_key)!=authorization.get(authorization_key):
             errors.append(f"execution receipt {receipt_key} does not match GOV-01 authorization")
     expected_head=authorization.get("expected_head_sha")

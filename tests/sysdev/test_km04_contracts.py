@@ -44,6 +44,10 @@ class KM04ContractTests(unittest.TestCase):
             for fixture_kind in ("valid","invalid"):
                 fixture=read(CONTRACTS/"fixtures"/fixture_kind/f"{name}.json")
                 self.assertEqual(fixture["contract_version"],version)
+        binding=read(CONTRACTS/"fixtures"/"valid"/"write-authorization-binding.json")
+        self.assertEqual(binding["authorization_reference"]["contract_version"],indexed["authorization-reference"])
+        self.assertEqual(binding["execution_receipt"]["contract_version"],indexed["execution-receipt"])
+        self.assertEqual(binding["ci_evidence"]["contract_version"],indexed["evidence"])
         legacy=read(ROOT/"docs"/"contracts"/"execution-input-contract.json")
         self.assertEqual(legacy["schema_version"],"1.0.0")
         self.assertEqual(len(legacy["contracts"]),27)

@@ -1,8 +1,8 @@
-# SYSDEV Contract Compatibility Policy v0.1.0
+# SYSDEV Contract Compatibility Policy v0.2.0
 
 **Status:** Candidate pending independent technical review.
 
-Each typed envelope declares its own contract version. Bundle version is independent of plugin package version. PATCH means no semantic payload change; MINOR means additive optional metadata; MAJOR means field removal/rename, requiredness/meaning change, ownership change, digest canonicalization change, or permission/failure behavior change. Unknown major versions and unrecognized authority/required enum values fail closed.
+Each typed envelope declares its own contract version. Bundle version is independent of plugin package version. During the pre-1.0 phase, a change in the MAJOR compatibility class advances the minor line (for example, 0.1.x to 0.2.0); after 1.0.0, it advances the major component. PATCH means no semantic payload change; MINOR means additive optional metadata; MAJOR means field removal/rename, requiredness/meaning change, ownership change, digest canonicalization change, or permission/failure behavior change. Unknown major versions and unrecognized authority/required enum values fail closed.
 
 Compatibility invariants:
 1. Reuse the existing \`docs/contracts/execution-input-contract.json\` v1.0.0 (27 records); do not replace or fork it.

@@ -169,6 +169,9 @@ def validate(report_path=None):
         ("evidence",ci_evidence),
     ):
         schema=read(CONTRACTS/f"{name}.schema.json")
+        schema_version=schema.get("properties",{}).get("contract_version",{}).get("const")
+        if instance.get("contract_version")!=schema_version:
+            errors.append(f"write authorization binding fixture {name} version mismatch")
         issues=list(Draft202012Validator(schema,format_checker=FormatChecker()).iter_errors(instance))
         if issues:
             errors.append(f"write authorization binding fixture {name} invalid: "+issues[0].message)

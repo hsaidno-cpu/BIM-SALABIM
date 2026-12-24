@@ -33,6 +33,7 @@ class KM04ContractTests(unittest.TestCase):
             self.assertEqual(indexed[name],schema["properties"]["contract_version"]["const"])
 
     def test_contract_versions_and_compatibility_policy_are_synchronized(self):
+        indexed={entry["name"]:entry["version"] for entry in self.index["contracts"]}
         self.assertEqual(self.index["contract_version"],"0.2.0")
         policy=(CONTRACTS/"compatibility-policy.md").read_text(encoding="utf-8")
         self.assertIn("Policy v"+self.index["contract_version"],policy.splitlines()[0])

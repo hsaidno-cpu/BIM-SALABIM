@@ -1,5 +1,5 @@
 {
-  "contract_version": "0.1.0",
+  "contract_version": "0.2.0",
   "authorization_reference_id": "AUTH-SYSDEV-001",
   "action_id": "ACT-SYSDEV-001",
   "authority": "GOV-01",

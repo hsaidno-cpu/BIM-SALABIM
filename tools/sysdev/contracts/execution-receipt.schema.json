@@ -22,7 +22,7 @@
   ],
   "properties": {
     "contract_version": {
-      "const": "0.1.0"
+      "const": "0.2.0"
     },
     "receipt_id": {
       "type": "string",
@@ -63,6 +63,7 @@
         "RELEASE",
         "DEPLOY",
         "MIGRATE",
+        "MIGRATION",
         "RESTORE"
       ]
     },
@@ -190,19 +191,12 @@
             ]
           }
         },
-        "required": ["operation"]
+        "required": [
+          "operation"
+        ]
       },
       "then": {
-        "properties": {
-          "authorization_reference_id": {
-            "type": "string",
-            "minLength": 1
-          }
-        },
         "required": [
-          "authorization_reference_id"
-        ]
-        "required": ["authorization_reference_id"]
           "authorization_reference_id",
           "action_id",
           "base_sha"

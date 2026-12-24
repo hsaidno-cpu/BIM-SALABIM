@@ -1,0 +1,111 @@
+# SPDX-License-Identifier: Apache-2.0
+name: SYSDEV Security Assurance
+
+on:
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "tools/sysdev/**"
+      - "plugins/bim-salabim-sysdev/**"
+      - ".github/codeql/sysdev-config.yml"
+      - ".github/workflows/sysdev-security-validation.yml"
+  push:
+    branches: ["main"]
+    paths:
+      - "tools/sysdev/**"
+      - "plugins/bim-salabim-sysdev/**"
+      - ".github/codeql/sysdev-config.yml"
+      - ".github/workflows/sysdev-security-validation.yml"
+  schedule:
+    - cron: "17 2 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sysdev-security-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  codeql:
+    name: CodeQL source security analysis
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    steps:
+      - name: Checkout exact source revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+      - name: Initialize CodeQL for SYSDEV Python source
+        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          languages: python
+          build-mode: none
+          config-file: ./.github/codeql/sysdev-config.yml
+      - name: Analyze source and upload SARIF
+        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          category: "/language:python/sysdev"
+
+  dependency-audit:
+    name: SYSDEV Python dependency vulnerability audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout exact source revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+      - name: Prepare security evidence directory
+        run: mkdir -p "${{ runner.temp }}/sysdev-security"
+      - name: Install pinned pip-audit
+        run: python3 -m pip install --disable-pip-version-check pip-audit==2.10.1
+      - name: Audit declared SYSDEV dependencies
+        run: |
+          set -o pipefail
+          pip-audit --requirement tools/sysdev/requirements-contracts.txt \
+            --format=json \
+            --output "${{ runner.temp }}/sysdev-security/pip-audit.json"
+      - name: Upload dependency audit evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: sysdev-dependency-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/sysdev-security/
+          if-no-files-found: warn
+          retention-days: 30
+
+  bandit:
+    name: SYSDEV Python static security checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout exact source revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+      - name: Prepare security evidence directory
+        run: mkdir -p "${{ runner.temp }}/sysdev-security"
+      - name: Install pinned Bandit
+        run: python3 -m pip install --disable-pip-version-check bandit==1.9.4
+      - name: Scan SYSDEV Python source for high-severity, high-confidence findings
+        run: |
+          set -o pipefail
+          bandit --recursive tools/sysdev --severity-level high --confidence-level high \
+            --format json --output "${{ runner.temp }}/sysdev-security/bandit.json"
+      - name: Upload static analysis evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: sysdev-bandit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/sysdev-security/
+          if-no-files-found: warn
+          retention-days: 30

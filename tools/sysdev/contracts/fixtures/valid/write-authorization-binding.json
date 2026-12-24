@@ -1,6 +1,6 @@
 {
   "authorization_reference": {
-    "contract_version": "0.1.0",
+    "contract_version": "0.2.0",
     "authorization_reference_id": "AUTH-SYSDEV-WRITE-001",
     "action_id": "ACT-SYSDEV-WRITE-001",
     "authority": "GOV-01",
@@ -29,7 +29,7 @@
     ]
   },
   "execution_receipt": {
-    "contract_version": "0.1.0",
+    "contract_version": "0.2.0",
     "receipt_id": "RCP-SYSDEV-WRITE-001",
     "receipt_kind": "GOVERNED_EXECUTION",
     "action_id": "ACT-SYSDEV-WRITE-001",

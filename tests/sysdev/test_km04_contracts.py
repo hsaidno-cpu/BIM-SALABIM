@@ -25,10 +25,33 @@ class KM04ContractTests(unittest.TestCase):
         cls.map=read(OHPI/"domain-map.json")
     def test_nine_schemas_are_valid_and_indexed(self):
         self.assertEqual(len(self.index["contracts"]),9)
+        indexed={entry["name"]:entry["version"] for entry in self.index["contracts"]}
         for name in NAMES:
             schema=read(CONTRACTS/f"{name}.schema.json")
             Draft202012Validator.check_schema(schema)
             self.assertIn("contract_version",schema["required"])
+            self.assertEqual(indexed[name],schema["properties"]["contract_version"]["const"])
+
+    def test_contract_versions_and_compatibility_policy_are_synchronized(self):
+        indexed={entry["name"]:entry["version"] for entry in self.index["contracts"]}
+        self.assertEqual(self.index["contract_version"],"0.2.0")
+        policy=(CONTRACTS/"compatibility-policy.md").read_text(encoding="utf-8")
+        self.assertIn("Policy v"+self.index["contract_version"],policy.splitlines()[0])
+        self.assertIn("typed envelope 0.1.0 → 0.2.0",policy)
+        for name in NAMES:
+            version=self.index["contracts"][[x["name"] for x in self.index["contracts"]].index(name)]["version"]
+            schema=read(CONTRACTS/f"{name}.schema.json")
+            self.assertEqual(schema["properties"]["contract_version"]["const"],version)
+            for fixture_kind in ("valid","invalid"):
+                fixture=read(CONTRACTS/"fixtures"/fixture_kind/f"{name}.json")
+                self.assertEqual(fixture["contract_version"],version)
+        binding=read(CONTRACTS/"fixtures"/"valid"/"write-authorization-binding.json")
+        self.assertEqual(binding["authorization_reference"]["contract_version"],indexed["authorization-reference"])
+        self.assertEqual(binding["execution_receipt"]["contract_version"],indexed["execution-receipt"])
+        self.assertEqual(binding["ci_evidence"]["contract_version"],indexed["evidence"])
+        legacy=read(ROOT/"docs"/"contracts"/"execution-input-contract.json")
+        self.assertEqual(legacy["schema_version"],"1.0.0")
+        self.assertEqual(len(legacy["contracts"]),27)
     def test_positive_and_negative_fixtures_cover_every_envelope(self):
         for name in NAMES:
             validator=Draft202012Validator(read(CONTRACTS/f"{name}.schema.json"),format_checker=FormatChecker())
@@ -176,5 +199,46 @@ class KM04ContractTests(unittest.TestCase):
                 altered["execution_receipt"],altered["authorization_reference"],[altered["ci_evidence"]]
             )
             self.assertTrue(errors,label)
+
+
+    def test_expiry_boundary_is_exclusive(self):
+        pair=read(CONTRACTS/"fixtures"/"valid"/"write-authorization-binding.json")
+        pair["authorization_reference"]["expires_at"]=pair["execution_receipt"]["started_at"]
+        errors=validate_authorization_binding(
+            pair["execution_receipt"],pair["authorization_reference"],[pair["ci_evidence"]]
+        )
+        self.assertTrue(any("at or after authorization expiry" in error for error in errors))
+
+    def test_migrate_and_migration_are_cross_envelope_compatible(self):
+        authorization_schema=read(CONTRACTS/"authorization-reference.schema.json")
+        receipt_schema=read(CONTRACTS/"execution-receipt.schema.json")
+        for authorization_operation,receipt_operation in (
+            ("MIGRATE","MIGRATE"),
+            ("MIGRATION","MIGRATION"),
+            ("MIGRATE","MIGRATION"),
+            ("MIGRATION","MIGRATE"),
+        ):
+            pair=read(CONTRACTS/"fixtures"/"valid"/"write-authorization-binding.json")
+            pair["authorization_reference"]["operation"]=authorization_operation
+            pair["execution_receipt"]["operation"]=receipt_operation
+            label=f"authorization={authorization_operation}, receipt={receipt_operation}"
+            self.assertEqual(
+                list(Draft202012Validator(authorization_schema,format_checker=FormatChecker()).iter_errors(pair["authorization_reference"])),
+                [],label
+            )
+            self.assertEqual(
+                list(Draft202012Validator(receipt_schema,format_checker=FormatChecker()).iter_errors(pair["execution_receipt"])),
+                [],label
+            )
+            self.assertEqual(
+                validate_authorization_binding(pair["execution_receipt"],pair["authorization_reference"],[pair["ci_evidence"]]),
+                [],label
+            )
+
+    def test_empty_included_intent_scope_is_rejected(self):
+        schema=read(CONTRACTS/"intent.schema.json")
+        instance=read(CONTRACTS/"fixtures"/"valid"/"intent.json")
+        instance["scope"]["included"]=[]
+        self.assertTrue(list(Draft202012Validator(schema,format_checker=FormatChecker()).iter_errors(instance)))
 
 if __name__=="__main__": unittest.main()

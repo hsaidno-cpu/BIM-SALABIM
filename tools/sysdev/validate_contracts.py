@@ -15,7 +15,12 @@ EXPECTED={f"OHPI-SD-{i:02d}" for i in range(1,13)}
 def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
-WRITE_OPERATIONS={"BUILD","TEST","WRITE","MERGE","RELEASE","DEPLOY","MIGRATE","RESTORE"}
+WRITE_OPERATIONS={"BUILD","TEST","WRITE","MERGE","RELEASE","DEPLOY","MIGRATE","MIGRATION","RESTORE"}
+OPERATION_ALIASES={"MIGRATION":"MIGRATE"}
+
+def normalize_operation(value):
+    """Normalize legacy operation aliases before cross-envelope comparison."""
+    return OPERATION_ALIASES.get(value,value)
 
 def validate_authorization_binding(receipt, authorization, evidence_records):
     """Check the receipt against its GOV-01 authorization and exact CI evidence."""
@@ -32,6 +37,9 @@ def validate_authorization_binding(receipt, authorization, evidence_records):
     ):
         if not isinstance(receipt.get(receipt_key),str) or not receipt.get(receipt_key):
             errors.append(f"execution receipt missing nonempty {receipt_key}")
+        elif receipt_key=="operation":
+            if normalize_operation(receipt.get(receipt_key))!=normalize_operation(authorization.get(authorization_key)):
+                errors.append("execution receipt operation does not match GOV-01 authorization")
         elif receipt.get(receipt_key)!=authorization.get(authorization_key):
             errors.append(f"execution receipt {receipt_key} does not match GOV-01 authorization")
     expected_head=authorization.get("expected_head_sha")
@@ -67,8 +75,8 @@ def validate_authorization_binding(receipt, authorization, evidence_records):
         errors.append("authorization expiry must be later than issue time")
     if issued and started and started<issued:
         errors.append("execution began before authorization was issued")
-    if expires and started and started>expires:
-        errors.append("execution began after authorization expired")
+    if expires and started and started>=expires:
+        errors.append("execution began at or after authorization expiry")
     if started and finished and finished<started:
         errors.append("execution finished before it started")
 
@@ -97,12 +105,26 @@ def validate(report_path=None):
         errors.append("contract index must remain pending independent review")
     if len(index.get("contracts",[]))!=9:
         errors.append("contract index must enumerate nine typed envelopes")
+    index_by_name={entry.get("name"):entry for entry in index.get("contracts",[])}
+    if set(index_by_name)!=set(SCHEMAS):
+        errors.append("contract index names must match the nine canonical envelope schemas")
+    policy_text=(CONTRACTS/"compatibility-policy.md").read_text(encoding="utf-8")
+    if f"Policy v{index.get('contract_version')}" not in policy_text.splitlines()[0]:
+        errors.append("contract bundle version must match compatibility policy version")
     for name in SCHEMAS:
         schema=read(CONTRACTS/f"{name}.schema.json")
         Draft202012Validator.check_schema(schema)
+        schema_version=schema.get("properties",{}).get("contract_version",{}).get("const")
+        indexed_version=index_by_name.get(name,{}).get("version")
+        if not schema_version or indexed_version!=schema_version:
+            errors.append(f"{name}: contract index version does not match schema version")
         validator=Draft202012Validator(schema,format_checker=FormatChecker())
         positive=read(CONTRACTS/"fixtures"/"valid"/f"{name}.json")
         negative=read(CONTRACTS/"fixtures"/"invalid"/f"{name}.json")
+        if positive.get("contract_version")!=schema_version:
+            errors.append(f"{name}: positive fixture contract version does not match schema")
+        if negative.get("contract_version")!=schema_version:
+            errors.append(f"{name}: negative fixture contract version does not match schema")
         if list(validator.iter_errors(positive)):
             errors.append(f"positive fixture {name} rejected")
         if not list(validator.iter_errors(negative)):
@@ -147,6 +169,9 @@ def validate(report_path=None):
         ("evidence",ci_evidence),
     ):
         schema=read(CONTRACTS/f"{name}.schema.json")
+        schema_version=schema.get("properties",{}).get("contract_version",{}).get("const")
+        if instance.get("contract_version")!=schema_version:
+            errors.append(f"write authorization binding fixture {name} version mismatch")
         issues=list(Draft202012Validator(schema,format_checker=FormatChecker()).iter_errors(instance))
         if issues:
             errors.append(f"write authorization binding fixture {name} invalid: "+issues[0].message)

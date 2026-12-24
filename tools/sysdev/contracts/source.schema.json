@@ -20,7 +20,7 @@
   ],
   "properties": {
     "contract_version": {
-      "const": "0.1.0"
+      "const": "0.2.0"
     },
     "source_id": {
       "type": "string",
@@ -59,13 +59,6 @@
     "revision": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "revision_id",
-        "ref",
-        "commit_sha",
-        "blob_sha"
-      ],
-      "required": ["revision_id", "ref", "commit_sha"],
       "properties": {
         "revision_id": {
           "type": "string",
@@ -77,11 +70,6 @@
         },
         "commit_sha": {
           "type": "string",
-          "pattern": "^sha256:[a-f0-9]{64}$|^[a-f0-9]{40}$|^[a-f0-9]{64}$"
-        },
-        "blob_sha": {
-          "type": "string",
-          "pattern": "^sha256:[a-f0-9]{64}$|^[a-f0-9]{40}$|^[a-f0-9]{64}$"
           "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
         },
         "tree_sha": {
@@ -108,7 +96,11 @@
           "type": "string",
           "minLength": 1
         }
-      }
+      },
+      "required": [
+        "revision_id",
+        "ref"
+      ]
     },
     "retrieved_at": {
       "type": "string",

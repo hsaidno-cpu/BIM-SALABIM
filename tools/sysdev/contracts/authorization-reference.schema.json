@@ -64,6 +64,7 @@
         "MERGE",
         "RELEASE",
         "DEPLOY",
+        "MIGRATE",
         "CREDENTIAL_CHANGE",
         "PERMISSION_CHANGE",
         "RULESET_CHANGE",

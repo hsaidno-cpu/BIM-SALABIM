@@ -1,5 +1,5 @@
 {
-  "contract_version": "0.1.0",
+  "contract_version": "0.2.0",
   "status": "CANDIDATE_PENDING_INDEPENDENT_TECHNICAL_REVIEW",
   "schema_dialect": "https://json-schema.org/draft/2020-12/schema",
   "canonical_package": {
@@ -11,13 +11,13 @@
       "name": "intent",
       "path": "tools/sysdev/contracts/intent.schema.json",
       "purpose": "Versioned typed engineering envelope.",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "name": "source",
       "path": "tools/sysdev/contracts/source.schema.json",
       "purpose": "Versioned typed engineering envelope.",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "name": "requirement",
@@ -41,13 +41,13 @@
       "name": "authorization-reference",
       "path": "tools/sysdev/contracts/authorization-reference.schema.json",
       "purpose": "Versioned typed engineering envelope.",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "name": "execution-receipt",
       "path": "tools/sysdev/contracts/execution-receipt.schema.json",
       "purpose": "Versioned typed engineering envelope.",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "name": "evidence",

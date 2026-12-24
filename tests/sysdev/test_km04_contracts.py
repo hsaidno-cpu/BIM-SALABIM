@@ -189,21 +189,27 @@ class KM04ContractTests(unittest.TestCase):
     def test_migrate_and_migration_are_cross_envelope_compatible(self):
         authorization_schema=read(CONTRACTS/"authorization-reference.schema.json")
         receipt_schema=read(CONTRACTS/"execution-receipt.schema.json")
-        for operation in ("MIGRATE","MIGRATION"):
+        for authorization_operation,receipt_operation in (
+            ("MIGRATE","MIGRATE"),
+            ("MIGRATION","MIGRATION"),
+            ("MIGRATE","MIGRATION"),
+            ("MIGRATION","MIGRATE"),
+        ):
             pair=read(CONTRACTS/"fixtures"/"valid"/"write-authorization-binding.json")
-            pair["authorization_reference"]["operation"]=operation
-            pair["execution_receipt"]["operation"]=operation
+            pair["authorization_reference"]["operation"]=authorization_operation
+            pair["execution_receipt"]["operation"]=receipt_operation
+            label=f"authorization={authorization_operation}, receipt={receipt_operation}"
             self.assertEqual(
                 list(Draft202012Validator(authorization_schema,format_checker=FormatChecker()).iter_errors(pair["authorization_reference"])),
-                [],operation
+                [],label
             )
             self.assertEqual(
                 list(Draft202012Validator(receipt_schema,format_checker=FormatChecker()).iter_errors(pair["execution_receipt"])),
-                [],operation
+                [],label
             )
             self.assertEqual(
                 validate_authorization_binding(pair["execution_receipt"],pair["authorization_reference"],[pair["ci_evidence"]]),
-                [],operation
+                [],label
             )
 
     def test_empty_included_intent_scope_is_rejected(self):

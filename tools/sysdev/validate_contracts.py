@@ -15,7 +15,7 @@ EXPECTED={f"OHPI-SD-{i:02d}" for i in range(1,13)}
 def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
-WRITE_OPERATIONS={"BUILD","TEST","WRITE","MERGE","RELEASE","DEPLOY","MIGRATE","RESTORE"}
+WRITE_OPERATIONS={"BUILD","TEST","WRITE","MERGE","RELEASE","DEPLOY","MIGRATE","MIGRATION","RESTORE"}
 
 def validate_authorization_binding(receipt, authorization, evidence_records):
     """Check the receipt against its GOV-01 authorization and exact CI evidence."""
@@ -67,8 +67,8 @@ def validate_authorization_binding(receipt, authorization, evidence_records):
         errors.append("authorization expiry must be later than issue time")
     if issued and started and started<issued:
         errors.append("execution began before authorization was issued")
-    if expires and started and started>expires:
-        errors.append("execution began after authorization expired")
+    if expires and started and started>=expires:
+        errors.append("execution began at or after authorization expiry")
     if started and finished and finished<started:
         errors.append("execution finished before it started")
 

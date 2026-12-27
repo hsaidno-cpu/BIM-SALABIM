@@ -187,6 +187,7 @@
               "RELEASE",
               "DEPLOY",
               "MIGRATE",
+              "MIGRATION",
               "RESTORE"
             ]
           }

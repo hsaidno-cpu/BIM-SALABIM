@@ -12,6 +12,7 @@ import argparse
 import json
 from collections import defaultdict, deque
 from pathlib import Path
+from collections import Counter
 from typing import Any, Mapping
 
 from jsonschema import Draft202012Validator
@@ -44,23 +45,29 @@ def _finding(code: str, severity: str, subject_ref: str, detail: str) -> dict[st
 def _cycle_nodes(node_ids: set[str], edges: list[Mapping[str, Any]]) -> list[str]:
     """Return nodes left in a directed DEPENDS_ON cycle using Kahn's algorithm."""
     adjacency: dict[str, list[str]] = defaultdict(list)
-    indegree = {node_id: 0 for node_id in node_ids}
     for edge in edges:
         if edge["relation"] == "DEPENDS_ON":
             source, target = edge["source_node_id"], edge["target_node_id"]
             if source in node_ids and target in node_ids:
                 adjacency[source].append(target)
-                indegree[target] += 1
-    queue = deque(sorted(node_id for node_id, degree in indegree.items() if degree == 0))
-    visited = 0
-    while queue:
-        current = queue.popleft()
-        visited += 1
-        for target in sorted(adjacency[current]):
-            indegree[target] -= 1
-            if indegree[target] == 0:
-                queue.append(target)
-    return sorted(node_id for node_id, degree in indegree.items() if degree > 0) if visited < len(node_ids) else []
+
+    # Kahn's residual set also contains acyclic nodes downstream of a cycle.
+    # Test reachability back to each start node so the reported count includes
+    # only nodes that actually participate in a directed dependency cycle.
+    cyclic: set[str] = set()
+    for start in sorted(node_ids):
+        queue = deque(adjacency[start])
+        visited: set[str] = set()
+        while queue:
+            current = queue.popleft()
+            if current == start:
+                cyclic.add(start)
+                break
+            if current in visited:
+                continue
+            visited.add(current)
+            queue.extend(adjacency[current])
+    return sorted(cyclic)
 
 
 def _impact_analysis(changed: list[str], max_depth: int, node_ids: set[str],
@@ -125,7 +132,7 @@ def analyze_architecture(model: Mapping[str, Any]) -> dict[str, Any]:
 
     nodes, edges = model["nodes"], model["edges"]
     node_id_list = [node["node_id"] for node in nodes]
-    duplicate_ids = sorted({node_id for node_id in node_id_list if node_id_list.count(node_id) > 1})
+    duplicate_ids = sorted(node_id for node_id, count in Counter(node_id_list).items() if count > 1)
     findings: list[dict[str, str]] = []
     for node_id in duplicate_ids:
         findings.append(_finding("DUPLICATE_NODE_ID", "BLOCKER", node_id,

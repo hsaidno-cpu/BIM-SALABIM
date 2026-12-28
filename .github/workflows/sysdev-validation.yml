@@ -66,30 +66,34 @@ jobs:
         run: |
           set -o pipefail
           python3 tools/sysdev/validate_contracts.py --report "$RUNNER_TEMP/sysdev-evidence/sysdev-readonly-slice.json" 2>&1 | tee "$RUNNER_TEMP/sysdev-evidence/km05-report-validation.log"
-      - name: Run ARCHI and SYSDEV structural assessment fixtures
+      - name: Run synthetic and repository-derived ARCHI/SYSDEV architecture assessments
         env:
           RUNNER_TEMP: ${{ runner.temp }}
         run: |
           set -euo pipefail
-          python3 tools/sysdev/architecture_intelligence.py \
-            --model tests/sysdev/fixtures/archi-architecture.synthetic.json \
-            > "$RUNNER_TEMP/sysdev-evidence/archi-architecture-assessment.json"
-          python3 tools/sysdev/architecture_intelligence.py \
-            --model tests/sysdev/fixtures/sysdev-architecture.synthetic.json \
-            > "$RUNNER_TEMP/sysdev-evidence/sysdev-architecture-assessment.json"
+          for product in archi sysdev; do
+            python3 tools/sysdev/architecture_intelligence.py \
+              --model "tests/sysdev/fixtures/${product}-architecture.synthetic.json" \
+              > "$RUNNER_TEMP/sysdev-evidence/${product}-architecture-synthetic-assessment.json"
+            python3 tools/sysdev/architecture_intelligence.py \
+              --model "tests/sysdev/fixtures/${product}-repository-snapshot.json" \
+              > "$RUNNER_TEMP/sysdev-evidence/${product}-architecture-repository-assessment.json"
+          done
           python3 - "$RUNNER_TEMP/sysdev-evidence" <<'PY'
           import json
           import pathlib
           import sys
 
           evidence_dir = pathlib.Path(sys.argv[1])
-          for name in ("archi-architecture-assessment.json", "sysdev-architecture-assessment.json"):
-              report = json.loads((evidence_dir / name).read_text(encoding="utf-8"))
-              assert report["result"] == "PASS", (name, report)
-              assert report["source_kind"] == "SYNTHETIC", (name, report)
-              assert report["scope"] == "STRUCTURAL_GRAPH_ONLY", (name, report)
-              assert report["state_changed"] is False, (name, report)
-              print(f"{name}: PASS (synthetic structural fixture; no state mutation)")
+          for product in ("archi", "sysdev"):
+              for kind, expected in (("synthetic", "SYNTHETIC"), ("repository", "REPOSITORY_SNAPSHOT")):
+                  name = f"{product}-architecture-{kind}-assessment.json"
+                  report = json.loads((evidence_dir / name).read_text(encoding="utf-8"))
+                  assert report["result"] == "PASS", (name, report)
+                  assert report["source_kind"] == expected, (name, report)
+                  assert report["scope"] == "STRUCTURAL_GRAPH_ONLY", (name, report)
+                  assert report["state_changed"] is False, (name, report)
+                  print(f"{name}: PASS ({expected}; structural scope; no state mutation)")
           PY
       - name: Run Sysdev contract and read-only regression tests
         env:

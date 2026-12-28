@@ -61,3 +61,22 @@ domain must supply its own oracle.
 - No generic result overrides specialist domain correctness.
 - Synthetic fixtures are test inputs, not production evidence.
 - No migration, deployment, host invocation or privileged action is performed.
+
+
+## Repository-derived snapshot fixtures
+
+Two additional inputs are curated from source files and explicit architecture records
+at the immutable repository revision
+`4376cd7f6c9fae87a4b3b448ce85d689d0837d11056acf4487e852a9dd8dd223`:
+
+- `tests/sysdev/fixtures/archi-repository-snapshot.json` references the ARCHI-owned native BIM model contract, geometry-mode contract/reference prototype, project-planning kernels and their tests.
+- `tests/sysdev/fixtures/sysdev-repository-snapshot.json` references the canonical SYSDEV package, decision engine, read-only vertical slice, typed contract bundle and validators.
+
+These are repository-derived, manually curated structural snapshots, not synthetic
+examples and not auto-discovered graphs. Each node includes commit-pinned GitHub
+source references. A PASS means only that the declared snapshot is internally
+consistent under this assessor. It does not certify that the snapshot is complete,
+that each reference has been fetched automatically, or that implementation is
+runtime accepted. The snapshot is bound to the stated historical source revision;
+it must be refreshed against a newer main SHA before being treated as the current
+architecture baseline.

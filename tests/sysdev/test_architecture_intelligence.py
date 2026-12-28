@@ -138,18 +138,38 @@ class ArchitectureIntelligenceTests(unittest.TestCase):
         self.assertEqual(report["result"], "BLOCKED")
         self.assertTrue(any("contract_ref" in error for error in report["schema_errors"]))
 
-    def test_dependency_cycle_requires_review_not_automatic_rejection(self):
+    def test_dependency_cycle_requires_review_and_excludes_acyclic_dependants(self):
         model = load_fixture("archi-architecture.synthetic.json")
-        model["edges"].append({
-            "edge_id":"AEC-CYCLE-001",
-            "source_node_id":"design-intent",
-            "target_node_id":"exchange-adapter",
-            "relation":"DEPENDS_ON",
-            "boundary":"INTERNAL"
+        model["nodes"].append({
+            "node_id":"site-context",
+            "product_ref":"BIM-SALABIM Archi",
+            "domain":"AEC",
+            "node_type":"DATA_MODEL",
+            "owner_ref":"ARCHI-domain-owner",
+            "capabilities":["site-context"],
+            "canonical_capabilities":["site-context"],
+            "evidence_refs":["fixture://archi/site-context"]
         })
+        model["edges"].extend([
+            {
+                "edge_id":"AEC-CYCLE-001",
+                "source_node_id":"design-intent",
+                "target_node_id":"exchange-adapter",
+                "relation":"DEPENDS_ON",
+                "boundary":"INTERNAL"
+            },
+            {
+                "edge_id":"AEC-DEPENDANT-OF-CYCLE",
+                "source_node_id":"design-intent",
+                "target_node_id":"site-context",
+                "relation":"DEPENDS_ON",
+                "boundary":"INTERNAL"
+            }
+        ])
         report = analyze_architecture(model)
         self.assertEqual(report["result"], "REVIEW")
         self.assertIn("DEPENDENCY_CYCLE", [item["code"] for item in report["findings"]])
+        self.assertEqual(report["complexity_vector"]["dependency_cycle_node_count"], 3)
 
     def test_recursive_impact_is_bounded_by_depth_budget(self):
         model = load_fixture("archi-architecture.synthetic.json")
@@ -176,3 +196,22 @@ class ArchitectureIntelligenceTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+    def test_archi_repository_snapshot_passes_at_pinned_revision(self):
+        model = load_fixture("archi-repository-snapshot.json")
+        report = analyze_architecture(model)
+        self.assertEqual(report["result"], "PASS")
+        self.assertEqual(report["source_kind"], "REPOSITORY_SNAPSHOT")
+        self.assertEqual(report["source_revision"],
+                         "4376cd7f6c9fae87a4b3b448ce85d689d0837d11056acf4487e852a9dd8dd223")
+        self.assertFalse(report["state_changed"])
+
+    def test_sysdev_repository_snapshot_passes_at_pinned_revision(self):
+        model = load_fixture("sysdev-repository-snapshot.json")
+        report = analyze_architecture(model)
+        self.assertEqual(report["result"], "PASS")
+        self.assertEqual(report["source_kind"], "REPOSITORY_SNAPSHOT")
+        self.assertEqual(report["source_revision"],
+                         "4376cd7f6c9fae87a4b3b448ce85d689d0837d11056acf4487e852a9dd8dd223")
+        self.assertFalse(report["state_changed"])

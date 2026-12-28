@@ -1,0 +1,172 @@
+{
+  "schema_version": "0.1.0",
+  "model_id": "REPO-SYSDEV-SWE-TOPOLOGY-20261228",
+  "source_kind": "REPOSITORY_SNAPSHOT",
+  "source_revision": "4376cd7f6c9fae87a4b3b448ce85d689d0837d11056acf4487e852a9dd8dd223",
+  "product_ref": "BIM-SALABIM SYSDEV",
+  "nodes": [
+    {
+      "node_id": "canonical-sysdev-package",
+      "product_ref": "BIM-SALABIM SYSDEV",
+      "domain": "SWE",
+      "node_type": "SYSTEM",
+      "owner_ref": "BIM-SALABIM SYSDEV",
+      "capabilities": [
+        "canonical-plugin-package"
+      ],
+      "canonical_capabilities": [
+        "canonical-plugin-package"
+      ],
+      "evidence_refs": [
+        "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/4376cd7f6c9fae87a4b3b448ce85d689d0837d11056acf4487e852a9dd8dd223/plugins/bim-salabim-sysdev/README.md",
+        "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/4376cd7f6c9fae87a4b3b448ce85d689d0837d11056acf4487e852a9dd8dd223/docs/orchestrator/sysdev-plugin-architecture.md"
+      ]
+    },
+    {
+      "node_id": "sysdev-decision-engine",
+      "product_ref": "BIM-SALABIM SYSDEV",
+      "domain": "SWE",
+      "node_type": "ENGINE",
+      "owner_ref": "BIM-SALABIM SYSDEV",
+      "capabilities": [
+        "bounded-engineering-decision",
+        "gov01-authorization-binding-evaluation"
+      ],
+      "canonical_capabilities": [
+        "bounded-engineering-decision",
+        "gov01-authorization-binding-evaluation"
+      ],
+      "evidence_refs": [
+        "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/4376cd7f6c9fae87a4b3b448ce85d689d0837d11056acf4487e852a9dd8dd223/tools/sysdev/decision_engine.py",
+        "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/4376cd7f6c9fae87a4b3b448ce85d689d0837d11056acf4487e852a9dd8dd223/tests/sysdev/test_decision_engine.py"
+      ]
+    },
+    {
+      "node_id": "sysdev-readonly-vertical-slice",
+      "product_ref": "BIM-SALABIM SYSDEV",
+      "domain": "SWE",
+      "node_type": "ENGINE",
+      "owner_ref": "BIM-SALABIM SYSDEV",
+      "capabilities": [
+        "readonly-repository-inspection",
+        "exact-revision-evidence-report"
+      ],
+      "canonical_capabilities": [
+        "readonly-repository-inspection",
+        "exact-revision-evidence-report"
+      ],
+      "evidence_refs": [
+        "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/4376cd7f6c9fae87a4b3b448ce85d689d0837d11056acf4487e852a9dd8dd223/tools/sysdev/readonly_vertical_slice.py",
+        "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/4376cd7f6c9fae87a4b3b448ce85d689d0837d11056acf4487e852a9dd8dd223/tests/sysdev/test_readonly_vertical_slice.py"
+      ]
+    },
+    {
+      "node_id": "sysdev-contract-bundle",
+      "product_ref": "BIM-SALABIM SYSDEV",
+      "domain": "SWE",
+      "node_type": "DATA_MODEL",
+      "owner_ref": "BIM-SALABIM SYSDEV",
+      "capabilities": [
+        "typed-engineering-contracts",
+        "domain-oracle-ownership-map"
+      ],
+      "canonical_capabilities": [
+        "typed-engineering-contracts",
+        "domain-oracle-ownership-map"
+      ],
+      "evidence_refs": [
+        "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/4376cd7f6c9fae87a4b3b448ce85d689d0837d11056acf4487e852a9dd8dd223/tools/sysdev/contracts/contract-index.json",
+        "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/4376cd7f6c9fae87a4b3b448ce85d689d0837d11056acf4487e852a9dd8dd223/tools/sysdev/contracts/domain-oracle-matrix.json",
+        "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/4376cd7f6c9fae87a4b3b448ce85d689d0837d11056acf4487e852a9dd8dd223/tools/sysdev/contracts/ownership-map.json"
+      ]
+    },
+    {
+      "node_id": "sysdev-contract-validator",
+      "product_ref": "BIM-SALABIM SYSDEV",
+      "domain": "SWE",
+      "node_type": "COMPONENT",
+      "owner_ref": "BIM-SALABIM SYSDEV",
+      "capabilities": [
+        "typed-contract-validation",
+        "gov01-receipt-binding",
+        "ohpi-oracle-cross-validation"
+      ],
+      "canonical_capabilities": [
+        "typed-contract-validation",
+        "gov01-receipt-binding",
+        "ohpi-oracle-cross-validation"
+      ],
+      "evidence_refs": [
+        "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/4376cd7f6c9fae87a4b3b448ce85d689d0837d11056acf4487e852a9dd8dd223/tools/sysdev/validate_contracts.py",
+        "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/4376cd7f6c9fae87a4b3b448ce85d689d0837d11056acf4487e852a9dd8dd223/tests/sysdev/test_km04_contracts.py"
+      ]
+    },
+    {
+      "node_id": "sysdev-package-validator",
+      "product_ref": "BIM-SALABIM SYSDEV",
+      "domain": "SWE",
+      "node_type": "COMPONENT",
+      "owner_ref": "BIM-SALABIM SYSDEV",
+      "capabilities": [
+        "canonical-package-consistency-validation"
+      ],
+      "canonical_capabilities": [
+        "canonical-package-consistency-validation"
+      ],
+      "evidence_refs": [
+        "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/4376cd7f6c9fae87a4b3b448ce85d689d0837d11056acf4487e852a9dd8dd223/tools/sysdev/validate_package.py",
+        "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/4376cd7f6c9fae87a4b3b448ce85d689d0837d11056acf4487e852a9dd8dd223/tests/sysdev/test_package_contract.py"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "SYSDEV-REPO-EDGE-001",
+      "source_node_id": "sysdev-package-validator",
+      "target_node_id": "canonical-sysdev-package",
+      "relation": "DEPENDS_ON",
+      "boundary": "INTERNAL"
+    },
+    {
+      "edge_id": "SYSDEV-REPO-EDGE-002",
+      "source_node_id": "sysdev-package-validator",
+      "target_node_id": "sysdev-decision-engine",
+      "relation": "DEPENDS_ON",
+      "boundary": "INTERNAL"
+    },
+    {
+      "edge_id": "SYSDEV-REPO-EDGE-003",
+      "source_node_id": "sysdev-contract-validator",
+      "target_node_id": "sysdev-contract-bundle",
+      "relation": "DEPENDS_ON",
+      "boundary": "INTERNAL"
+    },
+    {
+      "edge_id": "SYSDEV-REPO-EDGE-004",
+      "source_node_id": "sysdev-readonly-vertical-slice",
+      "target_node_id": "canonical-sysdev-package",
+      "relation": "DEPENDS_ON",
+      "boundary": "INTERNAL"
+    },
+    {
+      "edge_id": "SYSDEV-REPO-EDGE-005",
+      "source_node_id": "sysdev-contract-validator",
+      "target_node_id": "canonical-sysdev-package",
+      "relation": "DEPENDS_ON",
+      "boundary": "INTERNAL"
+    }
+  ],
+  "acceptance_oracles": [
+    {
+      "domain": "SWE",
+      "oracle_ref": "BIM-SALABIM SYSDEV SWE acceptance oracle",
+      "evidence_ref": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/4376cd7f6c9fae87a4b3b448ce85d689d0837d11056acf4487e852a9dd8dd223/docs/orchestrator/sysdev-plugin-architecture.md"
+    }
+  ],
+  "assessment": {
+    "changed_node_ids": [
+      "sysdev-contract-bundle"
+    ],
+    "max_impact_depth": 3
+  }
+}

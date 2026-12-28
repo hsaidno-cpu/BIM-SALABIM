@@ -13,6 +13,8 @@ on:
       - "tests/sysdev/**"
       - "tests/orchestrator/test_sysdev_plugin_package.py"
       - "docs/contracts/architecture-intelligence/**"
+      - "docs/architecture/**"
+      - "docs/roadmap/**"
       - "docs/contracts/bim-domain/**"
       - "docs/contracts/geometry/**"
       - "docs/contracts/project-planning/**"
@@ -23,6 +25,7 @@ on:
       - "tests/bim_domain/**"
       - "tests/project_planning/**"
       - "tests/geometry_runtime/**"
+      - "docs/README.md"
       - ".github/workflows/sysdev-validation.yml"
   workflow_dispatch:
 
@@ -86,36 +89,6 @@ jobs:
           set -o pipefail
           python3 tools/sysdev/validate_contracts.py --report "$RUNNER_TEMP/sysdev-evidence/sysdev-readonly-slice.json" 2>&1 | tee "$RUNNER_TEMP/sysdev-evidence/km05-report-validation.log"
       - name: Run synthetic and repository-derived ARCHI/SYSDEV architecture assessments
-        env:
-          RUNNER_TEMP: ${{ runner.temp }}
-        run: |
-          set -euo pipefail
-          for product in archi sysdev; do
-            python3 tools/sysdev/architecture_intelligence.py \
-              --model "tests/sysdev/fixtures/${product}-architecture.synthetic.json" \
-              > "$RUNNER_TEMP/sysdev-evidence/${product}-architecture-synthetic-assessment.json"
-            python3 tools/sysdev/architecture_intelligence.py \
-              --model "tests/sysdev/fixtures/${product}-repository-snapshot.json" \
-              > "$RUNNER_TEMP/sysdev-evidence/${product}-architecture-repository-assessment.json"
-          done
-          python3 - "$RUNNER_TEMP/sysdev-evidence" <<'PY'
-          import json
-          import pathlib
-          import sys
-
-          evidence_dir = pathlib.Path(sys.argv[1])
-          for product in ("archi", "sysdev"):
-              for kind, expected in (("synthetic", "SYNTHETIC"), ("repository", "REPOSITORY_SNAPSHOT")):
-                  name = f"{product}-architecture-{kind}-assessment.json"
-                  report = json.loads((evidence_dir / name).read_text(encoding="utf-8"))
-                  assert report["result"] == "PASS", (name, report)
-                  assert report["source_kind"] == expected, (name, report)
-                  assert report["scope"] == "STRUCTURAL_GRAPH_ONLY", (name, report)
-                  assert report["state_changed"] is False, (name, report)
-                  print(f"{name}: PASS ({expected}; structural scope; no state mutation)")
-          PY
-      - name: Run synthetic and repository-derived ARCHI/SYSDEV architecture assessments
-        id: architecture_assessment
         env:
           RUNNER_TEMP: ${{ runner.temp }}
         run: |

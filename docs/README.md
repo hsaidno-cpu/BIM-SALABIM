@@ -26,6 +26,7 @@ This directory contains the Git-backed engineering reference derived from the cu
 | [UMMA FLOSS provider evaluation](research/umma-floss-provider-evaluation-v0.1.md) | Preliminary FLOSS licence, precision, scope and adoption assessment for geometry providers |
 | [UMMA geometry runtime reference prototype](../prototypes/geometry-mode-runtime/README.md) | Registry, fail-closed resolver and BIM identity/representation lineage reference implementation |
 | [Architecture Intelligence assessor](contracts/architecture-intelligence/README.md) | Executable graph assessment, source evidence verification, bounded change-impact analysis and ownership/domain-oracle checks |
+| [Architecture Intelligence capability lifecycle](architecture/architecture-intelligence-lifecycle.v0.1.0.json) | Stage-I TESTED / TEST_VERIFIED lifecycle state, isolated validation scope and explicit unaccepted boundaries |
 | [Canonical SYSDEV Package Architecture](orchestrator/sysdev-plugin-architecture.md) | Canonical SYSDEV package and identity migration |
 | [SYSDEV Package Identity ADR](adr/ADR-SYSDEV-001-CANONICAL-PACKAGE-IDENTITY.md) | Decision, compatibility, release path and legacy package disposition |
 | [Adaptive Cross-Synch ARCHI ↔ SYSDEV](architecture/adaptive-cross-synch-archi-sysdev.md) | Reciprocal pattern transfers, shared learning contract and recipient-domain validation |

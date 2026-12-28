@@ -115,3 +115,23 @@ failed-run evidence where available.
 The receipt identifies the execution host as GitHub Actions Runner. It does not
 claim invocation inside the ARCHI desktop application, a geometry kernel, the
 SYSDEV host runtime, HSO, or any product runtime.
+
+
+## Merged implementation and lifecycle status — 2026-12-28
+
+PR [#28](https://github.com/hsaidno-cpu/BIM-SALABIM/pull/28) was merged to main
+as `22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46`.
+The exact tested head was
+`cd5d5ab7ee615718f3af22e36f6684dd199e3d6711a9ba3e06bf39a4ec19a034`.
+
+Exact-run CI receipt: `PASS`; source verification: ARCHI 14/14, SYSDEV 13/13;
+ARCHI/AEC reference suites: 64 tests PASS; SYSDEV regression: 92 tests PASS;
+package migration: 5 tests PASS. See [workflow run 52327537207](https://github.com/hsaidno-cpu/BIM-SALABIM/actions/runs/52327537207)
+and artifact SHA-256
+`93f298b471e355dbf2364b2a478eb576532475724ef2323359f3ccb5f9de9b34`.
+
+The associated lifecycle state is recorded in
+[`docs/architecture/architecture-intelligence-lifecycle.v0.1.0.json`](../../architecture/architecture-intelligence-lifecycle.v0.1.0.json):
+`stage_1 / TESTED / TEST_VERIFIED / INTERNAL_TEST / ISOLATED / VALIDATION`.
+No independent review is recorded; no native product-host invocation or
+ARCHI/AEC / SYSDEV/SWE domain acceptance is claimed.

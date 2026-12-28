@@ -110,3 +110,54 @@ GOV-01 authorization: 2026-12-18, explicitly directed scope. Architecture and de
 | P2B-01 / P0.4.4 | Typed Planning-to-BIM work package and execution receipt | Exact revision/digest/idempotency binding and negative tests; actual BIM adapter remains unselected |
 
 The initial repository increment is a provider-neutral contract/reference implementation, not a production PBPD service, fully automatic natural-language planner, production schedule/resource optimizer, market-price feed or BIM authoring integration.
+
+
+## Architecture Intelligence implementation evidence addendum — 2026-12-28
+
+This is an implementation addendum within the existing P0.6 architecture, ADR,
+risk and acceptance-plan scope. It creates no new canonical roadmap ID, milestone,
+Delivery Register record, governance plane or approval authority.
+
+**Current implementation reference:** [PR #28](https://github.com/hsaidno-cpu/BIM-SALABIM/pull/28), merged as
+`22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46`.
+The exact tested head was
+`cd5d5ab7ee615718f3af22e36f6684dd199e3d6711a9ba3e06bf39a4ec19a034`;
+the merge commit contains the same tree.
+
+### Evidence achieved
+
+- Architecture graph assessor: schema, ownership, boundary, cycle and bounded-impact checks; no mutation or automatic status promotion.
+- Source-to-architecture verification: 14/14 ARCHI and 13/13 SYSDEV source objects verified against exact Git blobs, source revision and byte length.
+- ARCHI/AEC reference workflows: 64 tests PASS across native BIM domain contracts, project-planning reference kernels and geometry-mode/lineage reference tests.
+- SYSDEV/SWE reference workflow: 92 regression tests PASS; KM-04 typed contracts and KM-05 exact-revision read-only inspection PASS.
+- SYSDEV package migration: 5 tests PASS.
+- Security assurance: Bandit, pip-audit and CodeQL workflows PASS.
+- Machine-readable CI receipt: PASS, SHA-256
+  `304cd996ca4fd4bd9d240d5c7a6fc21dfa63c016a385b7bbd87acb04409cecf2`.
+- Evidence artifact: [GitHub Actions run 52327537207](https://github.com/hsaidno-cpu/BIM-SALABIM/actions/runs/52327537207), artifact ID `18063657020`, SHA-256
+  `93f298b471e355dbf2364b2a478eb576532475724ef2323359f3ccb5f9de9b34`.
+
+### Capability lifecycle disposition
+
+The recorded lifecycle state in [architecture-intelligence-lifecycle.v0.1.0.json](../architecture/architecture-intelligence-lifecycle.v0.1.0.json) is:
+
+| Axis | State |
+| --- | --- |
+| Stage | `stage_1` — Read-only Intelligence |
+| Development maturity | `TESTED` |
+| Evidence confidence | `TEST_VERIFIED` |
+| Authorization scope | `INTERNAL_TEST` |
+| Deployment state | `ISOLATED` |
+| Environment | `VALIDATION` |
+
+These axes are deliberately independent. The result is not `INDEPENDENTLY_VERIFIED`,
+`FIELD_VALIDATED`, `AVAILABLE`, `ACTIVE` or `PRODUCTION`.
+
+### Remaining acceptance gates
+
+1. Independent technical review of the merged implementation and exact commit. PR #28 currently has no review submissions recorded; the implementer does not self-approve.
+2. Separate ARCHI/AEC and SYSDEV/SWE domain-owner acceptance.
+3. Native application/plugin-host invocation, including runtime inputs/outputs, receipt read-back and failure/recovery behavior. GitHub Actions runner execution is not product-host invocation.
+4. Refresh or extend the graph only when source changes or the independent reviewer identifies a missing structural relationship. The current snapshots are manually curated and source-byte verified, not automatically discovered or proven complete.
+
+**Roadmap boundary:** the overall roadmap remains `FBIM-RM-0.1.0-DRAFT`, P0 approval remains pending and P0.M0 is not accepted. This addendum does not close the full P0 baseline, start P1, adopt a production geometry kernel or authorize release/deployment.

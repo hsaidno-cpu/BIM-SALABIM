@@ -163,7 +163,7 @@ def main(argv: list[str] | None = None) -> int:
         "event": os.environ.get("GITHUB_EVENT_NAME", ""),
         "ref": os.environ.get("GITHUB_REF", ""),
     }
-    outcomes = {key: os.environ.get(key, "not_recorded") for key in REQUIRED_STEPS}
+    outcomes = {key: (os.environ.get(key) or "not_recorded") for key in REQUIRED_STEPS}
     receipt = build_receipt(args.evidence_dir, context, outcomes)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8")

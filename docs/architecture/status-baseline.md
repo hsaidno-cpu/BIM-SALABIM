@@ -95,3 +95,20 @@ Canonical architecture: [Federated Domain Products & Collective Intelligence](fe
 
 No proposal in this table becomes an implementation decision by being copied into GitHub. An accepted decision requires a reviewed ADR, linked source evidence, impact analysis, and the required GOV-01 disposition. The GOV-01 instruction of 18 December 2026 authorizes the bounded PBPI reference-prototype work package only; it does not approve the complete product roadmap, freeze the production stack, or promote P0/P1 delivery records.
 **Status boundary:** direction and documentation are recorded; implementation of Archi, Sysdev, the Shared Intelligence Layer, cross-product retrieval/dispatch, and a production knowledge repository is NOT IMPLEMENTED / NOT RUNTIME-VERIFIED. The draft JSON Schemas and their CI tests validate contract shape only. The ARCHI P0.3 preference is a benchmark direction and must not be described as production stack adoption.
+
+
+## 9. Architecture Intelligence Assessor — 2026-12-28
+
+| Capability | Current status | Permitted interpretation |
+| --- | --- | --- |
+| ARCHI/SYSDEV Architecture Intelligence Assessor v0.1.0 | Implemented and tested on exact PR head; merged to main under `22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46` | Read-only architecture graph assessment, capability ownership/boundary checks, bounded dependency impact and source-to-Git-blob evidence verification. It does not prove graph completeness or semantic correctness. |
+| Source-to-architecture evidence verification | TEST_VERIFIED for the recorded repository snapshots | ARCHI source evidence 14/14 and SYSDEV source evidence 13/13 matched exact Git blob objects and byte lengths at snapshot revision `779c8e5e59ec083f06d6db29242ed9bab0be7c4864b9e151dff2a5a5dcf57806`; exact-source verification does not validate the semantic association of every file to its graph node. |
+| ARCHI/AEC reference workflow | TESTED in GitHub Actions validation | Native BIM contract tests, project-planning reference tests and geometry-mode/lineage reference tests ran; this is not an ARCHI desktop application or geometry-kernel host invocation. |
+| SYSDEV/SWE reference workflow | TESTED in GitHub Actions validation | KM-04, KM-05 read-only repository inspection, SYSDEV regression and package migration tests ran; this is not a SYSDEV plugin host invocation or an operational HSO execution receipt. |
+| Independent review and domain acceptance | PENDING | PR #28 has no independent review submission recorded. ARCHI/AEC and SYSDEV/SWE domain owners have not recorded separate acceptance. |
+
+The exact tested source head was `cd5d5ab7ee615718f3af22e36f6684dd199e3d6711a9ba3e06bf39a4ec19a034`, merged without tree changes in commit `22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46`. GitHub Actions run [52327537207](https://github.com/hsaidno-cpu/BIM-SALABIM/actions/runs/52327537207) produced evidence artifact `18063657020` with SHA-256 `93f298b471e355dbf2364b2a478eb576532475724ef2323359f3ccb5f9de9b34`. The machine-readable receipt SHA-256 is `304cd996ca4fd4bd9d240d5c7a6fc21dfa63c016a385b7bbd87acb04409cecf2`.
+
+The capability lifecycle record is [architecture-intelligence-lifecycle.v0.1.0.json](architecture-intelligence-lifecycle.v0.1.0.json). Its four independent axes remain `stage_1 / TESTED / TEST_VERIFIED / INTERNAL_TEST / ISOLATED / VALIDATION`. It is not promoted to independently verified, field validated, active, available or production.
+
+This implementation is an engineering support capability under the existing P0.6 architecture/verification scope. It does not close P0.1–P0.6, approve P0.M0, change the production technology baseline, or promote Archi/Sysdev product readiness.

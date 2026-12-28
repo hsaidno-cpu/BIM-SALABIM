@@ -247,7 +247,7 @@
           "evidence_kind": "TEST",
           "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959/tests/sysdev/test_architecture_intelligence.py",
           "source_revision": "fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959",
-          "git_blob_sha": "473f574f77e9044866c2f2df1efe0b53607203ae0e069d57893c0d39c11d63ac",
+          "git_blob_sha": "9c64d5d0c23d3c33dfaf36bce6de68c018773bc57ed39275429860481c48d632",
           "byte_length": 9985
         }
       ]
@@ -344,7 +344,7 @@
           "evidence_kind": "ARCHITECTURE",
           "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959/docs/architecture/architecture-intelligence-lifecycle.v0.1.0.json",
           "source_revision": "fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959",
-          "git_blob_sha": "0161fcf0bff30ac272b9c5d8db4f6d082f1bc778557cc3ac03807e196b17712d",
+          "git_blob_sha": "a6962fa73dcdd355219316ba89177d6ed8663587512df78e26ee93f5fc21c9c4",
           "byte_length": 1994
         }
       ]

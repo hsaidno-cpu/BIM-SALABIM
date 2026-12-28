@@ -1,0 +1,67 @@
+{
+  "schema_version": "0.1.0",
+  "transfer_id": "BDT-ARCHI-SYSDEV-REVISION-PROVENANCE-001",
+  "status": "TRANSFER_PROPOSED",
+  "source": {
+    "experience_record_id": "BSE-ARCHI-PROVENANCE-001",
+    "product": "BIM-SALABIM Archi",
+    "domain": "AEC",
+    "source_revision": "4376cd7f6c9fae87a4b3b448ce85d689d0837d11056acf4487e852a9dd8dd223"
+  },
+  "recipient": {
+    "product": "BIM-SALABIM Sysdev",
+    "domain": "SWE",
+    "product_version": "0.2.0",
+    "execution_environment": "SYSDEV package validation and migration receipt contract; recipient-domain pilot not yet executed",
+    "owner_ref": "BIM-SALABIM Sysdev recipient-domain ownership"
+  },
+  "pattern_mapping": {
+    "summary": "Adapt ARCHI's source-revision and digest binding to SYSDEV change, migration and execution receipts.",
+    "recipient_problem": "A SYSDEV receipt can appear valid while referring to a different source head, base revision, authorization or CI evidence.",
+    "adaptation": "Require the recipient's software contracts to bind authorization, action ID, base SHA, exact source revision and CI evidence. Keep the receipt and software-specific invariants under SYSDEV ownership.",
+    "preserved_invariants": [
+      "Derived evidence remains bound to its exact source revision.",
+      "A changed source revision invalidates evidence bound to the previous revision.",
+      "Source-to-derived lineage remains inspectable."
+    ],
+    "known_differences": [
+      "SYSDEV validates repository and execution semantics, not BIM geometry, units or spatial relationships."
+    ],
+    "limitations": [
+      "This proposal validates the transfer record; it does not change the SYSDEV execution contract or claim runtime acceptance."
+    ],
+    "prohibited_extrapolations": [
+      "Do not transfer ARCHI domain schemas into SYSDEV.",
+      "Do not interpret a passing JSON Schema check as proof of runtime execution."
+    ]
+  },
+  "test_plan": {
+    "fixture_refs": [],
+    "acceptance_oracles": [
+      "SYSDEV recipient-owned contract tests bind authorization_reference_id, action_id and base_sha for write/migration receipts.",
+      "Exact-head CI evidence is tied to the tested commit SHA.",
+      "Independent review is separate from the implementing author."
+    ],
+    "negative_cases": [
+      "Reject same-domain transfers.",
+      "Reject a source experience whose evidence or rights do not permit cross-domain transfer.",
+      "Reject a recipient promotion without fixtures, recipient owner and recipient-domain test evidence.",
+      "Reject SHARED_STANDARD without independently verified review evidence and an identified decision owner."
+    ],
+    "environment_notes": "Synthetic validator fixture; actual receiving-domain acceptance must use recipient-owned source/tests and exact-head evidence."
+  },
+  "validation": {
+    "result": "PENDING",
+    "evidence": [],
+    "limitations": [
+      "Proposal fixture only; no recipient-domain pilot has been accepted."
+    ]
+  },
+  "access": {
+    "classification": "INTERNAL",
+    "cross_domain_allowed": true,
+    "redaction_required": false,
+    "rights_basis": "First-party BIM-SALABIM repository material; no third-party source asset is transferred."
+  },
+  "created_at": "2026-12-28T15:00:00+08:00"
+}

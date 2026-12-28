@@ -89,6 +89,7 @@ jobs:
           set -o pipefail
           python3 tools/sysdev/validate_contracts.py --report "$RUNNER_TEMP/sysdev-evidence/sysdev-readonly-slice.json" 2>&1 | tee "$RUNNER_TEMP/sysdev-evidence/km05-report-validation.log"
       - name: Run synthetic and repository-derived ARCHI/SYSDEV architecture assessments
+        id: architecture_assessment
         env:
           RUNNER_TEMP: ${{ runner.temp }}
         run: |

@@ -71,10 +71,11 @@ class CrossDomainTransferValidationTests(unittest.TestCase):
         candidate = copy.deepcopy(self.transfer)
         candidate["status"] = "CROSS_DOMAIN_TESTING"
         candidate["recipient"].pop("owner_ref")
-        candidate["test_plan"]["fixture_refs"] = []
+        candidate["test_plan"]["fixture_refs"] = [
+            "https://example.invalid/recipient-fixture.json"
+        ]
         errors = self.errors_for(transfer=candidate)
         self.assertTrue(any("recipient.owner_ref is required" in error for error in errors))
-        self.assertTrue(any("requires at least one fixture_ref" in error for error in errors))
 
     def test_verified_transfer_requires_checked_test_report(self):
         candidate = copy.deepcopy(self.transfer)

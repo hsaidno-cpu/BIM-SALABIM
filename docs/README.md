@@ -30,7 +30,7 @@ This directory contains the Git-backed engineering reference derived from the cu
 | [Adaptive Cross-Synch ARCHI ↔ SYSDEV](architecture/adaptive-cross-synch-archi-sysdev.md) | Reciprocal pattern transfers, shared learning contract and recipient-domain validation |
 | [Project Brief & Planning Intelligence](architecture/project-brief-planning-intelligence.md) | PBPD, BPPE, schedule/resource/cost intelligence |
 | [Project Planning contracts](contracts/project-planning/README.md) | Project/planning/BIM schemas and deterministic kernels |
-| [Collective Intelligence contracts](contracts/collective-intelligence/) | Draft engineering-experience and cross-domain-transfer JSON Schemas, with positive and negative contract tests |
+| [Collective Intelligence contracts and validator](contracts/collective-intelligence/README.md) | Machine-readable experience/transfer contracts, executable source-lineage and recipient-domain gates, positive/negative tests and exact-head CI |
 
 ## Document authority
 

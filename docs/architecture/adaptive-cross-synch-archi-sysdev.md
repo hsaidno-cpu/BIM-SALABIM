@@ -4,7 +4,7 @@
 - **As of:** 2026-12-19 (Asia/Makassar).
 - **Canonical Notion specification:** [BIM-SALABIM Adaptive Cross-Synch — Reciprocal DNA & Capability Transfer ARCHI ↔ SYSDEV v0.1.0](https://app.notion.com/p/43b99868397f8102ac63d63b4d8236fa).
 - **Parent architecture:** [Federated Domain Products & Collective Intelligence Architecture v0.1.0](federated-domain-products-and-collective-intelligence.md).
-- **Implementation status:** Shared DNA and transfer mapping documented. Package-specific skill integration, recipient-domain pilots, host/runtime invocation and operational acceptance are **NOT IMPLEMENTED / NOT VERIFIED**.
+- **Implementation status:** Shared DNA and transfer mapping documented. An executable, read-only consumer-side cross-domain transfer validator and synthetic ARCHI (AEC) → SYSDEV (SWE) contract fixture are implemented on branch `feat/collective-intelligence-transfer-validation-20261228-01` (PR candidate; not yet independently reviewed or merged). Recipient-domain production pilot, host/runtime invocation, actual capability promotion and operational acceptance remain **NOT VERIFIED**.
 
 ## 1. Decision
 

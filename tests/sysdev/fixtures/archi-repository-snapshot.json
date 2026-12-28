@@ -2,7 +2,7 @@
   "schema_version": "0.1.0",
   "model_id": "REPO-ARCHI-AEC-TOPOLOGY-20261228",
   "source_kind": "REPOSITORY_SNAPSHOT",
-  "source_revision": "4376cd7f6c9fae87a4b3b448ce85d689d0837d11056acf4487e852a9dd8dd223",
+  "source_revision": "779c8e5e59ec083f06d6db29242ed9bab0be7c4864b9e151dff2a5a5dcf57806",
   "product_ref": "BIM-SALABIM Archi",
   "nodes": [
     {
@@ -20,8 +20,22 @@
         "model-revision-lineage"
       ],
       "evidence_refs": [
-        "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/4376cd7f6c9fae87a4b3b448ce85d689d0837d11056acf4487e852a9dd8dd223/docs/architecture/bim-domain-model-v0.1.md",
-        "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/4376cd7f6c9fae87a4b3b448ce85d689d0837d11056acf4487e852a9dd8dd223/docs/contracts/bim-domain/bim-project-model.schema.json"
+        {
+          "evidence_id": "ARCHI-SRC-001",
+          "evidence_kind": "ARCHITECTURE",
+          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/779c8e5e59ec083f06d6db29242ed9bab0be7c4864b9e151dff2a5a5dcf57806/docs/architecture/bim-domain-model-v0.1.md",
+          "source_revision": "779c8e5e59ec083f06d6db29242ed9bab0be7c4864b9e151dff2a5a5dcf57806",
+          "git_blob_sha": "26964a15df9f454628b9b32f6125fe2dd92644777e99e8e0d50bcc059633e944",
+          "byte_length": 8200
+        },
+        {
+          "evidence_id": "ARCHI-SRC-002",
+          "evidence_kind": "CONTRACT",
+          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/779c8e5e59ec083f06d6db29242ed9bab0be7c4864b9e151dff2a5a5dcf57806/docs/contracts/bim-domain/bim-project-model.schema.json",
+          "source_revision": "779c8e5e59ec083f06d6db29242ed9bab0be7c4864b9e151dff2a5a5dcf57806",
+          "git_blob_sha": "ba89f6fa68aad7b10228c4df3e8b3b7aad685b55a8ab2ec5a1118d9b1d8751e9",
+          "byte_length": 23047
+        }
       ]
     },
     {
@@ -37,8 +51,22 @@
         "provider-neutral-geometry-mode-registry"
       ],
       "evidence_refs": [
-        "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/4376cd7f6c9fae87a4b3b448ce85d689d0837d11056acf4487e852a9dd8dd223/docs/contracts/geometry/geometry-mode-registry.v0.1.json",
-        "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/4376cd7f6c9fae87a4b3b448ce85d689d0837d11056acf4487e852a9dd8dd223/docs/contracts/geometry/geometry-mode-manifest.schema.json"
+        {
+          "evidence_id": "ARCHI-SRC-004",
+          "evidence_kind": "CONTRACT",
+          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/779c8e5e59ec083f06d6db29242ed9bab0be7c4864b9e151dff2a5a5dcf57806/docs/contracts/geometry/geometry-mode-registry.v0.1.json",
+          "source_revision": "779c8e5e59ec083f06d6db29242ed9bab0be7c4864b9e151dff2a5a5dcf57806",
+          "git_blob_sha": "90a8ac352b113683ed52b424fd74d63f5efaa73c538e318618a5d191a17aefc7",
+          "byte_length": 16732
+        },
+        {
+          "evidence_id": "ARCHI-SRC-003",
+          "evidence_kind": "CONTRACT",
+          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/779c8e5e59ec083f06d6db29242ed9bab0be7c4864b9e151dff2a5a5dcf57806/docs/contracts/geometry/geometry-mode-manifest.schema.json",
+          "source_revision": "779c8e5e59ec083f06d6db29242ed9bab0be7c4864b9e151dff2a5a5dcf57806",
+          "git_blob_sha": "47d856b52e1a8ebee50ada8ec1973dbc8cb3cdc723d6af598e10657e0274446a",
+          "byte_length": 7329
+        }
       ]
     },
     {
@@ -58,10 +86,38 @@
         "bim-representation-lineage-guards"
       ],
       "evidence_refs": [
-        "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/4376cd7f6c9fae87a4b3b448ce85d689d0837d11056acf4487e852a9dd8dd223/prototypes/geometry-mode-runtime/src/bsa_umma/registry.py",
-        "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/4376cd7f6c9fae87a4b3b448ce85d689d0837d11056acf4487e852a9dd8dd223/prototypes/geometry-mode-runtime/src/bsa_umma/resolver.py",
-        "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/4376cd7f6c9fae87a4b3b448ce85d689d0837d11056acf4487e852a9dd8dd223/prototypes/geometry-mode-runtime/src/bsa_umma/identity.py",
-        "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/4376cd7f6c9fae87a4b3b448ce85d689d0837d11056acf4487e852a9dd8dd223/prototypes/geometry-mode-runtime/README.md"
+        {
+          "evidence_id": "ARCHI-SRC-010",
+          "evidence_kind": "IMPLEMENTATION",
+          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/779c8e5e59ec083f06d6db29242ed9bab0be7c4864b9e151dff2a5a5dcf57806/prototypes/geometry-mode-runtime/src/bsa_umma/registry.py",
+          "source_revision": "779c8e5e59ec083f06d6db29242ed9bab0be7c4864b9e151dff2a5a5dcf57806",
+          "git_blob_sha": "a281197b3c3af479d4b17ab3f10f1837c69453f8c56446524bd1052e36cc2fb0",
+          "byte_length": 6369
+        },
+        {
+          "evidence_id": "ARCHI-SRC-011",
+          "evidence_kind": "IMPLEMENTATION",
+          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/779c8e5e59ec083f06d6db29242ed9bab0be7c4864b9e151dff2a5a5dcf57806/prototypes/geometry-mode-runtime/src/bsa_umma/resolver.py",
+          "source_revision": "779c8e5e59ec083f06d6db29242ed9bab0be7c4864b9e151dff2a5a5dcf57806",
+          "git_blob_sha": "7a6fd68dbb4d4ed65f2d51ba3df0a6cf4e56574f18ca1b6f2d52d984c0145507",
+          "byte_length": 9764
+        },
+        {
+          "evidence_id": "ARCHI-SRC-009",
+          "evidence_kind": "IMPLEMENTATION",
+          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/779c8e5e59ec083f06d6db29242ed9bab0be7c4864b9e151dff2a5a5dcf57806/prototypes/geometry-mode-runtime/src/bsa_umma/identity.py",
+          "source_revision": "779c8e5e59ec083f06d6db29242ed9bab0be7c4864b9e151dff2a5a5dcf57806",
+          "git_blob_sha": "1c035927fe9cd0d50313b62905168aad818a1b1663873bce2b29589b86b4a612",
+          "byte_length": 8022
+        },
+        {
+          "evidence_id": "ARCHI-SRC-008",
+          "evidence_kind": "DOCUMENTATION",
+          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/779c8e5e59ec083f06d6db29242ed9bab0be7c4864b9e151dff2a5a5dcf57806/prototypes/geometry-mode-runtime/README.md",
+          "source_revision": "779c8e5e59ec083f06d6db29242ed9bab0be7c4864b9e151dff2a5a5dcf57806",
+          "git_blob_sha": "def669efdb33cd095b6329b7de49a8548ab7c579386c02decdc70bdcc77ee382",
+          "byte_length": 2260
+        }
       ]
     },
     {
@@ -83,8 +139,22 @@
         "bim-work-package-contract"
       ],
       "evidence_refs": [
-        "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/4376cd7f6c9fae87a4b3b448ce85d689d0837d11056acf4487e852a9dd8dd223/tools/project_planning/reference_engine.py",
-        "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/4376cd7f6c9fae87a4b3b448ce85d689d0837d11056acf4487e852a9dd8dd223/docs/contracts/project-planning/README.md"
+        {
+          "evidence_id": "ARCHI-SRC-019",
+          "evidence_kind": "IMPLEMENTATION",
+          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/779c8e5e59ec083f06d6db29242ed9bab0be7c4864b9e151dff2a5a5dcf57806/tools/project_planning/reference_engine.py",
+          "source_revision": "779c8e5e59ec083f06d6db29242ed9bab0be7c4864b9e151dff2a5a5dcf57806",
+          "git_blob_sha": "d8b220bcede7f32c1324d9f434969c478ce69b93fad6a1aa2dd0d2781b29979e",
+          "byte_length": 11303
+        },
+        {
+          "evidence_id": "ARCHI-SRC-005",
+          "evidence_kind": "CONTRACT",
+          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/779c8e5e59ec083f06d6db29242ed9bab0be7c4864b9e151dff2a5a5dcf57806/docs/contracts/project-planning/README.md",
+          "source_revision": "779c8e5e59ec083f06d6db29242ed9bab0be7c4864b9e151dff2a5a5dcf57806",
+          "git_blob_sha": "992bd7f8c1473f67d6c69181bcfeee1c12d8c8e814e913fb87c2ac0087981635",
+          "byte_length": 1684
+        }
       ]
     },
     {
@@ -100,8 +170,22 @@
         "wt01-project-planning-proposal-compilation"
       ],
       "evidence_refs": [
-        "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/4376cd7f6c9fae87a4b3b448ce85d689d0837d11056acf4487e852a9dd8dd223/tools/project_planning/workflow_compiler.py",
-        "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/4376cd7f6c9fae87a4b3b448ce85d689d0837d11056acf4487e852a9dd8dd223/docs/contracts/project-planning/README.md"
+        {
+          "evidence_id": "ARCHI-SRC-020",
+          "evidence_kind": "IMPLEMENTATION",
+          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/779c8e5e59ec083f06d6db29242ed9bab0be7c4864b9e151dff2a5a5dcf57806/tools/project_planning/workflow_compiler.py",
+          "source_revision": "779c8e5e59ec083f06d6db29242ed9bab0be7c4864b9e151dff2a5a5dcf57806",
+          "git_blob_sha": "b1915ab28e490320b68194cbd6a207129bdb69721324e24619ed59c0631e4c28",
+          "byte_length": 10462
+        },
+        {
+          "evidence_id": "ARCHI-SRC-005",
+          "evidence_kind": "CONTRACT",
+          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/779c8e5e59ec083f06d6db29242ed9bab0be7c4864b9e151dff2a5a5dcf57806/docs/contracts/project-planning/README.md",
+          "source_revision": "779c8e5e59ec083f06d6db29242ed9bab0be7c4864b9e151dff2a5a5dcf57806",
+          "git_blob_sha": "992bd7f8c1473f67d6c69181bcfeee1c12d8c8e814e913fb87c2ac0087981635",
+          "byte_length": 1684
+        }
       ]
     },
     {
@@ -121,9 +205,30 @@
         "planning-engine-tests"
       ],
       "evidence_refs": [
-        "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/4376cd7f6c9fae87a4b3b448ce85d689d0837d11056acf4487e852a9dd8dd223/tests/bim_domain/test_domain_model_schema.py",
-        "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/4376cd7f6c9fae87a4b3b448ce85d689d0837d11056acf4487e852a9dd8dd223/tests/geometry_runtime/test_registry_resolver.py",
-        "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/4376cd7f6c9fae87a4b3b448ce85d689d0837d11056acf4487e852a9dd8dd223/tests/project_planning/test_reference_engine.py"
+        {
+          "evidence_id": "ARCHI-SRC-012",
+          "evidence_kind": "TEST",
+          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/779c8e5e59ec083f06d6db29242ed9bab0be7c4864b9e151dff2a5a5dcf57806/tests/bim_domain/test_domain_model_schema.py",
+          "source_revision": "779c8e5e59ec083f06d6db29242ed9bab0be7c4864b9e151dff2a5a5dcf57806",
+          "git_blob_sha": "0a5b13fe60b50c9ad3a13c18f6135cfd8fa14ab3e800f527a71d400b7c3e8ad6",
+          "byte_length": 8795
+        },
+        {
+          "evidence_id": "ARCHI-SRC-013",
+          "evidence_kind": "TEST",
+          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/779c8e5e59ec083f06d6db29242ed9bab0be7c4864b9e151dff2a5a5dcf57806/tests/geometry_runtime/test_registry_resolver.py",
+          "source_revision": "779c8e5e59ec083f06d6db29242ed9bab0be7c4864b9e151dff2a5a5dcf57806",
+          "git_blob_sha": "2f10f237368cddcbc7af2a5620527026a3a222add6c2f723fff8da06738668c4",
+          "byte_length": 12819
+        },
+        {
+          "evidence_id": "ARCHI-SRC-014",
+          "evidence_kind": "TEST",
+          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/779c8e5e59ec083f06d6db29242ed9bab0be7c4864b9e151dff2a5a5dcf57806/tests/project_planning/test_reference_engine.py",
+          "source_revision": "779c8e5e59ec083f06d6db29242ed9bab0be7c4864b9e151dff2a5a5dcf57806",
+          "git_blob_sha": "16628c2a03f34c988762aca7d2c815ad39e83507ca1271e3f94d75e4bfafede1",
+          "byte_length": 5546
+        }
       ]
     }
   ],
@@ -168,7 +273,14 @@
     {
       "domain": "AEC",
       "oracle_ref": "BIM-SALABIM Archi AEC/BIM acceptance domain",
-      "evidence_ref": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/4376cd7f6c9fae87a4b3b448ce85d689d0837d11056acf4487e852a9dd8dd223/docs/architecture/bim-domain-model-v0.1.md"
+      "evidence_ref": {
+        "evidence_id": "ARCHI-SRC-001",
+        "evidence_kind": "ARCHITECTURE",
+        "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/779c8e5e59ec083f06d6db29242ed9bab0be7c4864b9e151dff2a5a5dcf57806/docs/architecture/bim-domain-model-v0.1.md",
+        "source_revision": "779c8e5e59ec083f06d6db29242ed9bab0be7c4864b9e151dff2a5a5dcf57806",
+        "git_blob_sha": "26964a15df9f454628b9b32f6125fe2dd92644777e99e8e0d50bcc059633e944",
+        "byte_length": 8200
+      }
     }
   ],
   "assessment": {

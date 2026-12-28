@@ -235,6 +235,31 @@ class KM04ContractTests(unittest.TestCase):
                 [],label
             )
 
+    def test_migration_alias_requires_write_authorization_bindings(self):
+        schema=read(CONTRACTS/"execution-receipt.schema.json")
+        validator=Draft202012Validator(schema,format_checker=FormatChecker())
+        fixture=read(CONTRACTS/"fixtures"/"valid"/"execution-receipt.json")
+        for operation in ("MIGRATE","MIGRATION"):
+            bound=json.loads(json.dumps(fixture))
+            bound.update({
+                "operation": operation,
+                "authorization_reference_id": "AUTH-SYSDEV-MIGRATION-001",
+                "action_id": "ACT-SYSDEV-MIGRATION-001",
+                "base_sha": "a"*64,
+            })
+            self.assertEqual(list(validator.iter_errors(bound)), [], operation)
+            for field in ("authorization_reference_id","action_id","base_sha"):
+                for mutation in ("missing","null","empty"):
+                    altered=json.loads(json.dumps(bound))
+                    if mutation=="missing":
+                        altered.pop(field)
+                    elif mutation=="null":
+                        altered[field]=None
+                    else:
+                        altered[field]=""
+                    with self.subTest(operation=operation,field=field,mutation=mutation):
+                        self.assertTrue(list(validator.iter_errors(altered)), (operation,field,mutation))
+
     def test_empty_included_intent_scope_is_rejected(self):
         schema=read(CONTRACTS/"intent.schema.json")
         instance=read(CONTRACTS/"fixtures"/"valid"/"intent.json")

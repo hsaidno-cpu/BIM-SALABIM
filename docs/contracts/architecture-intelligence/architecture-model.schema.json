@@ -18,6 +18,19 @@
     "assessment": {"$ref": "#/$defs/assessment"}
   },
   "$defs": {
+    "source_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidence_id", "evidence_kind", "locator", "source_revision", "git_blob_sha", "byte_length"],
+      "properties": {
+        "evidence_id": {"type": "string", "pattern": "^[A-Z0-9][A-Z0-9._-]{2,127}$"},
+        "evidence_kind": {"enum": ["ARCHITECTURE", "CONTRACT", "IMPLEMENTATION", "TEST", "PACKAGE", "DOCUMENTATION"]},
+        "locator": {"type": "string", "format": "uri", "maxLength": 2048},
+        "source_revision": {"type": "string", "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"},
+        "git_blob_sha": {"type": "string", "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"},
+        "byte_length": {"type": "integer", "minimum": 0}
+      }
+    },
     "node": {
       "type": "object",
       "additionalProperties": false,
@@ -30,7 +43,7 @@
         "owner_ref": {"type": "string", "minLength": 1, "maxLength": 256},
         "capabilities": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 128}},
         "canonical_capabilities": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 128}},
-        "evidence_refs": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 1024}},
+        "evidence_refs": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"oneOf": [{"type": "string", "minLength": 1, "maxLength": 1024}, {"$ref": "#/$defs/source_evidence"}]}},
         "interface_refs": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 1024}, "default": []}
       }
     },
@@ -60,7 +73,7 @@
       "properties": {
         "domain": {"type": "string", "pattern": "^[A-Z][A-Z0-9_-]{1,31}$"},
         "oracle_ref": {"type": "string", "minLength": 1, "maxLength": 256},
-        "evidence_ref": {"type": "string", "minLength": 1, "maxLength": 1024}
+        "evidence_ref": {"oneOf": [{"type": "string", "minLength": 1, "maxLength": 1024}, {"$ref": "#/$defs/source_evidence"}]}
       }
     },
     "assessment": {

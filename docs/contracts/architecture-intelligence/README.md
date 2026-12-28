@@ -67,16 +67,15 @@ domain must supply its own oracle.
 
 Two additional inputs are curated from source files and explicit architecture records
 at the immutable repository revision
-`4376cd7f6c9fae87a4b3b448ce85d689d0837d11056acf4487e852a9dd8dd223`:
+`779c8e5e59ec083f06d6db29242ed9bab0be7c4864b9e151dff2a5a5dcf57806`:
 
 - `tests/sysdev/fixtures/archi-repository-snapshot.json` references the ARCHI-owned native BIM model contract, geometry-mode contract/reference prototype, project-planning kernels and their tests.
 - `tests/sysdev/fixtures/sysdev-repository-snapshot.json` references the canonical SYSDEV package, decision engine, read-only vertical slice, typed contract bundle and validators.
 
 These are repository-derived, manually curated structural snapshots, not synthetic
-examples and not auto-discovered graphs. Each node includes commit-pinned GitHub
-source references. A PASS means only that the declared snapshot is internally
-consistent under this assessor. It does not certify that the snapshot is complete,
-that each reference has been fetched automatically, or that implementation is
-runtime accepted. The snapshot is bound to the stated historical source revision;
-it must be refreshed against a newer main SHA before being treated as the current
-architecture baseline.
+examples and not auto-discovered graphs. Each node and each domain-oracle evidence pointer carries a typed source record:
+immutable locator, exact source commit, Git blob object ID, byte length, and evidence
+kind. The source verifier checks these records against the local Git object database.
+This proves that the exact referenced bytes resolve at the pinned commit; it still
+does not prove the graph is complete or that the node-to-file semantic association
+is correct.

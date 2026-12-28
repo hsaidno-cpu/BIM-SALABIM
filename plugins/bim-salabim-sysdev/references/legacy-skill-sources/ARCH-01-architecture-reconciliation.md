@@ -44,3 +44,25 @@ This companion assesses declared structure only. It does not discover the
 architecture automatically, validate AEC/BIM semantics, certify software
 behavior, apply transformations, or replace domain acceptance. Synthetic
 fixtures are test inputs, never production evidence.
+
+
+## Verify source-to-architecture evidence
+
+For a repository-derived model, run the graph assessor and source evidence verifier.
+The verifier is read-only and checks every node and domain-oracle evidence object
+against the local Git object database:
+
+```bash
+python3 tools/sysdev/architecture_intelligence.py --model path/to/repository-snapshot.json
+python3 tools/sysdev/verify_architecture_evidence.py \
+  --repo . \
+  --repository hsaidno-cpu/BIM-SALABIM \
+  --model path/to/repository-snapshot.json
+```
+
+Each source record binds an immutable locator, exact source commit, Git blob object
+ID and byte length. The verifier confirms the source commit is an ancestor of the
+checked-out head. Missing objects, stale revisions, wrong repository/paths,
+digest mismatches and unsupported evidence kinds fail closed. It does not decide
+whether the cited file semantically justifies the architecture node; that remains
+subject to independent technical review and domain acceptance.

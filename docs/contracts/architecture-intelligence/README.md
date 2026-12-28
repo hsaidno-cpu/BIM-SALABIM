@@ -79,3 +79,39 @@ kind. The source verifier checks these records against the local Git object data
 This proves that the exact referenced bytes resolve at the pinned commit; it still
 does not prove the graph is complete or that the node-to-file semantic association
 is correct.
+
+
+## Source-to-architecture evidence verification
+
+Repository-derived snapshots carry typed evidence records rather than unqualified
+URLs. Each record binds an evidence ID and kind to an immutable GitHub blob locator,
+the exact source commit, Git blob object ID and byte length.
+
+Run the offline, read-only verifier from the repository root:
+
+```bash
+python3 tools/sysdev/verify_architecture_evidence.py \
+  --repo . \
+  --repository hsaidno-cpu/BIM-SALABIM \
+  --model tests/sysdev/fixtures/archi-repository-snapshot.json
+```
+
+The verifier checks that the selected origin is the expected repository, the
+source commit is an ancestor of the checked-out head, the locator refers to that
+commit and repository, the file resolves to a Git blob, and the object ID and
+byte length match. Missing/stale/mismatched evidence is BLOCKED. PASS does not
+prove that a cited file semantically justifies its assigned architecture node;
+independent review and domain acceptance remain separate gates.
+
+## CI execution receipt
+
+The SYSDEV validation workflow now runs both repository-derived assessors,
+verifies source objects, executes the existing ARCHI/AEC reference test suites
+(BIM domain, project planning and geometry mode/lineage), and runs SYSDEV
+KM-04/KM-05/package regression paths. An always-run receipt builder records
+exact head/base/run IDs, step outcomes and artifact SHA-256 digests, including
+failed-run evidence where available.
+
+The receipt identifies the execution host as GitHub Actions Runner. It does not
+claim invocation inside the ARCHI desktop application, a geometry kernel, the
+SYSDEV host runtime, HSO, or any product runtime.

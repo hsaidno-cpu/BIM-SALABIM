@@ -12,6 +12,17 @@ on:
       - "tools/sysdev/**"
       - "tests/sysdev/**"
       - "tests/orchestrator/test_sysdev_plugin_package.py"
+      - "docs/contracts/architecture-intelligence/**"
+      - "docs/contracts/bim-domain/**"
+      - "docs/contracts/geometry/**"
+      - "docs/contracts/project-planning/**"
+      - "prototypes/geometry-mode-runtime/**"
+      - "tools/project_planning/**"
+      - "tools/sysdev/verify_architecture_evidence.py"
+      - "tools/sysdev/build_ci_evidence_receipt.py"
+      - "tests/bim_domain/**"
+      - "tests/project_planning/**"
+      - "tests/geometry_runtime/**"
       - ".github/workflows/sysdev-validation.yml"
   workflow_dispatch:
 
@@ -26,7 +37,7 @@ jobs:
   validate:
     name: Validate canonical Sysdev package and migration
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
     steps:
       - name: Checkout exact source revision
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -40,14 +51,21 @@ jobs:
       - name: Install pinned JSON Schema validator
         run: python3 -m pip install --disable-pip-version-check -r tools/sysdev/requirements-contracts.txt
       - name: Validate canonical package identity, active skills and legacy migration
-        run: python3 tools/sysdev/validate_package.py
+        id: package_validation
+        env:
+          RUNNER_TEMP: ${{ runner.temp }}
+        run: |
+          set -o pipefail
+          python3 tools/sysdev/validate_package.py 2>&1 | tee "$RUNNER_TEMP/sysdev-evidence/package-validation.log"
       - name: Validate KM-04 typed contracts and OHPI domain acceptance matrix
+        id: km04_validation
         env:
           RUNNER_TEMP: ${{ runner.temp }}
         run: |
           set -o pipefail
           python3 tools/sysdev/validate_contracts.py 2>&1 | tee "$RUNNER_TEMP/sysdev-evidence/km04-contract-validation.log"
       - name: Execute KM-05 reference-routed read-only vertical slice
+        id: km05_execution
         env:
           GITHUB_REPOSITORY: ${{ github.repository }}
           RUNNER_TEMP: ${{ runner.temp }}
@@ -61,28 +79,160 @@ jobs:
             --requirement "Produce requirements, work package, acceptance criteria and evidence plan without writes or target builds/tests." \
             --output "$RUNNER_TEMP/sysdev-evidence/sysdev-readonly-slice.json"
       - name: Validate KM-05 read-only run report
+        id: km05_report_validation
         env:
           RUNNER_TEMP: ${{ runner.temp }}
         run: |
           set -o pipefail
           python3 tools/sysdev/validate_contracts.py --report "$RUNNER_TEMP/sysdev-evidence/sysdev-readonly-slice.json" 2>&1 | tee "$RUNNER_TEMP/sysdev-evidence/km05-report-validation.log"
+      - name: Run synthetic and repository-derived ARCHI/SYSDEV architecture assessments
+        env:
+          RUNNER_TEMP: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          for product in archi sysdev; do
+            python3 tools/sysdev/architecture_intelligence.py \
+              --model "tests/sysdev/fixtures/${product}-architecture.synthetic.json" \
+              > "$RUNNER_TEMP/sysdev-evidence/${product}-architecture-synthetic-assessment.json"
+            python3 tools/sysdev/architecture_intelligence.py \
+              --model "tests/sysdev/fixtures/${product}-repository-snapshot.json" \
+              > "$RUNNER_TEMP/sysdev-evidence/${product}-architecture-repository-assessment.json"
+          done
+          python3 - "$RUNNER_TEMP/sysdev-evidence" <<'PY'
+          import json
+          import pathlib
+          import sys
+
+          evidence_dir = pathlib.Path(sys.argv[1])
+          for product in ("archi", "sysdev"):
+              for kind, expected in (("synthetic", "SYNTHETIC"), ("repository", "REPOSITORY_SNAPSHOT")):
+                  name = f"{product}-architecture-{kind}-assessment.json"
+                  report = json.loads((evidence_dir / name).read_text(encoding="utf-8"))
+                  assert report["result"] == "PASS", (name, report)
+                  assert report["source_kind"] == expected, (name, report)
+                  assert report["scope"] == "STRUCTURAL_GRAPH_ONLY", (name, report)
+                  assert report["state_changed"] is False, (name, report)
+                  print(f"{name}: PASS ({expected}; structural scope; no state mutation)")
+          PY
+      - name: Run synthetic and repository-derived ARCHI/SYSDEV architecture assessments
+        id: architecture_assessment
+        env:
+          RUNNER_TEMP: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          for product in archi sysdev; do
+            python3 tools/sysdev/architecture_intelligence.py \
+              --model "tests/sysdev/fixtures/${product}-architecture.synthetic.json" \
+              > "$RUNNER_TEMP/sysdev-evidence/${product}-architecture-synthetic-assessment.json"
+            python3 tools/sysdev/architecture_intelligence.py \
+              --model "tests/sysdev/fixtures/${product}-repository-snapshot.json" \
+              > "$RUNNER_TEMP/sysdev-evidence/${product}-architecture-repository-assessment.json"
+          done
+          python3 - "$RUNNER_TEMP/sysdev-evidence" <<'PY'
+          import json
+          import pathlib
+          import sys
+
+          evidence_dir = pathlib.Path(sys.argv[1])
+          for product in ("archi", "sysdev"):
+              for kind, expected in (("synthetic", "SYNTHETIC"), ("repository", "REPOSITORY_SNAPSHOT")):
+                  name = f"{product}-architecture-{kind}-assessment.json"
+                  report = json.loads((evidence_dir / name).read_text(encoding="utf-8"))
+                  assert report["result"] == "PASS", (name, report)
+                  assert report["source_kind"] == expected, (name, report)
+                  assert report["scope"] == "STRUCTURAL_GRAPH_ONLY", (name, report)
+                  assert report["state_changed"] is False, (name, report)
+                  print(f"{name}: PASS ({expected}; structural scope; no state mutation)")
+          PY
+      - name: Verify source-to-architecture evidence against exact Git blobs
+        id: source_evidence_verification
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          RUNNER_TEMP: ${{ runner.temp }}
+        run: |
+          set +e
+          python3 tools/sysdev/verify_architecture_evidence.py \
+            --repo . --repository "$GITHUB_REPOSITORY" \
+            --model tests/sysdev/fixtures/archi-repository-snapshot.json \
+            > "$RUNNER_TEMP/sysdev-evidence/archi-source-evidence-verification.json"
+          archi_status=$?
+          python3 tools/sysdev/verify_architecture_evidence.py \
+            --repo . --repository "$GITHUB_REPOSITORY" \
+            --model tests/sysdev/fixtures/sysdev-repository-snapshot.json \
+            > "$RUNNER_TEMP/sysdev-evidence/sysdev-source-evidence-verification.json"
+          sysdev_status=$?
+          cat "$RUNNER_TEMP/sysdev-evidence/archi-source-evidence-verification.json"
+          cat "$RUNNER_TEMP/sysdev-evidence/sysdev-source-evidence-verification.json"
+          if [ "$archi_status" -ne 0 ] || [ "$sysdev_status" -ne 0 ]; then
+            exit 1
+          fi
+      - name: Execute ARCHI/AEC reference workflows
+        id: archi_reference_workflow
+        env:
+          RUNNER_TEMP: ${{ runner.temp }}
+        run: |
+          set +e
+          set -o pipefail
+          log="$RUNNER_TEMP/sysdev-evidence/archi-reference-workflow-tests.log"
+          : > "$log"
+          status=0
+          run_suite() {
+            label="$1"
+            shift
+            printf "\\n=== %s ===\\n" "$label" | tee -a "$log"
+            "$@" 2>&1 | tee -a "$log"
+            rc=${PIPESTATUS[0]}
+            if [ "$rc" -ne 0 ]; then status=1; fi
+          }
+          run_suite "Native BIM domain contract workflow" python3 -m unittest discover -s tests/bim_domain -p "test_*.py" -v
+          run_suite "Project planning reference workflow" python3 -m unittest discover -s tests/project_planning -p "test_*.py" -v
+          run_suite "Geometry mode/lineage reference workflow" env PYTHONPATH=prototypes/geometry-mode-runtime/src python3 -m unittest discover -s tests/geometry_runtime -p "test_*.py" -v
+          exit "$status"
       - name: Run Sysdev contract and read-only regression tests
+        id: sysdev_regression
         env:
           RUNNER_TEMP: ${{ runner.temp }}
         run: |
           set -o pipefail
           python3 -m unittest discover -s tests/sysdev -p "test_*.py" -v 2>&1 | tee "$RUNNER_TEMP/sysdev-evidence/sysdev-regression-tests.log"
       - name: Run SYSDEV package migration tests
+        id: package_migration
         env:
           RUNNER_TEMP: ${{ runner.temp }}
         run: |
           set -o pipefail
           python3 -m unittest discover -s tests/orchestrator -p "test_sysdev_plugin_package.py" -v 2>&1 | tee "$RUNNER_TEMP/sysdev-evidence/package-migration-tests.log"
-      - name: Upload exact-SHA SYSDEV evidence
+      - name: Assemble exact-run evidence receipt
+        id: build_evidence_receipt
+        if: always()
+        env:
+          EVIDENCE_DIR: ${{ runner.temp }}/sysdev-evidence
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          SOURCE_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          SOURCE_BASE_SHA: ${{ github.event.pull_request.base.sha || '' }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
+          GITHUB_WORKFLOW: ${{ github.workflow }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_REF: ${{ github.ref }}
+          PACKAGE_VALIDATION_OUTCOME: ${{ steps.package_validation.outcome }}
+          KM04_VALIDATION_OUTCOME: ${{ steps.km04_validation.outcome }}
+          KM05_EXECUTION_OUTCOME: ${{ steps.km05_execution.outcome }}
+          KM05_REPORT_VALIDATION_OUTCOME: ${{ steps.km05_report_validation.outcome }}
+          ARCHITECTURE_ASSESSMENT_OUTCOME: ${{ steps.architecture_assessment.outcome }}
+          SOURCE_EVIDENCE_VERIFICATION_OUTCOME: ${{ steps.source_evidence_verification.outcome }}
+          ARCHI_REFERENCE_WORKFLOW_OUTCOME: ${{ steps.archi_reference_workflow.outcome }}
+          SYSDEV_REGRESSION_OUTCOME: ${{ steps.sysdev_regression.outcome }}
+          PACKAGE_MIGRATION_OUTCOME: ${{ steps.package_migration.outcome }}
+        run: |
+          python3 tools/sysdev/build_ci_evidence_receipt.py \
+            --evidence-dir "$EVIDENCE_DIR" \
+            --output "$EVIDENCE_DIR/ci-validation-receipt.json"
+      - name: Upload exact-SHA ARCHI/SYSDEV evidence and receipts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: sysdev-km04-km05-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          name: archi-sysdev-executable-evidence-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/sysdev-evidence/
           if-no-files-found: warn
           retention-days: 30

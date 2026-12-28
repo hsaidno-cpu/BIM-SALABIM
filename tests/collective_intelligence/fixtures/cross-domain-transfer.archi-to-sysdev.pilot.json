@@ -1,0 +1,77 @@
+{
+  "schema_version": "0.1.0",
+  "transfer_id": "BDT-ARCHI-SYSDEV-REVISION-PROVENANCE-PILOT-001",
+  "status": "CROSS_DOMAIN_TESTING",
+  "source": {
+    "experience_record_id": "BSE-ARCHI-REVISION-PROVENANCE-PILOT-001",
+    "product": "BIM-SALABIM Archi",
+    "domain": "AEC",
+    "source_revision": "22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46"
+  },
+  "recipient": {
+    "product": "BIM-SALABIM Sysdev",
+    "domain": "SWE",
+    "product_version": "0.2.0",
+    "execution_environment": "SYSDEV ExecutionReceipt contract and KM-04 tests in exact-head GitHub Actions; no plugin-host invocation.",
+    "owner_ref": "BIM-SALABIM SYSDEV / SWE domain ownership"
+  },
+  "pattern_mapping": {
+    "summary": "Adapt ARCHI's immutable model-revision provenance to SYSDEV write and migration receipts.",
+    "recipient_problem": "A SYSDEV write-like receipt can be detached from the authorization, action, base revision, exact source head or CI evidence it claims.",
+    "adaptation": "Use SYSDEV-owned receipt and authorization contracts to bind authorization_reference_id, action_id, target repository, operation, base_sha, exact expected head, scope digest, nonce state and matching PASS CI evidence. Preserve GOV-01 and HSO authority.",
+    "preserved_invariants": [
+      "Derived evidence remains bound to its exact source revision.",
+      "A changed source revision invalidates evidence bound to the previous revision.",
+      "A receipt cannot substitute self-issued approval for GOV-01.",
+      "SYSDEV retains its SWE/SYS contracts and acceptance oracle."
+    ],
+    "known_differences": [
+      "SYSDEV uses repository, operation, authorization and CI semantics; ARCHI geometry and spatial relationships are not imported.",
+      "The existing authorization-binding fixture is synthetic and represents no real GOV-01 approval or consumed HSO nonce."
+    ],
+    "limitations": [
+      "This is a repository contract-level pilot, not SYSDEV plugin-host or HSO execution.",
+      "The SYSDEV authorization fixture uses synthetic values and placeholder CI locator; no actual write or migration is represented.",
+      "No production receipt, migration, rollback or runtime behavior is accepted."
+    ],
+    "prohibited_extrapolations": [
+      "A passing schema or unit test does not prove SYSDEV host execution.",
+      "No SYSDEV-local ledger or approval authority is created.",
+      "BIM geometry, units and spatial semantics are not transferred into SYSDEV."
+    ]
+  },
+  "test_plan": {
+    "fixture_refs": [
+      "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46/tools/sysdev/contracts/execution-receipt.schema.json",
+      "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46/tests/sysdev/test_km04_contracts.py",
+      "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46/tools/sysdev/contracts/fixtures/valid/write-authorization-binding.json"
+    ],
+    "acceptance_oracles": [
+      "SYSDEV-owned KM-04 tests reject missing, null or empty authorization_reference_id, action_id and base_sha for MIGRATE and MIGRATION.",
+      "SYSDEV cross-envelope validation rejects mismatched authorization, action, repository, operation, base SHA, exact head, scope, CI evidence, expiry, nonce and approval decision.",
+      "Exact-head GitHub Actions executes the SYSDEV recipient-domain suite."
+    ],
+    "negative_cases": [
+      "Reject write-like receipts without authorization_reference_id, action_id or base_sha.",
+      "Reject mismatched GOV-01 authorization bindings and exact-head CI evidence.",
+      "Reject expired, unused-nonce or unapproved authorization fixtures.",
+      "Do not interpret synthetic test values as a real GOV-01 authorization."
+    ],
+    "environment_notes": "Repository-level CI. The SYSDEV authorization/receipt fixture explicitly states it is synthetic."
+  },
+  "validation": {
+    "result": "PENDING",
+    "evidence": [],
+    "limitations": [
+      "Exact-head recipient test run and independent review are still required.",
+      "The test suite does not invoke SYSDEV plugin host or HSO runtime."
+    ]
+  },
+  "access": {
+    "classification": "INTERNAL",
+    "cross_domain_allowed": true,
+    "redaction_required": false,
+    "rights_basis": "First-party BIM-SALABIM repository material; no third-party source asset is transferred."
+  },
+  "created_at": "2026-12-28T15:00:00+08:00"
+}

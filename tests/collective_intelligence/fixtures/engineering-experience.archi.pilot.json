@@ -1,0 +1,119 @@
+{
+  "schema_version": "0.1.0",
+  "record_id": "BSE-ARCHI-REVISION-PROVENANCE-PILOT-001",
+  "status": "PATTERN_CANDIDATE",
+  "source": {
+    "product": "BIM-SALABIM Archi",
+    "domain": "AEC",
+    "component": "Native BIM Domain Model contract",
+    "source_locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46/docs/contracts/bim-domain/bim-project-model.schema.json",
+    "source_revision": "22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46",
+    "owner_ref": "BIM-SALABIM ARCHI / AEC domain ownership"
+  },
+  "observed_at": "2026-12-28T15:00:00+08:00",
+  "context": {
+    "product_version": "Native BIM Domain Model v0.1.0",
+    "execution_environment": "Repository-owned ARCHI schema and semantic test oracle; sample model fixture only.",
+    "fixture_refs": [
+      "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46/tests/bim_domain/fixtures/minimal_project.valid.json",
+      "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46/tests/bim_domain/test_domain_model_schema.py"
+    ],
+    "constraints": [
+      "Preserve model revision identity",
+      "Bind validation evidence to exact model revision and digest",
+      "Do not treat IFC identifiers as native primary keys"
+    ],
+    "dependency_refs": [
+      "docs/contracts/bim-domain/bim-project-model.schema.json",
+      "tests/bim_domain/fixtures/minimal_project.valid.json",
+      "tests/bim_domain/test_domain_model_schema.py"
+    ],
+    "reproducibility": "REPRODUCIBLE"
+  },
+  "problem": {
+    "summary": "Derived engineering claims can become detached from the exact source revision that produced them.",
+    "expected": "A derived record or validation receipt identifies the source revision and digest from which it was produced.",
+    "observed": "The ARCHI Native BIM Project Model schema defines model revision identity and a content digest; the recipient must still apply its own software execution oracle.",
+    "impact": "Detached evidence can be mistakenly reused after the underlying source has changed.",
+    "severity": "HIGH"
+  },
+  "hypotheses": [
+    {
+      "hypothesis": "Revision-bound model provenance may be adapted to bind SYSDEV execution receipts to exact repository revisions and evidence.",
+      "state": "SUPPORTED",
+      "evidence_ids": [
+        "ARCHI-BIM-SCHEMA-BA89F6FA"
+      ]
+    }
+  ],
+  "interventions": [],
+  "outcome": {
+    "result": "SUCCESS",
+    "summary": "Source-side ARCHI schema and semantic oracle are present in the repository. The sample model fixture is not a real project or runtime acceptance case."
+  },
+  "evidence": [
+    {
+      "evidence_id": "ARCHI-BIM-SCHEMA-BA89F6FA",
+      "kind": "source",
+      "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46/docs/contracts/bim-domain/bim-project-model.schema.json",
+      "digest": {
+        "algorithm": "sha256",
+        "value": "ba89f6fa68aad7b10228c4df3e8b3b7aad685b55a8ab2ec5a1118d9b1d8751e9"
+      },
+      "verification_status": "CHECKED",
+      "notes": "Repository SHA-256 Git blob object ID at the pinned source revision, not a raw-file digest. This establishes source identity only, not production BIM runtime acceptance."
+    }
+  ],
+  "pattern_candidate": {
+    "name": "Revision-Bound Provenance and Validation",
+    "principle": "Bind each derived result and validation claim to an immutable source revision and a deterministic content digest, while preserving the parent-to-derived lineage.",
+    "steps": [
+      "Identify the authoritative source artifact and exact revision.",
+      "Bind the derived result to that revision and its digest.",
+      "Record the transformation or validation rule version.",
+      "Reject stale or mismatched evidence rather than silently reusing it."
+    ],
+    "preconditions": [
+      "A stable source identity exists",
+      "The source revision and digest can be retrieved"
+    ],
+    "invariants": [
+      "A source revision is never silently rewritten",
+      "Derived evidence identifies the exact source revision",
+      "A stale digest cannot be treated as current"
+    ],
+    "limitations": [
+      "The source is a repository contract and sample fixture, not an operational ARCHI project or production geometry runtime.",
+      "A Git object ID does not prove model semantic correctness."
+    ],
+    "prohibited_extrapolations": [
+      "Do not infer BIM semantic correctness from a matching digest",
+      "Do not assume a software repository has BIM spatial or geometric semantics"
+    ]
+  },
+  "transferability": {
+    "assessment": "TRANSFER_CANDIDATE",
+    "target_domains": [
+      "SWE",
+      "SYS"
+    ],
+    "rationale": "Adapt source revision binding from BIM model revisions to repository revisions, base SHA, authorization and exact-head CI evidence; retain SYSDEV-owned execution semantics.",
+    "confidence": 0.8,
+    "known_differences": [
+      "Software revisions are repository commits and artifacts; ARCHI model revisions are BIM project/model identities.",
+      "A Git commit digest does not prove runtime behavior."
+    ]
+  },
+  "access": {
+    "classification": "INTERNAL",
+    "cross_domain_allowed": true,
+    "redaction_required": false,
+    "rights_basis": "First-party BIM-SALABIM repository material; synthetic fixture values are used for tests."
+  },
+  "lineage": {
+    "version": 1,
+    "supersedes": [],
+    "derived_from": [],
+    "created_by": "reciprocal repository-level pilot fixture"
+  }
+}

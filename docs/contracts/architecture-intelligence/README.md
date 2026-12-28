@@ -67,7 +67,7 @@ domain must supply its own oracle.
 
 Two additional inputs are curated from source files and explicit architecture records
 at the immutable repository revision
-`779c8e5e59ec083f06d6db29242ed9bab0be7c4864b9e151dff2a5a5dcf57806`:
+`22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46`:
 
 - `tests/sysdev/fixtures/archi-repository-snapshot.json` references the ARCHI-owned native BIM model contract, geometry-mode contract/reference prototype, project-planning kernels and their tests.
 - `tests/sysdev/fixtures/sysdev-repository-snapshot.json` references the canonical SYSDEV package, decision engine, read-only vertical slice, typed contract bundle and validators.

@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/main/docs/contracts/architecture-intelligence/architecture-model.schema.json",
+  "title": "Evidence-Bound Architecture Graph",
+  "description": "Domain-neutral structural graph envelope for bounded architecture reconciliation. It does not define domain semantics or acceptance.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "model_id", "source_kind", "source_revision", "product_ref", "nodes", "edges", "acceptance_oracles", "assessment"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "model_id": {"type": "string", "minLength": 1, "maxLength": 128},
+    "source_kind": {"enum": ["SYNTHETIC", "REPOSITORY_SNAPSHOT", "PRODUCT_EXPORT"]},
+    "source_revision": {"type": "string", "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"},
+    "product_ref": {"type": "string", "minLength": 1, "maxLength": 256},
+    "nodes": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/node"}},
+    "edges": {"type": "array", "items": {"$ref": "#/$defs/edge"}},
+    "acceptance_oracles": {"type": "array", "items": {"$ref": "#/$defs/acceptance_oracle"}},
+    "assessment": {"$ref": "#/$defs/assessment"}
+  },
+  "$defs": {
+    "source_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidence_id", "evidence_kind", "locator", "source_revision", "git_blob_sha", "byte_length"],
+      "properties": {
+        "evidence_id": {"type": "string", "pattern": "^[A-Z0-9][A-Z0-9._-]{2,127}$"},
+        "evidence_kind": {"enum": ["ARCHITECTURE", "CONTRACT", "IMPLEMENTATION", "TEST", "PACKAGE", "DOCUMENTATION"]},
+        "locator": {"type": "string", "format": "uri", "maxLength": 2048},
+        "source_revision": {"type": "string", "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"},
+        "git_blob_sha": {"type": "string", "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"},
+        "byte_length": {"type": "integer", "minimum": 0}
+      }
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["node_id", "product_ref", "domain", "node_type", "owner_ref", "capabilities", "canonical_capabilities", "evidence_refs"],
+      "properties": {
+        "node_id": {"type": "string", "minLength": 1, "maxLength": 128},
+        "product_ref": {"type": "string", "minLength": 1, "maxLength": 256},
+        "domain": {"type": "string", "pattern": "^[A-Z][A-Z0-9_-]{1,31}$"},
+        "node_type": {"enum": ["SYSTEM", "SUBSYSTEM", "COMPONENT", "SERVICE", "ENGINE", "DATA_MODEL", "INTERFACE", "CAPABILITY"]},
+        "owner_ref": {"type": "string", "minLength": 1, "maxLength": 256},
+        "capabilities": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 128}},
+        "canonical_capabilities": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 128}},
+        "evidence_refs": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"oneOf": [{"type": "string", "minLength": 1, "maxLength": 1024}, {"$ref": "#/$defs/source_evidence"}]}},
+        "interface_refs": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 1024}, "default": []}
+      }
+    },
+    "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["edge_id", "source_node_id", "target_node_id", "relation", "boundary"],
+      "properties": {
+        "edge_id": {"type": "string", "minLength": 1, "maxLength": 128},
+        "source_node_id": {"type": "string", "minLength": 1, "maxLength": 128},
+        "target_node_id": {"type": "string", "minLength": 1, "maxLength": 128},
+        "relation": {"enum": ["DEPENDS_ON", "CONTAINS", "CALLS", "DATA_FLOW", "CONTROL_FLOW", "IMPLEMENTS", "INTEGRATES", "COMPOSES"]},
+        "boundary": {"enum": ["INTERNAL", "EXTERNAL"]},
+        "contract_ref": {"type": "string", "minLength": 1, "maxLength": 1024}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"boundary": {"const": "EXTERNAL"}}},
+          "then": {"required": ["contract_ref"]}
+        }
+      ]
+    },
+    "acceptance_oracle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["domain", "oracle_ref", "evidence_ref"],
+      "properties": {
+        "domain": {"type": "string", "pattern": "^[A-Z][A-Z0-9_-]{1,31}$"},
+        "oracle_ref": {"type": "string", "minLength": 1, "maxLength": 256},
+        "evidence_ref": {"oneOf": [{"type": "string", "minLength": 1, "maxLength": 1024}, {"$ref": "#/$defs/source_evidence"}]}
+      }
+    },
+    "assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["changed_node_ids", "max_impact_depth"],
+      "properties": {
+        "changed_node_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 128}},
+        "max_impact_depth": {"type": "integer", "minimum": 1, "maximum": 16}
+      }
+    }
+  }
+}

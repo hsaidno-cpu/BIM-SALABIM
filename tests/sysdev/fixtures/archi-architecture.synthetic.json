@@ -2,23 +2,135 @@
   "schema_version": "0.1.0",
   "model_id": "SYN-ARCHI-AEC-TOPOLOGY-001",
   "source_kind": "SYNTHETIC",
-  "source_revision": "4376cd7f6c9fae87a4b3b448ce85d689d0837d11056acf4487e852a9dd8dd223",
+  "source_revision": "22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46",
   "product_ref": "BIM-SALABIM Archi — synthetic AEC architecture fixture",
   "nodes": [
-    {"node_id":"design-intent","product_ref":"BIM-SALABIM Archi","domain":"AEC","node_type":"COMPONENT","owner_ref":"ARCHI-domain-owner","capabilities":["spatial-intent","design-program"],"canonical_capabilities":["spatial-intent"],"evidence_refs":["fixture://archi/design-intent"]},
-    {"node_id":"bim-semantic-model","product_ref":"BIM-SALABIM Archi","domain":"AEC","node_type":"DATA_MODEL","owner_ref":"ARCHI-domain-owner","capabilities":["bim-semantics","revision-lineage"],"canonical_capabilities":["bim-semantics"],"evidence_refs":["fixture://archi/bim-semantic-model"]},
-    {"node_id":"geometry-kernel","product_ref":"BIM-SALABIM Archi","domain":"AEC","node_type":"ENGINE","owner_ref":"ARCHI-geometry-owner","capabilities":["geometry-processing","coordinate-transform"],"canonical_capabilities":["geometry-processing"],"evidence_refs":["fixture://archi/geometry-kernel"]},
-    {"node_id":"model-validation","product_ref":"BIM-SALABIM Archi","domain":"AEC","node_type":"COMPONENT","owner_ref":"ARCHI-validation-owner","capabilities":["model-validation"],"canonical_capabilities":["model-validation"],"evidence_refs":["fixture://archi/model-validation"]},
-    {"node_id":"exchange-adapter","product_ref":"BIM-SALABIM Archi","domain":"AEC","node_type":"INTERFACE","owner_ref":"ARCHI-interoperability-owner","capabilities":["ifc-exchange","loss-reporting"],"canonical_capabilities":["ifc-exchange"],"evidence_refs":["fixture://archi/exchange-adapter"]}
+    {
+      "node_id": "design-intent",
+      "product_ref": "BIM-SALABIM Archi",
+      "domain": "AEC",
+      "node_type": "COMPONENT",
+      "owner_ref": "ARCHI-domain-owner",
+      "capabilities": [
+        "spatial-intent",
+        "design-program"
+      ],
+      "canonical_capabilities": [
+        "spatial-intent"
+      ],
+      "evidence_refs": [
+        "fixture://archi/design-intent"
+      ]
+    },
+    {
+      "node_id": "bim-semantic-model",
+      "product_ref": "BIM-SALABIM Archi",
+      "domain": "AEC",
+      "node_type": "DATA_MODEL",
+      "owner_ref": "ARCHI-domain-owner",
+      "capabilities": [
+        "bim-semantics",
+        "revision-lineage"
+      ],
+      "canonical_capabilities": [
+        "bim-semantics"
+      ],
+      "evidence_refs": [
+        "fixture://archi/bim-semantic-model"
+      ]
+    },
+    {
+      "node_id": "geometry-kernel",
+      "product_ref": "BIM-SALABIM Archi",
+      "domain": "AEC",
+      "node_type": "ENGINE",
+      "owner_ref": "ARCHI-geometry-owner",
+      "capabilities": [
+        "geometry-processing",
+        "coordinate-transform"
+      ],
+      "canonical_capabilities": [
+        "geometry-processing"
+      ],
+      "evidence_refs": [
+        "fixture://archi/geometry-kernel"
+      ]
+    },
+    {
+      "node_id": "model-validation",
+      "product_ref": "BIM-SALABIM Archi",
+      "domain": "AEC",
+      "node_type": "COMPONENT",
+      "owner_ref": "ARCHI-validation-owner",
+      "capabilities": [
+        "model-validation"
+      ],
+      "canonical_capabilities": [
+        "model-validation"
+      ],
+      "evidence_refs": [
+        "fixture://archi/model-validation"
+      ]
+    },
+    {
+      "node_id": "exchange-adapter",
+      "product_ref": "BIM-SALABIM Archi",
+      "domain": "AEC",
+      "node_type": "INTERFACE",
+      "owner_ref": "ARCHI-interoperability-owner",
+      "capabilities": [
+        "ifc-exchange",
+        "loss-reporting"
+      ],
+      "canonical_capabilities": [
+        "ifc-exchange"
+      ],
+      "evidence_refs": [
+        "fixture://archi/exchange-adapter"
+      ]
+    }
   ],
   "edges": [
-    {"edge_id":"AEC-EDGE-001","source_node_id":"bim-semantic-model","target_node_id":"design-intent","relation":"DEPENDS_ON","boundary":"INTERNAL"},
-    {"edge_id":"AEC-EDGE-002","source_node_id":"geometry-kernel","target_node_id":"bim-semantic-model","relation":"DEPENDS_ON","boundary":"INTERNAL"},
-    {"edge_id":"AEC-EDGE-003","source_node_id":"model-validation","target_node_id":"geometry-kernel","relation":"DEPENDS_ON","boundary":"INTERNAL"},
-    {"edge_id":"AEC-EDGE-004","source_node_id":"exchange-adapter","target_node_id":"bim-semantic-model","relation":"DEPENDS_ON","boundary":"INTERNAL"}
+    {
+      "edge_id": "AEC-EDGE-001",
+      "source_node_id": "bim-semantic-model",
+      "target_node_id": "design-intent",
+      "relation": "DEPENDS_ON",
+      "boundary": "INTERNAL"
+    },
+    {
+      "edge_id": "AEC-EDGE-002",
+      "source_node_id": "geometry-kernel",
+      "target_node_id": "bim-semantic-model",
+      "relation": "DEPENDS_ON",
+      "boundary": "INTERNAL"
+    },
+    {
+      "edge_id": "AEC-EDGE-003",
+      "source_node_id": "model-validation",
+      "target_node_id": "geometry-kernel",
+      "relation": "DEPENDS_ON",
+      "boundary": "INTERNAL"
+    },
+    {
+      "edge_id": "AEC-EDGE-004",
+      "source_node_id": "exchange-adapter",
+      "target_node_id": "bim-semantic-model",
+      "relation": "DEPENDS_ON",
+      "boundary": "INTERNAL"
+    }
   ],
   "acceptance_oracles": [
-    {"domain":"AEC","oracle_ref":"fixture://archi/aec-domain-oracle","evidence_ref":"fixture://archi/aec-oracle-contract"}
+    {
+      "domain": "AEC",
+      "oracle_ref": "fixture://archi/aec-domain-oracle",
+      "evidence_ref": "fixture://archi/aec-oracle-contract"
+    }
   ],
-  "assessment": {"changed_node_ids":["bim-semantic-model"],"max_impact_depth":3}
+  "assessment": {
+    "changed_node_ids": [
+      "bim-semantic-model"
+    ],
+    "max_impact_depth": 3
+  }
 }

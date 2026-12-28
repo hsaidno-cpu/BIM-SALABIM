@@ -204,7 +204,7 @@ if __name__ == "__main__":
         self.assertEqual(report["result"], "PASS")
         self.assertEqual(report["source_kind"], "REPOSITORY_SNAPSHOT")
         self.assertEqual(report["source_revision"],
-                         "4376cd7f6c9fae87a4b3b448ce85d689d0837d11056acf4487e852a9dd8dd223")
+                         "22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46")
         self.assertFalse(report["state_changed"])
 
     def test_sysdev_repository_snapshot_passes_at_pinned_revision(self):
@@ -213,5 +213,5 @@ if __name__ == "__main__":
         self.assertEqual(report["result"], "PASS")
         self.assertEqual(report["source_kind"], "REPOSITORY_SNAPSHOT")
         self.assertEqual(report["source_revision"],
-                         "4376cd7f6c9fae87a4b3b448ce85d689d0837d11056acf4487e852a9dd8dd223")
+                         "22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46")
         self.assertFalse(report["state_changed"])

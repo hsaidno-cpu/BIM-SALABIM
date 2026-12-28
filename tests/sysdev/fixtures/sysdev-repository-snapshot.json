@@ -2,7 +2,7 @@
   "schema_version": "0.1.0",
   "model_id": "REPO-SYSDEV-SWE-TOPOLOGY-20261228",
   "source_kind": "REPOSITORY_SNAPSHOT",
-  "source_revision": "22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46",
+  "source_revision": "fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959",
   "product_ref": "BIM-SALABIM SYSDEV",
   "nodes": [
     {
@@ -21,16 +21,16 @@
         {
           "evidence_id": "SYSDEV-SRC-007",
           "evidence_kind": "PACKAGE",
-          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46/plugins/bim-salabim-sysdev/README.md",
-          "source_revision": "22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46",
+          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959/plugins/bim-salabim-sysdev/README.md",
+          "source_revision": "fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959",
           "git_blob_sha": "f296b6e6526ab61db28168765489b89b983db37bc24c0df056b0ed4c75fa50dc",
           "byte_length": 8197
         },
         {
           "evidence_id": "SYSDEV-SRC-006",
           "evidence_kind": "ARCHITECTURE",
-          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46/docs/orchestrator/sysdev-plugin-architecture.md",
-          "source_revision": "22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46",
+          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959/docs/orchestrator/sysdev-plugin-architecture.md",
+          "source_revision": "fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959",
           "git_blob_sha": "9bc2140aa2a4e805a137dbd24b20a6df886e4775b17212ad8bd6a35943774a12",
           "byte_length": 2876
         }
@@ -54,16 +54,16 @@
         {
           "evidence_id": "SYSDEV-SRC-024",
           "evidence_kind": "IMPLEMENTATION",
-          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46/tools/sysdev/decision_engine.py",
-          "source_revision": "22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46",
+          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959/tools/sysdev/decision_engine.py",
+          "source_revision": "fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959",
           "git_blob_sha": "8dc2f19c92fe494f03643ca804952ab919a1b2e02db77633940c8878604e8459",
           "byte_length": 7700
         },
         {
           "evidence_id": "SYSDEV-SRC-015",
           "evidence_kind": "TEST",
-          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46/tests/sysdev/test_decision_engine.py",
-          "source_revision": "22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46",
+          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959/tests/sysdev/test_decision_engine.py",
+          "source_revision": "fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959",
           "git_blob_sha": "c1eb2966e9c5e6124de8bfc05a5358bfa35ce767462d73f5154118bafc0fcca5",
           "byte_length": 6168
         }
@@ -87,16 +87,16 @@
         {
           "evidence_id": "SYSDEV-SRC-025",
           "evidence_kind": "IMPLEMENTATION",
-          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46/tools/sysdev/readonly_vertical_slice.py",
-          "source_revision": "22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46",
+          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959/tools/sysdev/readonly_vertical_slice.py",
+          "source_revision": "fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959",
           "git_blob_sha": "a2823fa6effe5a1190c1b78ec2f933ed784edcf74547536729f7e1b0c3aaa730",
           "byte_length": 20722
         },
         {
           "evidence_id": "SYSDEV-SRC-018",
           "evidence_kind": "TEST",
-          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46/tests/sysdev/test_readonly_vertical_slice.py",
-          "source_revision": "22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46",
+          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959/tests/sysdev/test_readonly_vertical_slice.py",
+          "source_revision": "fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959",
           "git_blob_sha": "d3fbeb61e58e4c352125949c574c4d8107fadb58828ad58e86aa9befdff19bf6",
           "byte_length": 11745
         }
@@ -120,24 +120,24 @@
         {
           "evidence_id": "SYSDEV-SRC-021",
           "evidence_kind": "CONTRACT",
-          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46/tools/sysdev/contracts/contract-index.json",
-          "source_revision": "22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46",
+          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959/tools/sysdev/contracts/contract-index.json",
+          "source_revision": "fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959",
           "git_blob_sha": "3cc53e47eac5b90f16f7956b6f6659ed8a42059f03ea4c4304e050ab88a8c831",
           "byte_length": 2348
         },
         {
           "evidence_id": "SYSDEV-SRC-022",
           "evidence_kind": "CONTRACT",
-          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46/tools/sysdev/contracts/domain-oracle-matrix.json",
-          "source_revision": "22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46",
+          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959/tools/sysdev/contracts/domain-oracle-matrix.json",
+          "source_revision": "fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959",
           "git_blob_sha": "1173ec2be1e09b4cea761f87740c3c7b4eff08fda32e03b2aa2c9a8756f505fd",
           "byte_length": 26139
         },
         {
           "evidence_id": "SYSDEV-SRC-023",
           "evidence_kind": "CONTRACT",
-          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46/tools/sysdev/contracts/ownership-map.json",
-          "source_revision": "22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46",
+          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959/tools/sysdev/contracts/ownership-map.json",
+          "source_revision": "fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959",
           "git_blob_sha": "d1e567cdaa698af3f73bc4be8381b4d87e003e752c8599dd09e3fec3bb016e66",
           "byte_length": 4461
         }
@@ -163,16 +163,16 @@
         {
           "evidence_id": "SYSDEV-SRC-026",
           "evidence_kind": "IMPLEMENTATION",
-          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46/tools/sysdev/validate_contracts.py",
-          "source_revision": "22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46",
+          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959/tools/sysdev/validate_contracts.py",
+          "source_revision": "fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959",
           "git_blob_sha": "fc4924fb1f9156115fb0a986e1c3416ca87919aae7d6cf677973b3c499f70972",
           "byte_length": 13284
         },
         {
           "evidence_id": "SYSDEV-SRC-016",
           "evidence_kind": "TEST",
-          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46/tests/sysdev/test_km04_contracts.py",
-          "source_revision": "22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46",
+          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959/tests/sysdev/test_km04_contracts.py",
+          "source_revision": "fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959",
           "git_blob_sha": "5ccda5261fb30b271b9ced297e17203e614df5687b471269fbfee6e8cf9ccd2a",
           "byte_length": 16862
         }
@@ -194,18 +194,158 @@
         {
           "evidence_id": "SYSDEV-SRC-027",
           "evidence_kind": "IMPLEMENTATION",
-          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46/tools/sysdev/validate_package.py",
-          "source_revision": "22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46",
+          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959/tools/sysdev/validate_package.py",
+          "source_revision": "fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959",
           "git_blob_sha": "1679e1c104266cbd249d168b0168c9d9d87885996d06b089a8781b5cb4e89544",
           "byte_length": 9660
         },
         {
           "evidence_id": "SYSDEV-SRC-017",
           "evidence_kind": "TEST",
-          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46/tests/sysdev/test_package_contract.py",
-          "source_revision": "22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46",
+          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959/tests/sysdev/test_package_contract.py",
+          "source_revision": "fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959",
           "git_blob_sha": "5590bd860646fe31b926adba37b9e8875c6382f7f1579d94927eba8b814cdea3",
           "byte_length": 4510
+        }
+      ]
+    },
+    {
+      "node_id": "architecture-intelligence-assessor",
+      "product_ref": "BIM-SALABIM SYSDEV",
+      "domain": "SWE",
+      "node_type": "ENGINE",
+      "owner_ref": "BIM-SALABIM SYSDEV",
+      "capabilities": [
+        "architecture-graph-assessment",
+        "canonical-capability-ownership-analysis",
+        "bounded-change-impact-analysis"
+      ],
+      "canonical_capabilities": [
+        "architecture-graph-assessment",
+        "canonical-capability-ownership-analysis",
+        "bounded-change-impact-analysis"
+      ],
+      "evidence_refs": [
+        {
+          "evidence_id": "SYSDEV-ARCHINT-001",
+          "evidence_kind": "CONTRACT",
+          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959/docs/contracts/architecture-intelligence/architecture-model.schema.json",
+          "source_revision": "fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959",
+          "git_blob_sha": "7d839bfbeaa424b8c3c24d8aa375b7f5a0c10db9e21ef03fe1291961a36cba9c",
+          "byte_length": 5073
+        },
+        {
+          "evidence_id": "SYSDEV-ARCHINT-002",
+          "evidence_kind": "IMPLEMENTATION",
+          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959/tools/sysdev/architecture_intelligence.py",
+          "source_revision": "fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959",
+          "git_blob_sha": "e18f1fbb51477721b83c8c5c46c89c489e7e74dee9be2749e2ffc4611e9aa25b",
+          "byte_length": 13205
+        },
+        {
+          "evidence_id": "SYSDEV-ARCHINT-003",
+          "evidence_kind": "TEST",
+          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959/tests/sysdev/test_architecture_intelligence.py",
+          "source_revision": "fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959",
+          "git_blob_sha": "473f574f77e9044866c2f2df1efe0b53607203ae0e069d57893c0d39c11d63ac",
+          "byte_length": 9985
+        }
+      ]
+    },
+    {
+      "node_id": "source-evidence-verifier",
+      "product_ref": "BIM-SALABIM SYSDEV",
+      "domain": "SWE",
+      "node_type": "COMPONENT",
+      "owner_ref": "BIM-SALABIM SYSDEV",
+      "capabilities": [
+        "exact-source-commit-verification",
+        "git-blob-evidence-verification"
+      ],
+      "canonical_capabilities": [
+        "exact-source-commit-verification",
+        "git-blob-evidence-verification"
+      ],
+      "evidence_refs": [
+        {
+          "evidence_id": "SYSDEV-SOURCEVERIFY-001",
+          "evidence_kind": "IMPLEMENTATION",
+          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959/tools/sysdev/verify_architecture_evidence.py",
+          "source_revision": "fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959",
+          "git_blob_sha": "ba326cad8a174d8e3e2cb3e2f6e178d2b858815219383259976ec41167935264",
+          "byte_length": 14756
+        },
+        {
+          "evidence_id": "SYSDEV-SOURCEVERIFY-002",
+          "evidence_kind": "TEST",
+          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959/tests/sysdev/test_source_evidence_verifier.py",
+          "source_revision": "fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959",
+          "git_blob_sha": "8b08d444bfd62ea9d175577fa2172509cd83d85a79329dbc8a2c120613f0098c",
+          "byte_length": 6420
+        }
+      ]
+    },
+    {
+      "node_id": "ci-validation-receipt-builder",
+      "product_ref": "BIM-SALABIM SYSDEV",
+      "domain": "SWE",
+      "node_type": "COMPONENT",
+      "owner_ref": "BIM-SALABIM SYSDEV",
+      "capabilities": [
+        "exact-run-ci-receipt-generation",
+        "artifact-integrity-digest-binding"
+      ],
+      "canonical_capabilities": [
+        "exact-run-ci-receipt-generation",
+        "artifact-integrity-digest-binding"
+      ],
+      "evidence_refs": [
+        {
+          "evidence_id": "SYSDEV-CIRECEIPT-001",
+          "evidence_kind": "IMPLEMENTATION",
+          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959/tools/sysdev/build_ci_evidence_receipt.py",
+          "source_revision": "fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959",
+          "git_blob_sha": "3a51a97d4ad1a41ecb8934e283e15f9193f9c4d27ee76c8e3443577cb6237842",
+          "byte_length": 7083
+        },
+        {
+          "evidence_id": "SYSDEV-CIRECEIPT-002",
+          "evidence_kind": "TEST",
+          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959/tests/sysdev/test_ci_evidence_receipt.py",
+          "source_revision": "fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959",
+          "git_blob_sha": "679311088d5384ef764cfa6c4f7746920eb307d17cde1e9121f1175a22d64b93",
+          "byte_length": 3615
+        }
+      ]
+    },
+    {
+      "node_id": "architecture-lifecycle-record",
+      "product_ref": "BIM-SALABIM SYSDEV",
+      "domain": "SWE",
+      "node_type": "DATA_MODEL",
+      "owner_ref": "BIM-SALABIM SYSDEV",
+      "capabilities": [
+        "capability-lifecycle-state-recording"
+      ],
+      "canonical_capabilities": [
+        "capability-lifecycle-state-recording"
+      ],
+      "evidence_refs": [
+        {
+          "evidence_id": "SYSDEV-LIFECYCLE-001",
+          "evidence_kind": "CONTRACT",
+          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959/tools/sysdev/contracts/lifecycle-state.schema.json",
+          "source_revision": "fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959",
+          "git_blob_sha": "74d1d9795404bc56bb0ebeadae2c1a6340cc87c8726ac7019c20a4d94f24a0c7",
+          "byte_length": 1988
+        },
+        {
+          "evidence_id": "SYSDEV-LIFECYCLE-002",
+          "evidence_kind": "ARCHITECTURE",
+          "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959/docs/architecture/architecture-intelligence-lifecycle.v0.1.0.json",
+          "source_revision": "fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959",
+          "git_blob_sha": "0161fcf0bff30ac272b9c5d8db4f6d082f1bc778557cc3ac03807e196b17712d",
+          "byte_length": 1994
         }
       ]
     }
@@ -245,6 +385,41 @@
       "target_node_id": "canonical-sysdev-package",
       "relation": "DEPENDS_ON",
       "boundary": "INTERNAL"
+    },
+    {
+      "edge_id": "SYSDEV-REPO-EDGE-006",
+      "source_node_id": "source-evidence-verifier",
+      "target_node_id": "architecture-intelligence-assessor",
+      "relation": "DEPENDS_ON",
+      "boundary": "INTERNAL"
+    },
+    {
+      "edge_id": "SYSDEV-REPO-EDGE-007",
+      "source_node_id": "ci-validation-receipt-builder",
+      "target_node_id": "architecture-intelligence-assessor",
+      "relation": "DEPENDS_ON",
+      "boundary": "INTERNAL"
+    },
+    {
+      "edge_id": "SYSDEV-REPO-EDGE-008",
+      "source_node_id": "ci-validation-receipt-builder",
+      "target_node_id": "source-evidence-verifier",
+      "relation": "DEPENDS_ON",
+      "boundary": "INTERNAL"
+    },
+    {
+      "edge_id": "SYSDEV-REPO-EDGE-009",
+      "source_node_id": "architecture-lifecycle-record",
+      "target_node_id": "ci-validation-receipt-builder",
+      "relation": "DEPENDS_ON",
+      "boundary": "INTERNAL"
+    },
+    {
+      "edge_id": "SYSDEV-REPO-EDGE-010",
+      "source_node_id": "architecture-lifecycle-record",
+      "target_node_id": "sysdev-contract-bundle",
+      "relation": "DEPENDS_ON",
+      "boundary": "INTERNAL"
     }
   ],
   "acceptance_oracles": [
@@ -254,8 +429,8 @@
       "evidence_ref": {
         "evidence_id": "SYSDEV-SRC-006",
         "evidence_kind": "ARCHITECTURE",
-        "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46/docs/orchestrator/sysdev-plugin-architecture.md",
-        "source_revision": "22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46",
+        "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959/docs/orchestrator/sysdev-plugin-architecture.md",
+        "source_revision": "fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959",
         "git_blob_sha": "9bc2140aa2a4e805a137dbd24b20a6df886e4775b17212ad8bd6a35943774a12",
         "byte_length": 2876
       }
@@ -263,7 +438,7 @@
   ],
   "assessment": {
     "changed_node_ids": [
-      "sysdev-contract-bundle"
+      "architecture-intelligence-assessor"
     ],
     "max_impact_depth": 3
   }

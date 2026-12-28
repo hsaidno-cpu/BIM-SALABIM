@@ -1,0 +1,122 @@
+{
+  "schema_version": "0.1.0",
+  "record_id": "BSE-SYSDEV-EXECUTION-RECEIPT-PILOT-001",
+  "status": "PATTERN_CANDIDATE",
+  "source": {
+    "product": "BIM-SALABIM Sysdev",
+    "domain": "SWE",
+    "component": "Execution Receipt v0.2.0 and GOV-01 authorization binding",
+    "source_locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46/tools/sysdev/contracts/execution-receipt.schema.json",
+    "source_revision": "22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46",
+    "owner_ref": "BIM-SALABIM SYSDEV / SWE domain ownership"
+  },
+  "observed_at": "2026-12-28T15:00:00+08:00",
+  "context": {
+    "product_version": "SYSDEV contract bundle 0.2.0",
+    "execution_environment": "Repository-owned contract schemas and KM-04 tests; sample authorization fixture only.",
+    "fixture_refs": [
+      "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46/tools/sysdev/contracts/fixtures/valid/write-authorization-binding.json",
+      "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46/tests/sysdev/test_km04_contracts.py"
+    ],
+    "constraints": [
+      "Write-like receipts bind authorization_reference_id, action_id and base_sha.",
+      "The receipt source commit equals the authorized expected head SHA.",
+      "Target repository, operation, scope and CI evidence must match.",
+      "GOV-01 remains the human approval authority; HSO remains canonical ecosystem Action Ledger owner."
+    ],
+    "dependency_refs": [
+      "tools/sysdev/contracts/execution-receipt.schema.json",
+      "tools/sysdev/contracts/authorization-reference.schema.json",
+      "tools/sysdev/contracts/evidence.schema.json",
+      "tests/sysdev/test_km04_contracts.py"
+    ],
+    "reproducibility": "REPRODUCIBLE"
+  },
+  "problem": {
+    "summary": "A BIM model or derived validation result may be associated with stale or detached source lineage.",
+    "expected": "ARCHI preserves project/model revision identity, parent linkage, content digest and BIM-specific semantic invariants.",
+    "observed": "The ARCHI native model schema and semantic tests own those invariants; SYSDEV's receipt semantics must not replace them.",
+    "impact": "Applying software-only rules directly to BIM records may damage domain meaning or misstate correctness.",
+    "severity": "HIGH"
+  },
+  "hypotheses": [
+    {
+      "hypothesis": "SYSDEV's revision/evidence binding discipline can be adapted to ARCHI model lineage while keeping ARCHI's native semantic oracle.",
+      "state": "SUPPORTED",
+      "evidence_ids": [
+        "SYSDEV-EXECUTION-RECEIPT-SCHEMA"
+      ]
+    }
+  ],
+  "interventions": [],
+  "outcome": {
+    "result": "SUCCESS",
+    "summary": "The pattern is present in the ARCHI domain contract and is proposed for recipient-domain adaptation; transfer validity remains untested."
+  },
+  "evidence": [
+    {
+      "evidence_id": "SYSDEV-EXECUTION-RECEIPT-SCHEMA",
+      "kind": "source",
+      "locator": "https://github.com/hsaidno-cpu/BIM-SALABIM/blob/22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46/tools/sysdev/contracts/execution-receipt.schema.json",
+      "digest": {
+        "algorithm": "sha256",
+        "value": "046673e1f585e63b3cc1a2e6fdd9d25cd342718a59ee0c3abb9a489b38588572"
+      },
+      "verification_status": "CHECKED",
+      "notes": "Repository SHA-256 Git blob object ID at the pinned source revision, not a raw-file digest. It identifies source contract only; no runtime operation is attested."
+    }
+  ],
+  "pattern_candidate": {
+    "name": "Authorization-Bound Execution Receipts and Revision Lineage",
+    "principle": "Bind each governed write-like operation to an authoritative authorization reference, action ID, base SHA, exact expected head, declared scope and matching CI evidence.",
+    "steps": [
+      "Resolve the authoritative GOV-01 authorization reference and action ID.",
+      "Bind the receipt to repository, operation, base SHA, exact expected head and scope digest.",
+      "Require consumed single-use authorization and execution within its validity window.",
+      "Bind evidence IDs to PASS CI evidence for the same exact head and authorization digest.",
+      "Reject stale or mismatched evidence while preserving revision lineage."
+    ],
+    "preconditions": [
+      "A valid GOV-01 authorization reference exists.",
+      "The source revision and CI evidence can be retrieved and checked."
+    ],
+    "invariants": [
+      "No write-like receipt without authorization_reference_id, action_id and base_sha.",
+      "Receipt source commit equals authorized expected_head_sha.",
+      "Authorization, scope, target and operation match the receipt.",
+      "Expired, unconsumed or unapproved authorization cannot validate."
+    ],
+    "limitations": [
+      "Repository fixture is synthetic and does not represent a real consumed GOV-01 nonce.",
+      "No actual SYSDEV host invocation or HSO Action Ledger write is proven."
+    ],
+    "prohibited_extrapolations": [
+      "Do not transfer SYSDEV authorization or action-ledger semantics into ARCHI.",
+      "Do not infer BIM correctness from a repository commit or CI run."
+    ]
+  },
+  "transferability": {
+    "assessment": "TRANSFER_CANDIDATE",
+    "target_domains": [
+      "AEC"
+    ],
+    "rationale": "Adapt stable source revision identity and stale-evidence rejection to BIM project/model revisions, using ARCHI-owned semantic and geometry oracles.",
+    "confidence": 0.8,
+    "known_differences": [
+      "SYSDEV identity is repository commit and execution receipt; ARCHI identity is project/model revision and BIM content digest.",
+      "BIM correctness includes spatial hierarchy, typed relationships, units and coordinate transforms."
+    ]
+  },
+  "access": {
+    "classification": "INTERNAL",
+    "cross_domain_allowed": true,
+    "redaction_required": false,
+    "rights_basis": "First-party BIM-SALABIM repository contracts and test material; no third-party content is transferred."
+  },
+  "lineage": {
+    "version": 1,
+    "supersedes": [],
+    "derived_from": [],
+    "created_by": "reciprocal repository-level pilot fixture"
+  }
+}

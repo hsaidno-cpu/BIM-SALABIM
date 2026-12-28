@@ -1,23 +1,31 @@
 # SPDX-License-Identifier: Apache-2.0
-name: Collective Intelligence Contract Validation
+name: Collective Intelligence and Reciprocal Pilot Validation
 
 on:
   pull_request:
     branches: ["main"]
     paths:
-      - "docs/architecture/federated-domain-products-and-collective-intelligence.md"
       - "docs/contracts/collective-intelligence/**"
+      - "docs/contracts/bim-domain/**"
       - "tools/collective_intelligence/**"
+      - "tools/sysdev/contracts/**"
+      - "tools/sysdev/validate_contracts.py"
       - "tests/collective_intelligence/**"
+      - "tests/sysdev/test_km04_contracts.py"
+      - "tests/bim_domain/**"
       - ".github/workflows/collective-intelligence-contract-validation.yml"
       - "tools/project_planning/requirements-test.txt"
   push:
     branches: ["main"]
     paths:
-      - "docs/architecture/federated-domain-products-and-collective-intelligence.md"
       - "docs/contracts/collective-intelligence/**"
+      - "docs/contracts/bim-domain/**"
       - "tools/collective_intelligence/**"
+      - "tools/sysdev/contracts/**"
+      - "tools/sysdev/validate_contracts.py"
       - "tests/collective_intelligence/**"
+      - "tests/sysdev/test_km04_contracts.py"
+      - "tests/bim_domain/**"
       - ".github/workflows/collective-intelligence-contract-validation.yml"
       - "tools/project_planning/requirements-test.txt"
   workflow_dispatch:
@@ -31,9 +39,9 @@ concurrency:
 
 jobs:
   validate:
-    name: Validate schemas and cross-domain transfer invariants
+    name: Validate both recipient-domain contract oracles
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - name: Checkout exact triggering source revision
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -49,11 +57,23 @@ jobs:
       - name: Install pinned JSON Schema validator
         run: python -m pip install --disable-pip-version-check -r tools/project_planning/requirements-test.txt
 
-      - name: Run positive and negative transfer contract tests
+      - name: Run shared transfer and reciprocal pilot tests
         run: python -m unittest discover -s tests/collective_intelligence -p "test_*.py" -v
 
-      - name: Validate ARCHI to SYSDEV proposal fixture
+      - name: Run SYSDEV recipient-owned KM-04 oracle
+        run: python -m unittest discover -s tests/sysdev -p "test_km04_contracts.py" -v
+
+      - name: Run ARCHI recipient-owned BIM semantic oracle
+        run: python -m unittest discover -s tests/bim_domain -p "test_*.py" -v
+
+      - name: Validate ARCHI to SYSDEV transfer record
         run: |
           python tools/collective_intelligence/transfer_validator.py \
-            --experience tests/collective_intelligence/fixtures/engineering-experience.archi.json \
-            --transfer tests/collective_intelligence/fixtures/cross-domain-transfer.archi-to-sysdev.proposed.json
+            --experience tests/collective_intelligence/fixtures/engineering-experience.archi.pilot.json \
+            --transfer tests/collective_intelligence/fixtures/cross-domain-transfer.archi-to-sysdev.pilot.json
+
+      - name: Validate SYSDEV to ARCHI transfer record
+        run: |
+          python tools/collective_intelligence/transfer_validator.py \
+            --experience tests/collective_intelligence/fixtures/engineering-experience.sysdev.pilot.json \
+            --transfer tests/collective_intelligence/fixtures/cross-domain-transfer.sysdev-to-archi.pilot.json

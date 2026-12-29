@@ -1,7 +1,7 @@
 # SIEAA operational proof — read-only integrated cycle
 
-**Scope:** first executable vertical slice for SIEAA-SYSDEV-001.  
-**Status:** implementation candidate; CI evidence and GOV-01 review must be read back separately.  
+**Scope:** first executable vertical slice for SIEAA-SYSDEV-001.
+**Status:** implementation candidate; CI evidence and GOV-01 review must be read back separately.
 **Capability boundary:** read-only validation profile only.
 
 ## What is executed

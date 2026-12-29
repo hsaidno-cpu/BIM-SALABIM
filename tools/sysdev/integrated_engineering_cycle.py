@@ -431,7 +431,7 @@ def run_cycle(
         remote_refs = {"error": f"{type(exc).__name__}: {exc}"}
         remote_status = "BLOCKED"
 
-    readback_payload = json.dumps(remote_refs, indent=2, sort_keys=True) + "\\n"
+    readback_payload = json.dumps(remote_refs, indent=2, sort_keys=True) + "\n"
     readback_path = evidence_dir / "remote-ref-readback.json"
     readback_path.write_text(readback_payload, encoding="utf-8")
     readback_bytes = readback_path.read_bytes()

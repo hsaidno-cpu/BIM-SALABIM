@@ -1,0 +1,62 @@
+# SPDX-License-Identifier: Apache-2.0
+name: SYSDEV SIEAA Read-only Integrated Engineering Cycle
+
+on:
+  pull_request:
+    branches: ["main"]
+    paths:
+      - ".github/workflows/sysdev-integrated-engineering-cycle.yml"
+      - "tools/sysdev/integrated_engineering_cycle.py"
+      - "tests/sysdev/test_integrated_engineering_cycle.py"
+      - "docs/sysdev/sieaa-operational-proof.md"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sieaa-readonly-cycle-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  integrated-readonly-cycle:
+    name: Execute SIEAA read-only vertical slice
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout exact PR head without persisted credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Prepare evidence directory
+        run: mkdir -p "$RUNNER_TEMP/sieaa-evidence"
+
+      - name: Install pinned contract validator
+        run: python3 -m pip install --disable-pip-version-check -r tools/sysdev/requirements-contracts.txt
+
+      - name: Execute integrated engineering lifecycle and assemble receipt
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          SIEAA_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          SIEAA_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          SIEAA_PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          python3 -B tools/sysdev/integrated_engineering_cycle.py \
+            --repo . \
+            --repository "$GITHUB_REPOSITORY" \
+            --base-sha "$SIEAA_BASE_SHA" \
+            --head-sha "$SIEAA_HEAD_SHA" \
+            --pr-number "$SIEAA_PR_NUMBER" \
+            --evidence-dir "$RUNNER_TEMP/sieaa-evidence"
+
+      - name: Upload context, work package, logs and exact-run receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: sysdev-sieaa-readonly-cycle-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/sieaa-evidence/
+          if-no-files-found: warn
+          retention-days: 30

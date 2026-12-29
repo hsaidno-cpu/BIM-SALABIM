@@ -420,15 +420,6 @@ def run_cycle(
             ),
         ]
 
-    artifacts = []
-    for path in sorted(p for p in evidence_dir.rglob("*") if p.is_file() and p != report_path):
-        raw = path.read_bytes()
-        artifacts.append({
-            "path": path.relative_to(evidence_dir).as_posix(),
-            "byte_length": len(raw),
-            "sha256": hashlib.sha256(raw).hexdigest(),
-        })
-
     try:
         remote_refs = read_remote_refs(repository, pr_number)
         remote_status = (
@@ -439,6 +430,30 @@ def run_cycle(
     except Exception as exc:
         remote_refs = {"error": f"{type(exc).__name__}: {exc}"}
         remote_status = "BLOCKED"
+
+    readback_payload = json.dumps(remote_refs, indent=2, sort_keys=True) + "\\n"
+    readback_path = evidence_dir / "remote-ref-readback.json"
+    readback_path.write_text(readback_payload, encoding="utf-8")
+    readback_bytes = readback_path.read_bytes()
+    checks.append({
+        "check_id": "exact_revision_readback",
+        "status": "PASS" if remote_status == "PASS" else "FAIL",
+        "exit_code": 0 if remote_status == "PASS" else 1,
+        "command": ["git", "ls-remote", "--refs", f"https://github.com/{repository}.git",
+                    "refs/heads/main", f"refs/pull/{pr_number}/head"],
+        "log_path": "remote-ref-readback.json",
+        "log_byte_length": len(readback_bytes),
+        "log_sha256": hashlib.sha256(readback_bytes).hexdigest(),
+    })
+
+    artifacts = []
+    for path in sorted(p for p in evidence_dir.rglob("*") if p.is_file() and p != report_path):
+        raw = path.read_bytes()
+        artifacts.append({
+            "path": path.relative_to(evidence_dir).as_posix(),
+            "byte_length": len(raw),
+            "sha256": hashlib.sha256(raw).hexdigest(),
+        })
 
     final_state = snapshot(repo)
     unchanged = initial == final_state
@@ -461,7 +476,7 @@ def run_cycle(
             "head_sha": head_sha,
             "initial_head_sha": initial["head_sha"],
             "initial_tree_sha": initial["tree_sha"],
-            "tracked_file_count": initial["worktree_manifest_digest"],
+            "worktree_manifest_digest": initial["worktree_manifest_digest"],
             "remote_readback": remote_refs,
             "remote_readback_status": remote_status,
         },

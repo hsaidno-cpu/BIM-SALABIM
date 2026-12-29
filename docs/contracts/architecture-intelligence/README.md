@@ -67,7 +67,7 @@ domain must supply its own oracle.
 
 Two additional inputs are curated from source files and explicit architecture records
 at the immutable repository revision
-`22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46`:
+`fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959`:
 
 - `tests/sysdev/fixtures/archi-repository-snapshot.json` references the ARCHI-owned native BIM model contract, geometry-mode contract/reference prototype, project-planning kernels and their tests.
 - `tests/sysdev/fixtures/sysdev-repository-snapshot.json` references the canonical SYSDEV package, decision engine, read-only vertical slice, typed contract bundle and validators.
@@ -120,7 +120,7 @@ SYSDEV host runtime, HSO, or any product runtime.
 ## Merged implementation and lifecycle status — 2026-12-28
 
 PR [#28](https://github.com/hsaidno-cpu/BIM-SALABIM/pull/28) was merged to main
-as `22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46`.
+as `fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959`.
 The exact tested head was
 `cd5d5ab7ee615718f3af22e36f6684dd199e3d6711a9ba3e06bf39a4ec19a034`.
 

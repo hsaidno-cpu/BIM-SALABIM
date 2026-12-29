@@ -204,7 +204,7 @@ if __name__ == "__main__":
         self.assertEqual(report["result"], "PASS")
         self.assertEqual(report["source_kind"], "REPOSITORY_SNAPSHOT")
         self.assertEqual(report["source_revision"],
-                         "22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46")
+                         "fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959")
         self.assertFalse(report["state_changed"])
 
     def test_sysdev_repository_snapshot_passes_at_pinned_revision(self):
@@ -213,5 +213,20 @@ if __name__ == "__main__":
         self.assertEqual(report["result"], "PASS")
         self.assertEqual(report["source_kind"], "REPOSITORY_SNAPSHOT")
         self.assertEqual(report["source_revision"],
-                         "22617bd50789fd2d092707ce84b08319b26e6069384c4166346f742c9a6e3e46")
+                         "fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959")
         self.assertFalse(report["state_changed"])
+
+
+    def test_sysdev_repository_snapshot_includes_new_executable_evidence_capabilities(self):
+        model = load_fixture("sysdev-repository-snapshot.json")
+        node_ids = {node["node_id"] for node in model["nodes"]}
+        self.assertTrue({
+            "architecture-intelligence-assessor",
+            "source-evidence-verifier",
+            "ci-validation-receipt-builder",
+            "architecture-lifecycle-record",
+        }.issubset(node_ids))
+        self.assertEqual(model["source_revision"],
+                         "fbd14ee4e35e400c5c3d6f591515a606cae46c8c0bf0148a5a5342148a89f959")
+        self.assertEqual(len(model["nodes"]), 10)
+        self.assertEqual(len(model["edges"]), 10)

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sysdev:mar:contracts:preflight-check:0.1.0",
+  "title": "MAR Preflight Check",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "check_id", "check_name", "status", "mandatory", "evidence_refs", "evaluated_source_refs", "reason", "evaluated_at"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "check_id": {"type": "string", "minLength": 1},
+    "check_name": {"type": "string", "minLength": 1},
+    "status": {"enum": ["PASS", "FAIL", "BLOCKED", "NOT_RUN", "UNKNOWN"]},
+    "mandatory": {"type": "boolean"},
+    "evidence_refs": {"type": "array", "items": {"type": "string"}},
+    "evaluated_source_refs": {"type": "array", "items": {"type": "string"}},
+    "reason": {"type": "string"},
+    "evaluated_at": {"type": "string", "minLength": 1}
+  }
+}

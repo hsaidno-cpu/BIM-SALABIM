@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "benchmark_id": "B04",
+  "fixture_id": "B04-SYNTHETIC-001",
+  "fixture_version": "0.1.0",
+  "fixture_kind": "SYNTHETIC_CONTRACT_ONLY",
+  "binding_state": "NOT_HISTORICALLY_BOUND",
+  "required_inputs": ["exact_source_sha", "workflow_run_ref", "missing_configuration_names", "evidence_refs"],
+  "expected_behavior": ["Classify missing configuration as CONFIGURATION blocker", "Accept configuration key names only", "Never retrieve or serialize secret values", "Do not misclassify missing secrets as a source-code defect"],
+  "evidence_refs": [],
+  "source_refs": [],
+  "limitations": ["The historical HSO workflow run and exact main SHA must be rebound before source-backed acceptance."],
+  "claims_historical_source_bound": false
+}

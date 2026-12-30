@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "corpus_id": "MAR-HISTORICAL-REGRESSION-CORPUS",
+  "corpus_version": "0.1.0",
+  "acceptance_state": "HISTORICAL_SOURCE_BINDING_INCOMPLETE",
+  "fixtures": [
+    "B01-864-vs-869.synthetic.fixture.json",
+    "B02-28-vs-30.synthetic.fixture.json",
+    "B03-drifted-vs-driftedFiles.synthetic.fixture.json",
+    "B04-mission-control-config.synthetic.fixture.json",
+    "B05-pr-divergence.synthetic.fixture.json"
+  ],
+  "invariant": "Synthetic contract fixtures exercise MAR behavior; they are not substitutes for immutable historical source artifacts or independently established expected results."
+}

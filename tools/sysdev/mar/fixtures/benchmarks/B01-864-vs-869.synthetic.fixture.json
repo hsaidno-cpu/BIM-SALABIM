@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "benchmark_id": "B01",
+  "fixture_id": "B01-SYNTHETIC-001",
+  "fixture_version": "0.1.0",
+  "fixture_kind": "SYNTHETIC_CONTRACT_ONLY",
+  "binding_state": "NOT_HISTORICALLY_BOUND",
+  "required_inputs": ["original_864_manifest", "observed_869_manifest", "immutable_source_refs"],
+  "expected_behavior": ["Reject manifests with row counts other than 864 and 869", "Preserve both baselines", "Report every path/blob delta", "Do not infer rename from content equality alone"],
+  "evidence_refs": [],
+  "source_refs": [],
+  "limitations": ["This descriptor is a synthetic test contract, not the recovered original 864-path manifest or historical 869 inventory."],
+  "claims_historical_source_bound": false
+}

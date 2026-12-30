@@ -1,0 +1,38 @@
+{
+  "schema_version": "0.1.0",
+  "profiles": [
+    {
+      "profile_id": "SOURCE_MIGRATION",
+      "required_inputs": ["source_identity", "exact_commit_sha", "tree_sha", "object_format", "scope_digest"],
+      "mandatory_checks": ["SOURCE_IDENTITY", "SOURCE_INTEGRITY", "ENUMERATION_COMPLETENESS", "PATH_BLOB_COMPARISON", "ACCESS_BOUNDARY"],
+      "prohibited_operations": ["push", "commit", "merge", "release", "deploy", "target_write", "rollback"]
+    },
+    {
+      "profile_id": "PACKAGE_SKILL_MIGRATION",
+      "required_inputs": ["plugin_identity", "package_identity", "canonical_source_identity", "release_identity", "version", "scope_digest"],
+      "mandatory_checks": ["IDENTITY_CROSSWALK", "SOURCE_PACKAGE_LINEAGE", "VERSION_COMPATIBILITY", "CONTENT_INTEGRITY", "LICENSE_AND_ACCESS"],
+      "prohibited_operations": ["package_publish", "install", "release", "deploy", "target_write"]
+    },
+    {
+      "profile_id": "DATABASE_SCHEMA_MIGRATION",
+      "required_inputs": ["database_identity", "schema_revision", "migration_scope", "backup_evidence", "target_revision"],
+      "mandatory_checks": ["SCHEMA_COMPATIBILITY", "CONSTRAINTS_AND_INDEXES", "DATA_INTEGRITY", "BACKUP_VERIFICATION", "TRANSACTION_BOUNDARY", "RECOVERY_STRATEGY"],
+      "prohibited_operations": ["DDL", "DML", "restore", "rollback", "target_write"]
+    },
+    {
+      "profile_id": "HOST_RUNTIME_MIGRATION",
+      "required_inputs": ["host_identity", "runtime_version", "configuration_revision", "endpoint_identity", "scope_digest"],
+      "mandatory_checks": ["CONFIGURATION_PRESENCE", "RUNTIME_COMPATIBILITY", "ENDPOINT_AVAILABILITY", "HEALTH_CHECK", "HOST_READBACK"],
+      "prohibited_operations": ["secret_read", "credential_write", "permission_change", "deploy", "target_write"]
+    }
+  ],
+  "global_invariants": {
+    "execution_mode": ["READ_ONLY", "PLAN_ONLY", "DRY_RUN_SIMULATION"],
+    "action_authority": "HSO/HACP",
+    "capability_registry_authority": "HSAR",
+    "owns_action_ledger": false,
+    "owns_worker_dispatch": false,
+    "owns_approval_authority": false,
+    "external_mutation_allowed": false
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": "0.1.0",
+  "architecture_id": "MAR-ARCH-001",
+  "implementation_version": "0.1.0",
+  "baseline_repository": "hsaidno-cpu/BIM-SALABIM",
+  "baseline_commit": "8097097b3791f2f56eb69af0e898ebd6bc8263624bfb06ccd58f7bca67e85d31",
+  "criteria": [
+    {"id":"MAR-AC01","coverage":"WP-01 exact-SHA wrapper over canonical SYSDEV compiler","status":"IMPLEMENTED_IN_PATCH","evidence":["test_inspect_exact_sha_wraps_existing_compiler_and_emits_evidence","test_mar_reuses_sysdev_compiler_and_proves_no_repository_or_git_metadata_change"],"limitation":"Actual parent compiler integration test is included but skipped in standalone harness; it will run in the target repository."},
+    {"id":"MAR-AC02","coverage":"Path/blob comparison with immutable baseline references and per-path deltas","status":"UNIT_TESTED","evidence":["test_compare_reports_row_level_deltas_and_preserves_inputs","test_b01_requires_original_864_and_observed_869_rows"],"limitation":"Original historical 864-path manifest is not included."},
+    {"id":"MAR-AC03","coverage":"Read-only mode with before/after Git/worktree/admin fingerprints","status":"IMPLEMENTED_IN_PATCH","evidence":["test_inspect_exact_sha_wraps_existing_compiler_and_emits_evidence","test_mar_reuses_sysdev_compiler_and_proves_no_repository_or_git_metadata_change"],"limitation":"The real parent integration test was skipped in the standalone local harness."},
+    {"id":"MAR-AC04","coverage":"Causal hypotheses require evidence references; root-cause confirmation requires deterministic reproduction and alternatives review","status":"UNIT_TESTED","evidence":["test_missing_configuration_diagnosis_does_not_read_secret_value","test_no_evidence_means_no_causal_hypothesis","test_root_cause_confirmation_requires_evidence_and_reproduction"]},
+    {"id":"MAR-AC05","coverage":"Unknown/failed/blocked/not-run mandatory checks cannot be positive readiness","status":"UNIT_TESTED","evidence":["test_mandatory_unknown_check_blocks_readiness","test_missing_profile_check_blocks_readiness","test_empty_check_set_is_rejected"]},
+    {"id":"MAR-AC06","coverage":"Profile prerequisites and dependency blockers are detected","status":"UNIT_TESTED","evidence":["test_missing_profile_check_blocks_readiness","test_cycle_fails_closed_into_blocked_plan","test_non_source_profile_uses_typed_non_git_target_identity"]},
+    {"id":"MAR-AC07","coverage":"Acyclic deterministic dependency order and cycle detection","status":"UNIT_TESTED","evidence":["test_acyclic_plan_is_eligible_for_review_not_authorized","test_graph_cycles_are_rejected_by_topological_order","test_cycle_fails_closed_into_blocked_plan"]},
+    {"id":"MAR-AC08","coverage":"No parallel Action Ledger or approval authority","status":"UNIT_TESTED","evidence":["test_acyclic_plan_is_eligible_for_review_not_authorized","test_workbench_is_read_only_projection_and_redacts_secrets"]},
+    {"id":"MAR-AC09","coverage":"Canonical result digests and freshness bindings","status":"UNIT_TESTED","evidence":["test_evidence_envelope_is_contract_valid_and_deterministic_by_result","test_stale_plan_detects_scope_source_and_toolchain_change"],"limitation":"Generated-at observation timestamps intentionally differ between runs; result digests cover canonical result payloads."},
+    {"id":"MAR-AC10","coverage":"Five benchmark evaluators and versioned synthetic descriptors","status":"PARTIAL_HISTORICAL_FIXTURES_OPEN","evidence":["test_benchmark_catalog_contains_five_historical_cases","test_b01_requires_original_864_and_observed_869_rows","test_b02_preserves_28_and_30_identity_counts","test_b03_contract_mismatch_and_b04_secret_presence_are_metadata_only","test_b05_does_not_infer_conflict_from_behind_count"],"limitation":"Actual historical source/run artifacts remain unbound; synthetic contract tests are not historical acceptance."},
+    {"id":"MAR-AC11","coverage":"Secret-bearing keys dropped and secret-like values redacted","status":"UNIT_TESTED","evidence":["test_redaction_drops_secret_keys_and_redacts_secret_text","test_b04_rejects_configuration_values_not_key_names"]},
+    {"id":"MAR-AC12","coverage":"MAR cannot change canonical HSO Action state","status":"UNIT_TESTED","evidence":["test_acyclic_plan_is_eligible_for_review_not_authorized","test_workbench_is_read_only_projection_and_redacts_secrets"]},
+    {"id":"MAR-AC13","coverage":"Mandatory profile/preflight blockers fail closed","status":"UNIT_TESTED","evidence":["test_mandatory_unknown_check_blocks_readiness","test_missing_profile_check_blocks_readiness","test_dry_run_requires_synthetic_isolation_and_no_external_side_effects"]},
+    {"id":"MAR-AC14","coverage":"Toolchain/source/scope freshness can invalidate a plan","status":"UNIT_TESTED","evidence":["test_stale_plan_detects_scope_source_and_toolchain_change"],"limitation":"Toolchain drift is detected when the current toolchain fingerprint is supplied for plan revalidation; the test proves a changed toolchain digest marks the plan STALE."},
+    {"id":"MAR-AC15","coverage":"Versioned fixture descriptors and explicit historical-binding state","status":"UNIT_TESTED_SYNTHETIC_ONLY","evidence":["test_benchmark_catalog_contains_five_historical_cases"],"limitation":"All five committed descriptors explicitly declare SYNTHETIC_CONTRACT_ONLY and NOT_HISTORICALLY_BOUND."}
+  ],
+  "overall_status": "IMPLEMENTATION_CANDIDATE_LOCAL_REVIEW_ONLY",
+  "full_architecture_ratified": false,
+  "implementation_merged": false,
+  "runtime_activated": false,
+  "external_mutation_performed": false,
+  "historical_acceptance_complete": false
+}

@@ -1,0 +1,346 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:bim-salabim:sysdev:external-provider-capability:0.1.0",
+  "title": "SYSDEV External Provider Capability Profile 0.1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "profile_id",
+    "capability_id",
+    "capability_version",
+    "status",
+    "consumer",
+    "authority",
+    "connection",
+    "target_policy",
+    "operation_bindings",
+    "denied_operation_classes",
+    "execution_policy",
+    "budget",
+    "receipt_mapping",
+    "acceptance"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": "0.1.0"
+    },
+    "profile_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{2,127}$"
+    },
+    "capability_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{2,127}$"
+    },
+    "capability_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "status": {
+      "const": "CANDIDATE_NOT_REGISTERED"
+    },
+    "consumer": {
+      "const": "BIM-SALABIM_SYSDEV"
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "orchestrator",
+        "action_ledger",
+        "approval_authority",
+        "verification_authority",
+        "capability_registry"
+      ],
+      "properties": {
+        "orchestrator": {
+          "const": "HSO_HACP"
+        },
+        "action_ledger": {
+          "const": "HSO_HACP"
+        },
+        "approval_authority": {
+          "const": "GOV-01"
+        },
+        "verification_authority": {
+          "const": "HSO_VERIFICATION_ENGINE"
+        },
+        "capability_registry": {
+          "const": "HSO_CAPABILITY_REGISTRY"
+        }
+      }
+    },
+    "connection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "connector_provider",
+        "target_application",
+        "toolkit_id",
+        "connection_ref",
+        "credential_material_present"
+      ],
+      "properties": {
+        "connector_provider": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target_application": {
+          "type": "string",
+          "minLength": 1
+        },
+        "toolkit_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "connection_ref": {
+          "type": "string",
+          "pattern": "^hso\\.connection\\.[a-z0-9._-]+$"
+        },
+        "credential_material_present": {
+          "const": false
+        }
+      }
+    },
+    "target_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "owner_allowlist",
+        "repository_allowlist",
+        "immutable_commit_required",
+        "content_reads_require_commit_sha",
+        "ci_reads_require_commit_sha",
+        "moving_refs_are_source_identity"
+      ],
+      "properties": {
+        "owner_allowlist": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "repository_allowlist": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "immutable_commit_required": {
+          "const": true
+        },
+        "content_reads_require_commit_sha": {
+          "const": true
+        },
+        "ci_reads_require_commit_sha": {
+          "const": true
+        },
+        "moving_refs_are_source_identity": {
+          "const": false
+        }
+      }
+    },
+    "operation_bindings": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "operation_id",
+          "effect",
+          "provider_tool"
+        ],
+        "properties": {
+          "operation_id": {
+            "enum": [
+              "repository.metadata.read",
+              "repository.commit.read",
+              "repository.tree.read",
+              "repository.content.read",
+              "repository.branches.read",
+              "pull_request.list",
+              "pull_request.read",
+              "ci.check_runs.read"
+            ]
+          },
+          "effect": {
+            "const": "READ_ONLY"
+          },
+          "provider_tool": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "connector_provider",
+              "toolkit_id",
+              "tool_slug"
+            ],
+            "properties": {
+              "connector_provider": {
+                "type": "string",
+                "minLength": 1
+              },
+              "toolkit_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "tool_slug": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]+$"
+              }
+            }
+          }
+        }
+      }
+    },
+    "denied_operation_classes": {
+      "type": "array",
+      "minItems": 8,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "WRITE",
+          "BRANCH_CREATE_OR_UPDATE",
+          "PULL_REQUEST_MERGE",
+          "RELEASE_CREATE",
+          "DEPLOYMENT_CREATE",
+          "PERMISSION_CHANGE",
+          "RULESET_CHANGE",
+          "SECRET_ACCESS",
+          "AUTONOMY_CHANGE"
+        ]
+      }
+    },
+    "execution_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "deny_by_default",
+        "retry_owner",
+        "max_attempts",
+        "blind_retry",
+        "unknown_outcome",
+        "idempotency_owner",
+        "independent_target_readback_required",
+        "provider_success_is_verification"
+      ],
+      "properties": {
+        "deny_by_default": {
+          "const": true
+        },
+        "retry_owner": {
+          "const": "HSO_HACP"
+        },
+        "max_attempts": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "blind_retry": {
+          "const": false
+        },
+        "unknown_outcome": {
+          "const": "QUARANTINE"
+        },
+        "idempotency_owner": {
+          "const": "HSO_ACTION_LEDGER"
+        },
+        "independent_target_readback_required": {
+          "const": true
+        },
+        "provider_success_is_verification": {
+          "const": false
+        }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_provider_calls",
+        "max_duration_seconds",
+        "max_cost_units",
+        "cost_terms_status"
+      ],
+      "properties": {
+        "max_provider_calls": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "max_duration_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3600
+        },
+        "max_cost_units": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "cost_terms_status": {
+          "const": "UNVERIFIED"
+        }
+      }
+    },
+    "receipt_mapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hso_receipt_schema",
+        "sysdev_execution_receipt_schema",
+        "sysdev_evidence_schema",
+        "source_commit_field",
+        "evidence_exact_sha_required"
+      ],
+      "properties": {
+        "hso_receipt_schema": {
+          "const": "contracts/schemas/hacp-engineering-automation-receipt.schema.json"
+        },
+        "sysdev_execution_receipt_schema": {
+          "const": "tools/sysdev/contracts/execution-receipt.schema.json"
+        },
+        "sysdev_evidence_schema": {
+          "const": "tools/sysdev/contracts/evidence.schema.json"
+        },
+        "source_commit_field": {
+          "const": "source_revision.commit_sha"
+        },
+        "evidence_exact_sha_required": {
+          "const": true
+        }
+      }
+    },
+    "acceptance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "runtime_invocation",
+        "host_verification",
+        "registry_registration"
+      ],
+      "properties": {
+        "runtime_invocation": {
+          "const": "NOT_RUN"
+        },
+        "host_verification": {
+          "const": "NOT_RUN"
+        },
+        "registry_registration": {
+          "const": "NOT_REGISTERED"
+        }
+      }
+    }
+  }
+}

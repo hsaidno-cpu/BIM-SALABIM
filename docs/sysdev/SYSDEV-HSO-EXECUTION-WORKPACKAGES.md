@@ -1,11 +1,11 @@
 # SYSDEV–HSO/HACP Execution Workpackages
 
-**Document ID:** BSB-SYSDEV-HSO-WP-001  
-**Version:** 1.0.0  
-**Status:** IMPLEMENTATION ROADMAP / NOT EXECUTED  
-**Canonical architecture baseline:** `hsaidno-cpu/Hypersystem-Orchestrator/architecture/SYSDEV-HSO-HACP-CO-DEVELOPMENT-BASELINE.md`  
-**Companion HSO implementation plan:** `hsaidno-cpu/Hypersystem-Orchestrator/docs/SYSDEV-HSO-HACP-IMPLEMENTATION-WORKPACKAGES.md`  
-**Owner:** BIM-SALABIM SYSDEV  
+**Document ID:** BSB-SYSDEV-HSO-WP-001
+**Version:** 1.0.0
+**Status:** IMPLEMENTATION ROADMAP / NOT EXECUTED
+**Canonical architecture baseline:** `hsaidno-cpu/Hypersystem-Orchestrator/architecture/SYSDEV-HSO-HACP-CO-DEVELOPMENT-BASELINE.md`
+**Companion HSO implementation plan:** `hsaidno-cpu/Hypersystem-Orchestrator/docs/SYSDEV-HSO-HACP-IMPLEMENTATION-WORKPACKAGES.md`
+**Owner:** BIM-SALABIM SYSDEV
 **Authority:** HSO/HACP for Actions; GOV-01 for human approval; each repository owner for its source contracts.
 
 ## 1. Purpose
@@ -100,7 +100,7 @@ The priority order is preserved: priorities 1–3 are very high, 4–5 high, and
 
 ### BSB-SYS-WP01 — Intelligent Project & Repository Context Compiler
 
-**Priority:** Very high.  
+**Priority:** Very high.
 **Depends on:** Current immutable repository snapshots and existing Source/Intent contracts. HSO-SYS-WP01/XR0 is required only for remote source acquisition through HSO; local snapshot analysis can start independently.
 
 **Scope and outputs**
@@ -129,7 +129,7 @@ The priority order is preserved: priorities 1–3 are very high, 4–5 high, and
 
 ### BSB-SYS-WP02 — Requirement-to-Workpackage Compiler
 
-**Priority:** Very high.  
+**Priority:** Very high.
 **Depends on:** BSB-SYS-WP01 and current nine-envelope contract index. HSO-SYS-WP01/XR0 is required before a proposal is translated into an executable HSO Action.
 
 **Scope and outputs**
@@ -158,7 +158,7 @@ The priority order is preserved: priorities 1–3 are very high, 4–5 high, and
 
 ### BSB-SYS-WP03 — Adaptive Engineering Execution Sandbox
 
-**Priority:** Very high.  
+**Priority:** Very high.
 **Depends on:** BSB-SYS-WP01 and WP02. External/shared execution additionally depends on HSO-SYS-WP01..WP04 and XR0–XR3 for the relevant operation.
 
 **Scope and outputs**
@@ -188,7 +188,7 @@ The priority order is preserved: priorities 1–3 are very high, 4–5 high, and
 
 ### BSB-SYS-WP04 — Adaptive Verification & Regression Engine
 
-**Priority:** High.  
+**Priority:** High.
 **Depends on:** BSB-SYS-WP01..WP03 and existing domain-oracle/verification contracts. External Action verification depends on HSO-SYS-WP05/XR4.
 
 **Scope and outputs**
@@ -216,7 +216,7 @@ The priority order is preserved: priorities 1–3 are very high, 4–5 high, and
 
 ### BSB-SYS-WP05 — Engineering Evidence & Review Workbench
 
-**Priority:** High.  
+**Priority:** High.
 **Depends on:** WP01, WP02 and WP04; read-only HSO ledger/receipt projection depends on HSO-SYS-WP02 and HSO-SYS-WP05/XR4 as applicable.
 
 **Scope and outputs**
@@ -244,7 +244,7 @@ The priority order is preserved: priorities 1–3 are very high, 4–5 high, and
 
 ### BSB-SYS-WP06 — Event-Driven Engineering Synchronization
 
-**Priority:** Later; after HSO dispatch and evidence foundations.  
+**Priority:** Later; after HSO dispatch and evidence foundations.
 **Depends on:** WP01–WP05 design maturity and HSO-SYS-WP02 plus HSO-SYS-WP06/P1 event hardening.
 
 **Scope and outputs**

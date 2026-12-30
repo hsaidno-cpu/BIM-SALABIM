@@ -118,6 +118,48 @@ def _safe_git_environment() -> dict[str, str]:
     return env
 
 
+def _cat_file_sizes(repo: Path, object_ids: list[str]) -> dict[str, int]:
+    """Read all object sizes in batched Git metadata queries."""
+    sizes: dict[str, int] = {}
+    for start in range(0, len(object_ids), BATCH_SIZE):
+        chunk = object_ids[start : start + BATCH_SIZE]
+        command = [
+            "git",
+            "-C",
+            str(repo),
+            "--no-optional-locks",
+            "-c",
+            "core.fsmonitor=false",
+            "-c",
+            "core.untrackedCache=false",
+            "cat-file",
+            "--batch-check=%(objectname) %(objecttype) %(objectsize)",
+        ]
+        completed = subprocess.run(
+            command,
+            input=("\\n".join(chunk) + "\\n").encode("ascii"),
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            env=_safe_git_environment(),
+            check=False,
+        )
+        if completed.returncode != 0:
+            detail = completed.stderr.decode("utf-8", "replace").strip()
+            raise ContextCompilationError(f"git cat-file --batch-check failed: {detail}")
+        rows = completed.stdout.decode("ascii", "strict").splitlines()
+        if len(rows) != len(chunk):
+            raise ContextCompilationError("truncated git cat-file size response")
+        for expected_oid, row in zip(chunk, rows):
+            parts = row.split()
+            if len(parts) != 3 or parts[0] != expected_oid or parts[1] != "blob":
+                raise ContextCompilationError(f"expected blob metadata for {expected_oid}; got {row!r}")
+            try:
+                sizes[expected_oid] = int(parts[2])
+            except ValueError as exc:
+                raise ContextCompilationError(f"invalid blob size for {expected_oid}") from exc
+    return sizes
+
+
 def _cat_file_batch(repo: Path, object_ids: list[str], max_total_bytes: int) -> dict[str, dict[str, Any]]:
     """Read blob bytes in bounded batches to calculate size and SHA-256."""
     result: dict[str, dict[str, Any]] = {}
@@ -280,10 +322,7 @@ def compile_repository_context(
 
     entries = _tree_entries(repo, tree_sha)
     blob_ids = [item["object_id"] for item in entries if item["object_type"] == "blob"]
-    blob_sizes = {
-        oid: int(git(repo, "cat-file", "-s", oid).decode("ascii").strip())
-        for oid in sorted(set(blob_ids))
-    }
+    blob_sizes = _cat_file_sizes(repo, sorted(set(blob_ids)))
     total_bytes = sum(blob_sizes.values())
     if total_bytes > max_total_bytes:
         raise ContextCompilationError(

@@ -137,7 +137,7 @@ def _cat_file_sizes(repo: Path, object_ids: list[str]) -> dict[str, int]:
         ]
         completed = subprocess.run(
             command,
-            input=("\\n".join(chunk) + "\\n").encode("ascii"),
+            input=("\n".join(chunk) + "\n").encode("ascii"),
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             env=_safe_git_environment(),

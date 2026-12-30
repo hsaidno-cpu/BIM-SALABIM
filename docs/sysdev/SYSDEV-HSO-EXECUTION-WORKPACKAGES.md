@@ -79,18 +79,18 @@ Composio is a provider binding, not the capability contract or execution authori
 
 ## 4. HSO dependency gates
 
-The companion HSO plan defines HSO-SYS-WP01..WP06. SYSDEV workpackages reference those IDs and the HACP P0/P1 sequence.
+The companion HSO plan defines HSO-SYS-WP01A (P0.1), HSO-SYS-WP01B (P0.2), HSO-SYS-WP02 (P0.3), HSO-SYS-WP03 (P0.4), HSO-SYS-WP04/WP05 (P0.5 implementation slices), and HSO-SYS-WP06 (P1). SYSDEV WPs reference these IDs and the strict HACP gate order.
 
 For cross-system readiness, this roadmap uses **XR0–XR5** so it does not collide with HACP's existing **G0–G5 evidence-maturity dimension**:
 
 | Gate | Meaning | SYSDEV implication |
 |---|---|---|
-| XR0 Contract-ready | P0.1/P0.2 scoped contracts, target and authority bindings accepted | SYSDEV can form typed proposals and use approved HSO semantic operations. |
-| XR1 Ledger-ready | P0.3 canonical Action state and audit are durable | Workpackages can map to canonical HSO Action identity and status. |
-| XR2 Dispatch-ready | Transactional inbox/outbox, idempotency and replay controls pass | SYSDEV can request controlled external dispatch through HSO. |
-| XR3 Worker-ready | Isolation, leases/fencing, retry, timeout and quarantine pass | HSO may dispatch bounded engineering/provider operations to enrolled workers. |
-| XR4 Verification-ready | Receipt and independent target read-back pass | External results can receive canonical HSO verification. |
-| XR5 Capability-eligible | Prior gates plus host/security/governance acceptance | Capability may be considered for HSO registry promotion; registration is a separate decision. |
+| XR0 Contract-ready | HSO-SYS-WP01A P0.1 and WP01B P0.2 accepted for the scoped operation | SYSDEV can form typed proposals and use approved HSO semantic operations. Local snapshot analysis does not wait for XR0. |
+| XR1 Ledger-ready | HSO-SYS-WP02 P0.3 canonical Action state and audit are durable | Workpackages can map to canonical HSO Action identity and status. |
+| XR2 Dispatch-ready | HSO-SYS-WP02 P0.3 transactional inbox/outbox plus HSO-SYS-WP03 P0.4 policy/nonce/replay controls pass | SYSDEV can request controlled external dispatch through HSO. |
+| XR3 Worker-ready | HSO-SYS-WP04 P0.5 worker isolation, leases/fencing, retry, timeout and quarantine pass | HSO may dispatch bounded engineering/provider operations to enrolled workers. |
+| XR4 Verification-ready | HSO-SYS-WP05 P0.5 provider-neutral adapter, receipt and independent target read-back pass | External results can receive canonical HSO verification. |
+| XR5 Capability-eligible | XR0–XR4 plus named-host, security, rights and governance acceptance | Capability may be considered for HSO registry promotion; registration is a separate decision. |
 
 A readiness gate is scoped per Action family, adapter, target and risk class. It is not a global HSO release declaration.
 
@@ -101,7 +101,7 @@ The priority order is preserved: priorities 1–3 are very high, 4–5 high, and
 ### BSB-SYS-WP01 — Intelligent Project & Repository Context Compiler
 
 **Priority:** Very high.
-**Depends on:** Current immutable repository snapshots and existing Source/Intent contracts. HSO-SYS-WP01/XR0 is required only for remote source acquisition through HSO; local snapshot analysis can start independently.
+**Depends on:** Current immutable local snapshots and existing Source/Intent contracts. HSO-SYS-WP01A + WP01B/XR0 are required only for remote source acquisition through HSO; local snapshot analysis can start independently.
 
 **Scope and outputs**
 - Resolve repository identity, owner, default/target branch, commit and Git object format.
@@ -130,7 +130,7 @@ The priority order is preserved: priorities 1–3 are very high, 4–5 high, and
 ### BSB-SYS-WP02 — Requirement-to-Workpackage Compiler
 
 **Priority:** Very high.
-**Depends on:** BSB-SYS-WP01 and current nine-envelope contract index. HSO-SYS-WP01/XR0 is required before a proposal is translated into an executable HSO Action.
+**Depends on:** BSB-SYS-WP01 and the current nine-envelope contract index. HSO-SYS-WP01A + WP01B/XR0 are required before a proposal is translated into an executable HSO Action.
 
 **Scope and outputs**
 - Compile user/system intent into atomic source-linked requirements.
@@ -159,7 +159,7 @@ The priority order is preserved: priorities 1–3 are very high, 4–5 high, and
 ### BSB-SYS-WP03 — Adaptive Engineering Execution Sandbox
 
 **Priority:** Very high.
-**Depends on:** BSB-SYS-WP01 and WP02. External/shared execution additionally depends on HSO-SYS-WP01..WP04 and XR0–XR3 for the relevant operation.
+**Depends on:** BSB-SYS-WP01 and WP02. External/shared execution additionally depends on HSO-SYS-WP01A, WP01B and WP02..WP04, plus XR0–XR3 for the relevant operation.
 
 **Scope and outputs**
 - Provide reproducible, isolated project workspaces and fixture environments.
@@ -217,7 +217,7 @@ The priority order is preserved: priorities 1–3 are very high, 4–5 high, and
 ### BSB-SYS-WP05 — Engineering Evidence & Review Workbench
 
 **Priority:** High.
-**Depends on:** WP01, WP02 and WP04; read-only HSO ledger/receipt projection depends on HSO-SYS-WP02 and HSO-SYS-WP05/XR4 as applicable.
+**Depends on:** WP01, WP02 and WP04; read-only HSO Action/receipt projection depends on HSO-SYS-WP02 and HSO-SYS-WP05/XR4 as applicable.
 
 **Scope and outputs**
 - Present context, WP dependencies, exact-SHA CI, tests, receipts, artifacts, verification, reviews and residual risk as a traceable evidence graph.
@@ -361,8 +361,29 @@ Supporting measures are Time to Context, Time to Workpackage, Time to Authorized
 
 Do not optimize for number of tools, plugins, skills, providers, connected applications or raw Actions. SYSDEV success is a shorter and safer path from a real engineering need to a capability that HSO independently verifies.
 
-## 11. Current implementation disposition
+## 11. Current implementation disposition — 30 December 2026
 
-This commit is a roadmap/specification change only. It does not implement any of the six SYSDEV engines, HSO Action Ledger, external worker, adapter runtime, Notion/Slack synchronization or Capability Registry update.
+The baseline already contains partial local capabilities. The following distinctions prevent existing code from being mistaken for full WP acceptance.
 
-All six WPs are **PLANNED / NOT_RUN**. Local specification/test development may proceed in parallel. Any external or shared Action remains gated by the corresponding HSO XR and HACP P0 acceptance evidence.
+| SYSDEV WP | Existing assets / exact blob SHA | Existing scope proven | Disposition |
+|---|---|---|---|
+| BSB-SYS-WP01 Context Compiler | readonly_vertical_slice.py: a2823fa6effe5a1190c1b78ec2f933ed784edcf74547536729f7e1b0c3aaa730; architecture_intelligence.py: e18f1fbb51477721b83c8c5c46c89c489e7e74dee9be2749e2ffc4611e9aa25b; source-intelligence skill: 12cf3682bc8c1525a4e81cb90b4ff44b5ee76488a2dbff560a18aadb138e6172 | Local read-only Git snapshot, exact HEAD/tree, structural inventory, selected dependency/manifests, source references, architecture graph checks and impact analysis | PARTIAL / LOCAL TESTED / NOT ACCEPTED |
+| BSB-SYS-WP02 Requirement-to-WP Compiler | integrated_engineering_cycle.py: 74797736e4db4e498785e3be0aa6a6353903f2a2f91bbadd9400fc7a229e1917; decision_engine.py: 8dc2f19c92fe494f03643ca804952ab919a1b2e02db77633940c8878604e8459; requirement schema: 58862e902e27f22cb8e01378c789bf8f9a29a78772d4ab787981159f58d29837; WP schema: f68010ba312dd29c6acb4dbf7fbd83f820ab0eab4dd5cbfe70fd10c9407c2433 | Fixed SIEAA read-only work-package compilation, exact base/head and scope digest, reference IBA decision evaluation, typed Source/Requirement/WP records | PARTIAL / REFERENCE TESTED / NOT ACCEPTED |
+| BSB-SYS-WP03 Execution Sandbox | SIEAA fixed read-only CI profile only | No general isolated engineering sandbox or HSO-dispatched worker acceptance | PLANNED / NOT_STARTED as general sandbox |
+| BSB-SYS-WP04 Verification & Regression | Existing SYSDEV, architecture and contract test suites | No complete cross-system verification engine or HSO-owned external verification result | PLANNED / NOT_STARTED as general engine |
+| BSB-SYS-WP05 Evidence Workbench | CI and evidence-report artifacts | No accepted canonical HSO Action/receipt/verification read model or review workbench | PLANNED / NOT_STARTED |
+| BSB-SYS-WP06 Event Synchronization | Existing policy and sync contract design | No HSO canonical outbox/event integration accepted for SYSDEV | PLANNED / NOT_STARTED |
+
+The local read-only and architecture-assessment tests exist, but they do not prove remote provider acquisition, complete pagination, every-path/blob manifest completeness, semantic requirement-to-file trace, HSO Action authorization, host invocation or external verification. The SIEAA compiler is an intentionally fixed read-only proof and does not constitute a general-purpose requirement compiler.
+
+### Current HSO dependency disposition
+
+- HSO-SYS-WP01A/P0.1 remains BLOCKED / PARTIAL RECONCILIATION.
+- HSO-SYS-WP01B/P0.2 remains NOT_STARTED until P0.1 acceptance.
+- HSO-SYS-WP02..WP05 (P0.3–P0.5) remain NOT_STARTED in strict sequence.
+- HSO-SYS-WP06/P1 is NOT_STARTED.
+- XR0–XR5 are not globally passed; readiness must be established per operation and target.
+
+BIM-SALABIM PR #35 exact candidate head 383bc1fd768b85910852e4d8474f2e96bbb2026217ffac90f858f30d836c9cc6 had Main Repository Validation, Sysdev Package Validation and Repository Smoke Check PASS. This is documentation/package CI evidence only; it does not promote WP01/02 to VERIFIED or establish HSO/HACP execution.
+
+Local WP01/WP02 development may continue with immutable fixtures and snapshots. External/shared Actions remain blocked by the corresponding HSO XR and HACP P0 acceptance evidence.

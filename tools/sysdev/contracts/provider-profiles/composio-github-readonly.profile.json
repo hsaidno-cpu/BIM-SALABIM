@@ -1,0 +1,149 @@
+{
+  "contract_version": "0.1.0",
+  "profile_id": "composio.github.readonly.0.1.0",
+  "capability_id": "external-provider.github.repository-inspection",
+  "capability_version": "0.1.0",
+  "status": "CANDIDATE_NOT_REGISTERED",
+  "consumer": "BIM-SALABIM_SYSDEV",
+  "authority": {
+    "orchestrator": "HSO_HACP",
+    "action_ledger": "HSO_HACP",
+    "approval_authority": "GOV-01",
+    "verification_authority": "HSO_VERIFICATION_ENGINE",
+    "capability_registry": "HSO_CAPABILITY_REGISTRY"
+  },
+  "connection": {
+    "connector_provider": "composio",
+    "target_application": "github",
+    "toolkit_id": "github",
+    "connection_ref": "hso.connection.github.readonly",
+    "credential_material_present": false
+  },
+  "target_policy": {
+    "owner_allowlist": [
+      "hsaidno-cpu"
+    ],
+    "repository_allowlist": [
+      "Hypersystem-Orchestrator",
+      "HSMART",
+      "BIM-SALABIM"
+    ],
+    "immutable_commit_required": true,
+    "content_reads_require_commit_sha": true,
+    "ci_reads_require_commit_sha": true,
+    "moving_refs_are_source_identity": false
+  },
+  "operation_bindings": [
+    {
+      "operation_id": "repository.metadata.read",
+      "effect": "READ_ONLY",
+      "provider_tool": {
+        "connector_provider": "composio",
+        "toolkit_id": "github",
+        "tool_slug": "GITHUB_GET_A_REPOSITORY"
+      }
+    },
+    {
+      "operation_id": "repository.commit.read",
+      "effect": "READ_ONLY",
+      "provider_tool": {
+        "connector_provider": "composio",
+        "toolkit_id": "github",
+        "tool_slug": "GITHUB_GET_A_COMMIT"
+      }
+    },
+    {
+      "operation_id": "repository.tree.read",
+      "effect": "READ_ONLY",
+      "provider_tool": {
+        "connector_provider": "composio",
+        "toolkit_id": "github",
+        "tool_slug": "GITHUB_GET_A_TREE"
+      }
+    },
+    {
+      "operation_id": "repository.content.read",
+      "effect": "READ_ONLY",
+      "provider_tool": {
+        "connector_provider": "composio",
+        "toolkit_id": "github",
+        "tool_slug": "GITHUB_GET_REPOSITORY_CONTENT"
+      }
+    },
+    {
+      "operation_id": "repository.branches.read",
+      "effect": "READ_ONLY",
+      "provider_tool": {
+        "connector_provider": "composio",
+        "toolkit_id": "github",
+        "tool_slug": "GITHUB_LIST_BRANCHES"
+      }
+    },
+    {
+      "operation_id": "pull_request.list",
+      "effect": "READ_ONLY",
+      "provider_tool": {
+        "connector_provider": "composio",
+        "toolkit_id": "github",
+        "tool_slug": "GITHUB_LIST_PULL_REQUESTS"
+      }
+    },
+    {
+      "operation_id": "pull_request.read",
+      "effect": "READ_ONLY",
+      "provider_tool": {
+        "connector_provider": "composio",
+        "toolkit_id": "github",
+        "tool_slug": "GITHUB_GET_A_PULL_REQUEST"
+      }
+    },
+    {
+      "operation_id": "ci.check_runs.read",
+      "effect": "READ_ONLY",
+      "provider_tool": {
+        "connector_provider": "composio",
+        "toolkit_id": "github",
+        "tool_slug": "GITHUB_LIST_CHECK_RUNS_FOR_A_REF"
+      }
+    }
+  ],
+  "denied_operation_classes": [
+    "WRITE",
+    "BRANCH_CREATE_OR_UPDATE",
+    "PULL_REQUEST_MERGE",
+    "RELEASE_CREATE",
+    "DEPLOYMENT_CREATE",
+    "PERMISSION_CHANGE",
+    "RULESET_CHANGE",
+    "SECRET_ACCESS",
+    "AUTONOMY_CHANGE"
+  ],
+  "execution_policy": {
+    "deny_by_default": true,
+    "retry_owner": "HSO_HACP",
+    "max_attempts": 2,
+    "blind_retry": false,
+    "unknown_outcome": "QUARANTINE",
+    "idempotency_owner": "HSO_ACTION_LEDGER",
+    "independent_target_readback_required": true,
+    "provider_success_is_verification": false
+  },
+  "budget": {
+    "max_provider_calls": 20,
+    "max_duration_seconds": 120,
+    "max_cost_units": null,
+    "cost_terms_status": "UNVERIFIED"
+  },
+  "receipt_mapping": {
+    "hso_receipt_schema": "contracts/schemas/hacp-engineering-automation-receipt.schema.json",
+    "sysdev_execution_receipt_schema": "tools/sysdev/contracts/execution-receipt.schema.json",
+    "sysdev_evidence_schema": "tools/sysdev/contracts/evidence.schema.json",
+    "source_commit_field": "source_revision.commit_sha",
+    "evidence_exact_sha_required": true
+  },
+  "acceptance": {
+    "runtime_invocation": "NOT_RUN",
+    "host_verification": "NOT_RUN",
+    "registry_registration": "NOT_REGISTERED"
+  }
+}

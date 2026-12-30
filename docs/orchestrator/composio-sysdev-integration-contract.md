@@ -1,9 +1,9 @@
 # Composio ↔ SYSDEV Integration Contract
 
-**Document ID:** BSB-SYSDEV-COMP-001  
-**Version:** 0.1.0  
-**Status:** CANDIDATE / NOT RUNTIME-ACCEPTED  
-**Repository baseline:** \`hsaidno-cpu/BIM-SALABIM\`  
+**Document ID:** BSB-SYSDEV-COMP-001
+**Version:** 0.1.0
+**Status:** CANDIDATE / NOT RUNTIME-ACCEPTED
+**Repository baseline:** \`hsaidno-cpu/BIM-SALABIM\`
 **Inspected main SHA:** \`56d60724bc06247ebca7bf4fbab536feeada8008100c9c26ec17db80e6520a69\`
 
 ## 1. Purpose
@@ -125,4 +125,4 @@ Current disposition:
 - host verification: \`NOT_RUN\`;
 - registry registration: \`NOT_REGISTERED\`.
 
-WP-06 must prove negative, replay, permission, schema drift, retry, timeout, read-back, security and cost/resource behavior. WP-07 is blocked until those proofs and the GOV-01 review/acceptance record exist.
+WP-06 must prove negative, replay, permission, schema drift, timeout, retry, rate-limit, read-back, security and cost/resource behavior. WP-07 is blocked until those proofs and the GOV-01 review/acceptance record exist.

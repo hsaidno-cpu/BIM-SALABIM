@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sysdev:mar:contracts:failure-finding:0.1.0",
+  "title": "MAR Failure Finding",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "failure_id", "domain", "failure_mode", "observed_state", "severity", "persistence", "recoverability", "affected_targets", "evidence_refs", "causal_hypotheses", "root_cause_status", "confidence", "confidence_method", "recommended_remediation", "required_verification", "limitations"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "failure_id": {"type": "string", "pattern": "^MAR-FND-[a-f0-9]{20}$"},
+    "domain": {"type": "string", "minLength": 1},
+    "failure_mode": {"type": "string", "minLength": 1},
+    "observed_state": {"enum": ["PASS", "FAIL", "BLOCKED", "NOT_RUN", "UNKNOWN"]},
+    "severity": {"enum": ["CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO"]},
+    "persistence": {"enum": ["TRANSIENT", "PERSISTENT", "INTERMITTENT", "UNKNOWN"]},
+    "recoverability": {"enum": ["RECOVERABLE", "RECOVERABLE_WITH_DATA_LOSS", "IRREVERSIBLE", "UNKNOWN"]},
+    "affected_targets": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "evidence_refs": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+    "causal_hypotheses": {"type": "array", "items": {"type": "object", "required": ["hypothesis_id", "description", "evidence_refs", "contradicting_evidence_refs", "confidence", "confidence_method", "status"], "properties": {"hypothesis_id": {"type": "string"}, "description": {"type": "string", "minLength": 1}, "evidence_refs": {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": true}, "contradicting_evidence_refs": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}, "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1}, "confidence_method": {"type": ["string", "null"]}, "status": {"enum": ["HYPOTHESIS", "CONFIRMED", "CONTRADICTED", "UNDETERMINED"]}}, "additionalProperties": false}},
+    "root_cause_status": {"enum": ["NOT_INVESTIGATED", "HYPOTHESIS", "CONFIRMED", "CONTRADICTED", "UNDETERMINED"]},
+    "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "confidence_method": {"type": ["string", "null"]},
+    "recommended_remediation": {"type": "array", "items": {"type": "string"}},
+    "required_verification": {"type": "array", "items": {"type": "string"}},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "root_cause_confirmation": {"type": "object", "required": ["causal_mechanism", "deterministic_reproduction", "alternative_hypotheses_reviewed", "evidence_refs"], "properties": {"causal_mechanism": {"type": "string", "minLength": 1}, "deterministic_reproduction": {"const": true}, "alternative_hypotheses_reviewed": {"const": true}, "evidence_refs": {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": true}}, "additionalProperties": false},
+    "evidence": {"type": "object"}
+  },
+  "allOf": [
+    {"if": {"properties": {"root_cause_status": {"const": "CONFIRMED"}}}, "then": {"required": ["root_cause_confirmation"]}},
+    {"if": {"properties": {"root_cause_status": {"const": "HYPOTHESIS"}}}, "then": {"properties": {"causal_hypotheses": {"minItems": 1}}}}
+  ]
+}

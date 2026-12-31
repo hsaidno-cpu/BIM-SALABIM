@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "benchmark_id": "B02",
+  "fixture_id": "B02-SYNTHETIC-001",
+  "fixture_version": "0.1.0",
+  "fixture_kind": "SYNTHETIC_CONTRACT_ONLY",
+  "binding_state": "NOT_HISTORICALLY_BOUND",
+  "required_inputs": ["historical_28_identity_rows", "observed_30_identity_rows", "owner_evidence_refs"],
+  "expected_behavior": ["Preserve 28 historical identity rows", "Preserve 30 observed identity rows", "Match by exact entity type, namespace, and stable ID", "Keep ambiguous or unevidenced mappings unresolved"],
+  "evidence_refs": [],
+  "source_refs": [],
+  "limitations": ["This descriptor does not contain the historical catalog rows or canonical owner/source evidence."],
+  "claims_historical_source_bound": false
+}

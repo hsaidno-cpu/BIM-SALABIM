@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "benchmark_id": "B05",
+  "fixture_id": "B05-SYNTHETIC-001",
+  "fixture_version": "0.1.0",
+  "fixture_kind": "SYNTHETIC_CONTRACT_ONLY",
+  "binding_state": "NOT_HISTORICALLY_BOUND",
+  "required_inputs": ["base_sha", "head_sha", "merge_base_sha", "evidence_refs"],
+  "expected_behavior": ["Bind base/head/merge-base to full exact SHAs", "Inspect intervening changes and dependencies", "Do not infer conflicts from behind-count alone", "Require exact-head CI freshness review"],
+  "evidence_refs": [],
+  "source_refs": [],
+  "limitations": ["Historical PR refs and current repository relations must be rebound before source-backed acceptance."],
+  "claims_historical_source_bound": false
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sysdev:mar:contracts:benchmark-fixture:0.1.0",
+  "title": "MAR Benchmark Fixture Descriptor",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "benchmark_id", "fixture_id", "fixture_version", "fixture_kind", "binding_state", "required_inputs", "expected_behavior", "evidence_refs", "source_refs", "limitations", "claims_historical_source_bound"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "benchmark_id": {"enum": ["B01", "B02", "B03", "B04", "B05"]},
+    "fixture_id": {"type": "string", "minLength": 1},
+    "fixture_version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "fixture_kind": {"enum": ["SYNTHETIC_CONTRACT_ONLY", "HISTORICAL_SOURCE_BOUND"]},
+    "binding_state": {"enum": ["NOT_HISTORICALLY_BOUND", "HISTORICAL_INPUTS_BOUND", "BLOCKED"]},
+    "required_inputs": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "expected_behavior": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "evidence_refs": {"type": "array", "items": {"type": "string"}},
+    "source_refs": {"type": "array", "items": {"type": "string"}},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "claims_historical_source_bound": {"const": false}
+  }
+}

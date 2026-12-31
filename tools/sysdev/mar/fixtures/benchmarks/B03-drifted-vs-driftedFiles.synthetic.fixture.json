@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "benchmark_id": "B03",
+  "fixture_id": "B03-SYNTHETIC-001",
+  "fixture_version": "0.1.0",
+  "fixture_kind": "SYNTHETIC_CONTRACT_ONLY",
+  "binding_state": "NOT_HISTORICALLY_BOUND",
+  "required_inputs": ["exact_source_sha", "producer_field", "consumer_field", "evidence_refs"],
+  "expected_behavior": ["Classify producer/consumer field mismatch as CONTRACT_MISMATCH", "Do not label repeated OS-matrix failures as an OS-specific defect without evidence", "Keep root cause as hypothesis until reproduced"],
+  "evidence_refs": [],
+  "source_refs": [],
+  "limitations": ["The historical HSMART commit and CI run must be rebound before source-backed acceptance."],
+  "claims_historical_source_bound": false
+}

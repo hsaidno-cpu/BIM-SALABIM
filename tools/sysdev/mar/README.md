@@ -1,9 +1,9 @@
 # SYSDEV Migration Assurance & Recovery (MAR)
 
-**Type:** internal Cross-cutting Composite Engineering Capability  
-**Capability ID:** `SYSDEV-CAPABILITY-MAR-001` (proposed; HSAR registration pending)  
-**Implementation package:** `tools/sysdev/mar/`  
-**Version:** `0.1.0`  
+**Type:** internal Cross-cutting Composite Engineering Capability
+**Capability ID:** `SYSDEV-CAPABILITY-MAR-001` (proposed; HSAR registration pending)
+**Implementation package:** `tools/sysdev/mar/`
+**Version:** `0.1.0`
 **Baseline:** `hsaidno-cpu/BIM-SALABIM@8097097b3791f2f56eb69af0e898ebd6bc8263624bfb06ccd58f7bca67e85d31`
 
 MAR lives inside SYSDEV. It is not a standalone plugin, independent orchestrator, Action Ledger, approval engine, worker dispatcher, or lifecycle database. It composes existing SYSDEV engineering capabilities and leaves ecosystem execution with HSO/HACP.

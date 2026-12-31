@@ -1,9 +1,9 @@
 # MAR implementation candidate — SYSDEV internal composite capability
 
-**Date:** 30 December 2026 (Asia/Makassar)  
-**Repository target:** `hsaidno-cpu/BIM-SALABIM`  
-**Exact base:** `8097097b3791f2f56eb69af0e898ebd6bc8263624bfb06ccd58f7bca67e85d31`  
-**Patch shape:** additive new paths only; no existing file changed  
+**Date:** 30 December 2026 (Asia/Makassar)
+**Repository target:** `hsaidno-cpu/BIM-SALABIM`
+**Exact base:** `8097097b3791f2f56eb69af0e898ebd6bc8263624bfb06ccd58f7bca67e85d31`
+**Patch shape:** additive new paths only; no existing file changed
 **Capability:** `SYSDEV-CAPABILITY-MAR-001` (proposed; HSAR registration pending)
 
 ## 1. Implementation decision
